@@ -1,55 +1,92 @@
-name: orderflow-live
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Run BOTH engines together, isolated: if one dies the other keeps running."""
+from __future__ import annotations
+import asyncio
+import sys
+from dotenv import load_dotenv
+import orderflow_paper as of
+import market_flow as mf
 
-on:
-  schedule:
-    - cron: "0 */6 * * *"
-  workflow_dispatch:
 
-concurrency:
-  group: orderflow-live
-  cancel-in-progress: false
+def _build_old():
+    import orderflow_choch_live as oc
+    cls = getattr(oc, "CombinedOrderflowEngine", None) or getattr(oc, "CombinedEngine", None)
+    if cls is None:
+        raise RuntimeError("orderflow_choch_live.py has no CombinedOrderflowEngine/CombinedEngine")
+    return cls()
 
-permissions:
-  contents: write
-  actions: write
 
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    timeout-minutes: 330
-    steps:
-      - uses: actions/checkout@v4
+async def _guarded(coro, name: str, alerter) -> int:
+    try:
+        return await coro
+    except asyncio.CancelledError:
+        raise
+    except Exception as exc:
+        of.log.exception("[RUN] %s engine crashed: %s", name, exc)
+        try:
+            await alerter.send(f"{name} engine crashed",
+                               f"{type(exc).__name__}: {exc}"[:400] + "\n·",
+                               "high", "warning")
+        except Exception:
+            pass
+        return 1
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
 
-      - name: Install deps
-        run: pip install aiohttp websockets python-dotenv
+def main() -> None:
+    load_dotenv()
+    of.setup_logging()
+    try:
+        import choch_live as cl
+        if hasattr(cl, "_ensure_mp_start_method"):
+            cl._ensure_mp_start_method()
+    except Exception as exc:
+        of.log.warning("[RUN] choch_live prep: %s", exc)
 
-      - name: Run both engines
-        env:
-          NTFY_URL: ${{ secrets.NTFY_URL }}
-          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
-        run: |
-          set +e
-          timeout -s INT -k 30 300m python run_all.py
-          echo "exit=$?"
-          exit 0
+    new = mf.MarketFlowEngine()
+    try:
+        old = _build_old()
+    except Exception as exc:
+        of.log.error("[RUN] old engine unavailable: %s", exc)
+        old = None
 
-      - name: Save state
-        if: always()
-        run: |
-          git config user.name bot
-          git config user.email bot@users.noreply.github.com
-          git add -f alerts_state.json windows_state.json futures_state.json market_flow_state.json || true
-          git commit -m "state [skip ci]" || true
-          git push || true
+    stops = []
+    if old is not None:
+        stops.append(old.request_stop)
+    stops.append(new.request_stop)
 
-      - name: Chain next run
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          sleep 20
-          gh workflow run orderflow-live.yml --ref ${{ github.ref_name }} || true
+    def both(why: str) -> None:
+        for fn in stops:
+            try:
+                fn(why)
+            except Exception:
+                pass
+
+    if old is not None:
+        old.request_stop = both
+    new.request_stop = both
+
+    async def run() -> int:
+        tasks = []
+        if old is not None:
+            tasks.append(asyncio.create_task(_guarded(old.run(), "ORDERFLOW", new.alerter)))
+        tasks.append(asyncio.create_task(_guarded(new.run(), "MARKETFLOW", new.alerter)))
+        res = await asyncio.gather(*tasks, return_exceptions=True)
+        code = 0
+        for r in res:
+            if isinstance(r, Exception):
+                code = 1
+            elif isinstance(r, int) and r != 0:
+                code = r
+        return code
+
+    code = 0
+    try:
+        code = asyncio.run(run())
+    except KeyboardInterrupt:
+        of.log.info("[RUN] interrupted")
+    sys.exit(code)
+
+
+if __name__ == "__main__":
+    main()
