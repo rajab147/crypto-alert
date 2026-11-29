@@ -3961,3 +3961,668 @@ Most active: PEPEUSDT x4, ZECUSDT x4, HYPEUSDT x4, DOGEUSDT x4, ETHUSDT x4
 2026-11-28 21:07:10,480 INFO [BNBUSDT] BNBUSDT FLOW SELL [1h_choch] | Symbol: BNBUSDT | Rule: 1h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1h CHoCH | Current Price: 550.76 | CVD% (30m): -5.38% | move +0.13% | VWAP dist +0.09% | vol 541,795 | trades 1621 | Flow (30m): INFLOW $256,315 | OUTFLOW $285,480 | NET $-29,165 | Size (30m): whale $-102,077 | mid $+71,425 | retail $+1,488 | avg trade $334 | CVD% (1h): -10.27% | move +0.03% | VWAP dist +0.09% | vol 822,255 | trades 3195 | Flow (1h): INFLOW $368,899 | OUTFLOW $453,356 | NET $-84,456 | Size (1h): whale $-149,687 | mid $+67,478 | retail $-2,247 | avg trade $257 | CVD% (15m): -12.26% | Flow (15m): INFLOW $118,716 | OUTFLOW $151,902 | NET $-33,187 | Flow accel (15m/30m): 2.28x [ACCELERATING] | Flow source: WHALE vs RETAIL divergence (whale 350% of net) | Pressure test: PENDING - flow present, price not responding yet | OBI (short): -0.0316 | now -0.4667 | Lead score: 41.7 | Spread bps: 0.18 | Footprint: row 0.17, ratio 0.50x, stacked x1, ok=YES | Sessions: none | Alert Time (UTC): 2026-11-28 09:07:10 PM | Alert Time (PKT): 2026-11-29 02:07:10 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.01% | 1h +0.20% | funding +0.0085% | flat | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (31.1h ago, level 552.78, close 546.62); [opposite] 4h Bullish CHoCH (41.1h ago, level 563.08, close 565.09); 1d Bearish CHoCH (741.1h ago, level 705.86, close 698.46) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -42.00% | vol $172,615 | trades 687 | fill 100% | Futures Flow (30m): INFLOW $50,054 | OUTFLOW $122,560 | NET $-72,506 | Futures Size (30m): whale $+65,139 | mid $+9,927 | retail $-2,560 | avg trade $251 | source WHALE vs RETAIL divergence (whale 90% of net) | Futures CVD% (1h): -26.60% | vol $315,707 | trades 1528 | fill 100% | Futures Flow (1h): INFLOW $115,861 | OUTFLOW $199,846 | NET $-83,985 | Futures Size (1h): whale $+85,270 | mid $+5,527 | retail $-6,812 | avg trade $207 | source WHALE vs RETAIL divergence (whale 102% of net) | Futures CVD% (15m): -53.69% | NET $-80,637 | fill 100% | Futures OBI: now -0.9101 | spread 0.18 bps | price 550.5 | Futures gate: ALIGNED (aligned) [observe-only] | Futures feed: trades 11370 msgs (last 1.4s) | book 87998 msgs (last 0.2s)
 2026-11-28 21:07:33,430 INFO [ENGINE] State saved | alerts_today=51 connected=True
 2026-11-28 21:08:33,921 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:30:36,255 INFO [BOOT] combined | rules=1h_choch,4h_choch,1d_choch | rest=False | FUT_ENABLED=True FUT_REQUIRED=False FUT_PAIR_ONLY=True
+2026-11-28 23:30:36,255 INFO [RULE] 1h_choch legs=['30m', '1h'] gate=1h cooldown=45 fill=0.85 cvd={'30m': 4.0, '1h': 3.0}
+2026-11-28 23:30:36,255 INFO [RULE] 4h_choch legs=['30m', '1h'] gate=4h cooldown=45 fill=0.85 cvd={'30m': 4.0, '1h': 3.0}
+2026-11-28 23:30:36,255 INFO [RULE] 1d_choch legs=['1h', '4h'] gate=1d cooldown=180 fill=0.5 cvd={'1h': 2.5, '4h': 8.0}
+2026-11-28 23:30:36,266 INFO [ENGINE] Loaded state: day=2026-11-28 alerts_today=51
+2026-11-28 23:30:36,448 INFO [FUT] instruments rows=554 usable=539
+2026-11-28 23:30:36,449 INFO [FUT] pair-universe ready: 539 coins listed on both venues
+2026-11-28 23:30:36,449 INFO [ENGINE] Pair-universe filter: 539 bases
+2026-11-28 23:30:37,524 INFO [ENGINE] Selected 16 symbols | excluded 56 | not-on-both 269 | of 789 USDT pairs
+2026-11-28 23:30:37,524 INFO [BTCUSDT] #1 quoteVolume=$557,095,270 trades24h=2,430,691 change24h=-0.78%
+2026-11-28 23:30:37,524 INFO [ETHUSDT] #2 quoteVolume=$307,972,604 trades24h=1,330,617 change24h=-0.75%
+2026-11-28 23:30:37,524 INFO [SOLUSDT] #3 quoteVolume=$87,543,807 trades24h=281,259 change24h=-1.26%
+2026-11-28 23:30:37,524 INFO [ZECUSDT] #4 quoteVolume=$71,901,138 trades24h=350,992 change24h=-1.70%
+2026-11-28 23:30:37,524 INFO [XRPUSDT] #5 quoteVolume=$43,022,235 trades24h=184,447 change24h=-0.87%
+2026-11-28 23:30:37,524 INFO [BNBUSDT] #6 quoteVolume=$39,926,710 trades24h=349,531 change24h=-0.27%
+2026-11-28 23:30:37,524 INFO [NEARUSDT] #7 quoteVolume=$23,875,581 trades24h=119,623 change24h=-2.02%
+2026-11-28 23:30:37,524 INFO [HYPEUSDT] #8 quoteVolume=$22,504,988 trades24h=97,073 change24h=-0.73%
+2026-11-28 23:30:37,524 INFO [TRUMPUSDT] #9 quoteVolume=$19,938,369 trades24h=197,145 change24h=-13.96%
+2026-11-28 23:30:37,524 INFO [TRXUSDT] #10 quoteVolume=$17,117,647 trades24h=67,760 change24h=-0.43%
+2026-11-28 23:30:37,524 INFO [UNIUSDT] #11 quoteVolume=$14,661,653 trades24h=71,546 change24h=-2.97%
+2026-11-28 23:30:37,524 INFO [DOGEUSDT] #12 quoteVolume=$14,426,709 trades24h=136,975 change24h=-1.48%
+2026-11-28 23:30:37,525 INFO [PEPEUSDT] #13 quoteVolume=$14,117,462 trades24h=43,340 change24h=-4.53%
+2026-11-28 23:30:37,525 INFO [LTCUSDT] #14 quoteVolume=$12,359,809 trades24h=104,843 change24h=-2.24%
+2026-11-28 23:30:37,525 INFO [SUIUSDT] #15 quoteVolume=$11,923,265 trades24h=105,162 change24h=-2.55%
+2026-11-28 23:30:37,525 INFO [OPUSDT] #16 quoteVolume=$10,684,305 trades24h=51,214 change24h=-2.11%
+2026-11-28 23:30:37,611 INFO [ENGINE] Restored warm windows for 15 symbols (age 142.1min)
+2026-11-28 23:30:37,614 INFO [ENGINE] Starting alerts: 16 symbols | rules=1h_choch,4h_choch,1d_choch | min_volume=30000 min_trades=50 require_fp=False | dup 30min/60s | rest=False
+2026-11-28 23:30:37,614 INFO [ENGINE] Keeping restored warm windows (no startup wipe)
+2026-11-28 23:30:37,614 INFO [ENGINE] Connecting Spot WebSocket (681 chars URL)
+2026-11-28 23:30:38,124 INFO [ENGINE] Spot WebSocket connected, receiving data
+2026-11-28 23:30:38,268 INFO [FUT] order-flow states ready for 16/16 symbols
+2026-11-28 23:30:38,327 INFO [FUT] Restored warm futures windows for 15 symbols (age 142.1min)
+2026-11-28 23:30:38,329 INFO [FUT] connecting futures feed for 16 instruments
+2026-11-28 23:30:38,779 INFO [FUT] subscribed trades + books5 for 16 instruments
+2026-11-28 23:30:40,119 INFO [FUT] REAL order-flow receiving: 8/16 symbols have trades
+2026-11-28 23:30:40,390 INFO [CHOCH] ETHUSDT 1h BEARISH CHoCH | level 1683.88000000 close 1654.84000000
+2026-11-28 23:30:40,391 INFO [CHOCH] SOLUSDT 1h BEARISH CHoCH | level 72.89000000 close 70.90000000
+2026-11-28 23:30:40,392 INFO [CHOCH] ZECUSDT 1h BEARISH CHoCH | level 737.65000000 close 724.69000000
+2026-11-28 23:30:40,393 INFO [CHOCH] BTCUSDT 1h BEARISH CHoCH | level 60390.65000000 close 59217.01000000
+2026-11-28 23:30:40,569 INFO [CHOCH] SOLUSDT 4h BEARISH CHoCH | level 69.89000000 close 69.05000000
+2026-11-28 23:30:40,569 INFO [CHOCH] ETHUSDT 4h BEARISH CHoCH | level 1648.35000000 close 1640.95000000
+2026-11-28 23:30:40,571 INFO [CHOCH] ZECUSDT 4h BEARISH CHoCH | level 776.98000000 close 776.93000000
+2026-11-28 23:30:40,667 INFO [CHOCH] BTCUSDT 4h BULLISH CHoCH | level 61622.38000000 close 61673.45000000
+2026-11-28 23:30:40,744 INFO [CHOCH] ZECUSDT 1d BEARISH CHoCH | level 1271.09000000 close 1187.02000000
+2026-11-28 23:30:40,746 INFO [CHOCH] ETHUSDT 1d BEARISH CHoCH | level 2206.28000000 close 2127.46000000
+2026-11-28 23:30:40,839 INFO [CHOCH] SOLUSDT 1d BEARISH CHoCH | level 112.52000000 close 109.62000000
+2026-11-28 23:30:40,845 INFO [CHOCH] BTCUSDT 1d BEARISH CHoCH | level 76264.00000000 close 75644.48000000
+2026-11-28 23:30:40,905 INFO [CHOCH] ZECUSDT 1w BEARISH CHoCH | level 1049.01000000 close 916.03000000
+2026-11-28 23:30:40,908 INFO [CHOCH] ETHUSDT 1w BULLISH CHoCH | level 1981.24000000 close 2463.41000000
+2026-11-28 23:30:40,997 INFO [CHOCH] SOLUSDT 1w BULLISH CHoCH | level 98.41000000 close 101.75000000
+2026-11-28 23:30:41,009 INFO [CHOCH] BTCUSDT 1w BEARISH CHoCH | level 74967.97000000 close 74851.44000000
+2026-11-28 23:30:41,077 INFO [CHOCH] XRPUSDT 1h BEARISH CHoCH | level 0.94170000 close 0.93870000
+2026-11-28 23:30:41,079 INFO [CHOCH] BNBUSDT 1h BEARISH CHoCH | level 552.78000000 close 546.62000000
+2026-11-28 23:30:41,168 INFO [CHOCH] NEARUSDT 1h BEARISH CHoCH | level 3.07500000 close 2.96400000
+2026-11-28 23:30:41,184 INFO [CHOCH] HYPEUSDT 1h BEARISH CHoCH | level 62.72000000 close 62.69000000
+2026-11-28 23:30:41,249 INFO [CHOCH] BNBUSDT 4h BULLISH CHoCH | level 563.08000000 close 565.09000000
+2026-11-28 23:30:41,251 INFO [CHOCH] XRPUSDT 4h BULLISH CHoCH | level 0.96380000 close 0.97860000
+2026-11-28 23:30:41,340 INFO [CHOCH] NEARUSDT 4h BEARISH CHoCH | level 2.84600000 close 2.81900000
+2026-11-28 23:30:41,346 INFO [CHOCH] HYPEUSDT 4h BEARISH CHoCH | level 62.75000000 close 62.62000000
+2026-11-28 23:30:41,423 INFO [CHOCH] BNBUSDT 1d BEARISH CHoCH | level 705.86000000 close 698.46000000
+2026-11-28 23:30:41,426 INFO [CHOCH] XRPUSDT 1d BEARISH CHoCH | level 1.30980000 close 1.28330000
+2026-11-28 23:30:41,499 INFO [CHOCH] HYPEUSDT 1d BEARISH CHoCH | level 76.25000000 close 74.56000000
+2026-11-28 23:30:41,523 INFO [CHOCH] NEARUSDT 1d BEARISH CHoCH | level 4.25000000 close 4.05900000
+2026-11-28 23:30:41,585 INFO [CHOCH] BNBUSDT 1w BEARISH CHoCH | level 570.31000000 close 551.07000000
+2026-11-28 23:30:41,588 INFO [CHOCH] XRPUSDT 1w BEARISH CHoCH | level 2.69750000 close 2.52820000
+2026-11-28 23:30:41,681 INFO [CHOCH] NEARUSDT 1w BEARISH CHoCH | level 1.72300000 close 1.71800000
+2026-11-28 23:30:41,761 INFO [CHOCH] TRXUSDT 1h BEARISH CHoCH | level 0.30170000 close 0.30150000
+2026-11-28 23:30:41,761 INFO [CHOCH] TRUMPUSDT 1h BEARISH CHoCH | level 0.85900000 close 0.84800000
+2026-11-28 23:30:41,823 INFO [CHOCH] UNIUSDT 1h BULLISH CHoCH | level 4.73500000 close 4.82600000
+2026-11-28 23:30:41,854 INFO [CHOCH] DOGEUSDT 1h BULLISH CHoCH | level 0.05724000 close 0.05750000
+2026-11-28 23:30:41,934 INFO [CHOCH] TRXUSDT 4h BEARISH CHoCH | level 0.30170000 close 0.30150000
+2026-11-28 23:30:41,936 INFO [CHOCH] TRUMPUSDT 4h BEARISH CHoCH | level 0.87200000 close 0.86600000
+2026-11-28 23:30:41,997 INFO [CHOCH] UNIUSDT 4h BULLISH CHoCH | level 4.85500000 close 4.88500000
+2026-11-28 23:30:42,027 INFO [CHOCH] DOGEUSDT 4h BULLISH CHoCH | level 0.05721000 close 0.05773000
+2026-11-28 23:30:42,101 INFO [CHOCH] TRUMPUSDT 1d BEARISH CHoCH | level 2.11000000 close 2.02900000
+2026-11-28 23:30:42,106 INFO [CHOCH] TRXUSDT 1d BEARISH CHoCH | level 0.32770000 close 0.32720000
+2026-11-28 23:30:42,173 INFO [CHOCH] UNIUSDT 1d BEARISH CHoCH | level 8.44700000 close 7.91000000
+2026-11-28 23:30:42,200 INFO [CHOCH] DOGEUSDT 1d BEARISH CHoCH | level 0.08229000 close 0.08008000
+2026-11-28 23:30:42,254 INFO [CHOCH] TRUMPUSDT 1w BEARISH CHoCH | level 1.81400000 close 1.73000000
+2026-11-28 23:30:42,267 INFO [CHOCH] TRXUSDT 1w BEARISH CHoCH | level 0.31080000 close 0.30540000
+2026-11-28 23:30:42,332 INFO [CHOCH] UNIUSDT 1w BULLISH CHoCH | level 4.57700000 close 5.13100000
+2026-11-28 23:30:42,364 INFO [CHOCH] DOGEUSDT 1w BEARISH CHoCH | level 0.26216000 close 0.24890000
+2026-11-28 23:30:42,428 INFO [CHOCH] PEPEUSDT 1h BEARISH CHoCH | level 0.00000343 close 0.00000342
+2026-11-28 23:30:42,437 INFO [CHOCH] LTCUSDT 1h BEARISH CHoCH | level 43.55000000 close 43.52000000
+2026-11-28 23:30:42,504 INFO [CHOCH] SUIUSDT 1h BEARISH CHoCH | level 0.66440000 close 0.65990000
+2026-11-28 23:30:42,536 INFO [CHOCH] OPUSDT 1h BEARISH CHoCH | level 0.06930000 close 0.06870000
+2026-11-28 23:30:42,600 INFO [CHOCH] PEPEUSDT 4h BULLISH CHoCH | level 0.00000347 close 0.00000363
+2026-11-28 23:30:42,606 INFO [CHOCH] LTCUSDT 4h BULLISH CHoCH | level 40.53000000 close 40.57000000
+2026-11-28 23:30:42,677 INFO [CHOCH] SUIUSDT 4h BEARISH CHoCH | level 0.64080000 close 0.63970000
+2026-11-28 23:30:42,707 INFO [CHOCH] OPUSDT 4h BULLISH CHoCH | level 0.07220000 close 0.07300000
+2026-11-28 23:30:42,776 INFO [CHOCH] PEPEUSDT 1d BEARISH CHoCH | level 0.00000459 close 0.00000452
+2026-11-28 23:30:42,778 INFO [CHOCH] LTCUSDT 1d BEARISH CHoCH | level 51.62000000 close 51.27000000
+2026-11-28 23:30:42,850 INFO [CHOCH] SUIUSDT 1d BEARISH CHoCH | level 1.10320000 close 1.04080000
+2026-11-28 23:30:42,881 INFO [CHOCH] OPUSDT 1d BEARISH CHoCH | level 0.11100000 close 0.10140000
+2026-11-28 23:30:42,930 INFO [CHOCH] PEPEUSDT 1w BULLISH CHoCH | level 0.00000310 close 0.00000410
+2026-11-28 23:30:42,940 INFO [CHOCH] LTCUSDT 1w BEARISH CHoCH | level 40.52000000 close 40.21000000
+2026-11-28 23:30:43,007 INFO [CHOCH] SUIUSDT 1w BEARISH CHoCH | level 0.78810000 close 0.75870000
+2026-11-28 23:30:43,037 INFO [CHOCH] OPUSDT 1w BEARISH CHoCH | level 0.09870000 close 0.09750000
+2026-11-28 23:31:37,724 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:32:37,805 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:33:37,898 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:34:38,004 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:35:38,124 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:36:38,253 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:37:38,390 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:38:38,536 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:39:38,691 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:40:38,853 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:41:39,029 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:42:39,213 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:43:39,404 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:44:39,605 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:45:39,824 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:46:40,048 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:47:40,275 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:48:40,504 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:49:40,740 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:50:40,990 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:51:41,247 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:52:41,508 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:53:41,773 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:54:42,054 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:55:42,330 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:56:42,612 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:57:42,906 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:58:43,205 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-28 23:59:43,505 INFO [ENGINE] State saved | alerts_today=51 connected=True
+2026-11-29 00:00:01,000 INFO [ENGINE] Daily rollover:
+Signal Summary 2026-11-28
+Alerts sent: 51
+1d_choch FLOW SELL: 5
+1h_choch FLOW BUY: 10
+1h_choch FLOW SELL: 15
+4h_choch FLOW BUY: 17
+4h_choch FLOW SELL: 4
+Most active: XRPUSDT x6, BTCUSDT x5, LINKUSDT x5, ETHUSDT x5, UNIUSDT x4
+2026-11-29 00:00:07,783 INFO [CHOCH] ZECUSDT 1h BEARISH CHoCH | level 737.65000000 close 724.69000000
+2026-11-29 00:00:07,801 INFO [CHOCH] ETHUSDT 1h BEARISH CHoCH | level 1683.88000000 close 1654.84000000
+2026-11-29 00:00:07,807 INFO [CHOCH] SOLUSDT 1h BEARISH CHoCH | level 72.89000000 close 70.90000000
+2026-11-29 00:00:08,290 INFO [CHOCH] BTCUSDT 1h BEARISH CHoCH | level 60390.65000000 close 59217.01000000
+2026-11-29 00:00:08,588 INFO [CHOCH] SOLUSDT 4h BEARISH CHoCH | level 69.89000000 close 69.05000000
+2026-11-29 00:00:08,608 INFO [CHOCH] ETHUSDT 4h BEARISH CHoCH | level 1648.35000000 close 1640.95000000
+2026-11-29 00:00:08,613 INFO [CHOCH] ZECUSDT 4h BEARISH CHoCH | level 776.98000000 close 776.93000000
+2026-11-29 00:00:09,040 INFO [CHOCH] BTCUSDT 4h BULLISH CHoCH | level 61622.38000000 close 61673.45000000
+2026-11-29 00:00:09,159 INFO [CHOCH] ZECUSDT 1d BEARISH CHoCH | level 1271.09000000 close 1187.02000000
+2026-11-29 00:00:09,227 INFO [CHOCH] SOLUSDT 1d BEARISH CHoCH | level 112.52000000 close 109.62000000
+2026-11-29 00:00:09,230 INFO [CHOCH] ETHUSDT 1d BEARISH CHoCH | level 2206.28000000 close 2127.46000000
+2026-11-29 00:00:09,509 INFO [CHOCH] BTCUSDT 1d BEARISH CHoCH | level 76264.00000000 close 75644.48000000
+2026-11-29 00:00:09,554 INFO [CHOCH] XRPUSDT 1h BEARISH CHoCH | level 0.94170000 close 0.93870000
+2026-11-29 00:00:09,620 INFO [CHOCH] BNBUSDT 1h BEARISH CHoCH | level 552.78000000 close 546.62000000
+2026-11-29 00:00:09,629 INFO [CHOCH] NEARUSDT 1h BEARISH CHoCH | level 3.07500000 close 2.96400000
+2026-11-29 00:00:09,842 INFO [CHOCH] XRPUSDT 4h BULLISH CHoCH | level 0.96380000 close 0.97860000
+2026-11-29 00:00:09,872 INFO [CHOCH] HYPEUSDT 1h BEARISH CHoCH | level 62.72000000 close 62.69000000
+2026-11-29 00:00:09,876 INFO [CHOCH] BNBUSDT 4h BULLISH CHoCH | level 563.08000000 close 565.09000000
+2026-11-29 00:00:09,907 INFO [CHOCH] NEARUSDT 4h BEARISH CHoCH | level 2.84600000 close 2.81900000
+2026-11-29 00:00:10,082 INFO [CHOCH] XRPUSDT 1d BEARISH CHoCH | level 1.30980000 close 1.28330000
+2026-11-29 00:00:10,119 INFO [CHOCH] BNBUSDT 1d BEARISH CHoCH | level 705.86000000 close 698.46000000
+2026-11-29 00:00:10,133 INFO [CHOCH] HYPEUSDT 4h BEARISH CHoCH | level 62.75000000 close 62.62000000
+2026-11-29 00:00:10,144 INFO [CHOCH] NEARUSDT 1d BEARISH CHoCH | level 4.25000000 close 4.05900000
+2026-11-29 00:00:10,345 INFO [CHOCH] TRUMPUSDT 1h BEARISH CHoCH | level 0.85900000 close 0.84800000
+2026-11-29 00:00:10,352 INFO [CHOCH] HYPEUSDT 1d BEARISH CHoCH | level 76.25000000 close 74.56000000
+2026-11-29 00:00:10,425 INFO [CHOCH] UNIUSDT 1h BULLISH CHoCH | level 4.73500000 close 4.82600000
+2026-11-29 00:00:10,441 INFO [CHOCH] TRXUSDT 1h BEARISH CHoCH | level 0.30170000 close 0.30150000
+2026-11-29 00:00:10,536 INFO [CHOCH] TRUMPUSDT 4h BEARISH CHoCH | level 0.87200000 close 0.86600000
+2026-11-29 00:00:10,612 INFO [CHOCH] DOGEUSDT 1h BULLISH CHoCH | level 0.05724000 close 0.05750000
+2026-11-29 00:00:10,625 INFO [CHOCH] UNIUSDT 4h BULLISH CHoCH | level 4.85500000 close 4.88500000
+2026-11-29 00:00:10,663 INFO [CHOCH] TRXUSDT 4h BEARISH CHoCH | level 0.30170000 close 0.30150000
+2026-11-29 00:00:10,748 INFO [CHOCH] TRUMPUSDT 1d BEARISH CHoCH | level 2.11000000 close 2.02900000
+2026-11-29 00:00:10,829 INFO [CHOCH] UNIUSDT 1d BEARISH CHoCH | level 8.44700000 close 7.91000000
+2026-11-29 00:00:10,862 INFO [CHOCH] DOGEUSDT 4h BULLISH CHoCH | level 0.05721000 close 0.05773000
+2026-11-29 00:00:10,905 INFO [CHOCH] TRXUSDT 1d BEARISH CHoCH | level 0.32770000 close 0.32720000
+2026-11-29 00:00:11,005 INFO [CHOCH] PEPEUSDT 1h BEARISH CHoCH | level 0.00000343 close 0.00000342
+2026-11-29 00:00:11,051 INFO [CHOCH] DOGEUSDT 1d BEARISH CHoCH | level 0.08229000 close 0.08008000
+2026-11-29 00:00:11,073 INFO [CHOCH] LTCUSDT 1h BEARISH CHoCH | level 43.55000000 close 43.52000000
+2026-11-29 00:00:11,114 INFO [CHOCH] SUIUSDT 1h BEARISH CHoCH | level 0.66440000 close 0.65990000
+2026-11-29 00:00:11,160 INFO [CHOCH] PEPEUSDT 4h BULLISH CHoCH | level 0.00000347 close 0.00000363
+2026-11-29 00:00:11,267 INFO [CHOCH] LTCUSDT 4h BULLISH CHoCH | level 40.53000000 close 40.57000000
+2026-11-29 00:00:11,270 INFO [CHOCH] OPUSDT 1h BEARISH CHoCH | level 0.06930000 close 0.06870000
+2026-11-29 00:00:11,303 INFO [CHOCH] SUIUSDT 4h BEARISH CHoCH | level 0.64080000 close 0.63970000
+2026-11-29 00:00:11,340 INFO [CHOCH] PEPEUSDT 1d BEARISH CHoCH | level 0.00000459 close 0.00000452
+2026-11-29 00:00:11,432 INFO [CHOCH] OPUSDT 4h BULLISH CHoCH | level 0.07220000 close 0.07300000
+2026-11-29 00:00:11,438 INFO [CHOCH] LTCUSDT 1d BEARISH CHoCH | level 51.62000000 close 51.27000000
+2026-11-29 00:00:11,459 INFO [CHOCH] SUIUSDT 1d BEARISH CHoCH | level 1.10320000 close 1.04080000
+2026-11-29 00:00:11,598 INFO [CHOCH] OPUSDT 1d BEARISH CHoCH | level 0.11100000 close 0.10140000
+2026-11-29 00:00:37,656 INFO [DIAG] health: uptime=0.5h msg_rate=92.9/s signals=0 eval_cycles=899 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 00:00:37,656 INFO [DIAG] 1d_choch gates over last 30min: underfill=100%
+2026-11-29 00:00:37,656 INFO [DIAG] 1h_choch gates over last 30min: underfill=100%
+2026-11-29 00:00:37,656 INFO [DIAG] 4h_choch gates over last 30min: underfill=100%
+2026-11-29 00:00:37,656 INFO [DIAG] all gates over last 30min: warmup=100%
+2026-11-29 00:00:43,824 INFO [ENGINE] State saved | alerts_today=0 connected=True
+2026-11-29 00:00:50,754 INFO [BTCUSDT] BTCUSDT FLOW SELL [1d_choch] | Symbol: BTCUSDT | Rule: 1d_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1d CHoCH | Current Price: 59313.79 | CVD% (1h): -40.38% | move -0.12% | VWAP dist -0.11% | vol 13,688,536 | trades 6323 | Flow (1h): INFLOW $4,080,392 | OUTFLOW $9,608,144 | NET $-5,527,752 | Size (1h): whale $-4,214,663 | mid $-1,475,225 | retail $+162,136 | avg trade $2,165 | CVD% (4h): -22.14% | move -0.05% | VWAP dist -0.06% | vol 22,812,326 | trades 18980 | Flow (4h): INFLOW $8,880,402 | OUTFLOW $13,931,925 | NET $-5,051,523 | Size (4h): whale $-4,897,944 | mid $-751,496 | retail $+597,917 | avg trade $1,202 | CVD% (15m): -6.78% | Flow (15m): INFLOW $663,940 | OUTFLOW $760,445 | NET $-96,505 | Flow accel (15m/1h): 0.17x [DECAYING (stale window)] | Flow source: WHALE vs RETAIL divergence (whale 76% of net) | Pressure test: CONFIRMED - flow and price agree | OBI (4h): -0.0577 | now +0.6065 | Lead score: 341.5 | Spread bps: 0.00 | Footprint: row 17.81, ratio 7.07x, stacked x4, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 12:00:50 AM | Alert Time (PKT): 2026-11-29 05:00:50 AM | Rule: 1h + 4h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.02% | 1h +0.02% | funding +0.0053% | flat | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (34.0h ago, level 60390.7, close 59217); [opposite] 4h Bullish CHoCH (44.0h ago, level 61622.4, close 61673.4); 1d Bearish CHoCH (1800.0h ago, level 76264, close 75644.5) | HTF context: 1w: Bearish | Futures data: PARTIAL (30m 100%, 1h 50%, 4h 100%) | Futures CVD% (1h): -15.73% | vol $25,963,707 | trades 7050 | fill 50% | Futures Flow (1h): INFLOW $10,939,238 | OUTFLOW $15,024,468 | NET $-4,085,230 | Futures Size (1h): whale $+2,579,958 | mid $+1,429,938 | retail $+75,335 | avg trade $3,683 | source WHALE-DRIVEN (63% of net) | Futures CVD% (4h): -1.58% | vol $65,777,774 | trades 25001 | fill 100% | Futures Flow (4h): INFLOW $32,369,157 | OUTFLOW $33,408,617 | NET $-1,039,461 | Futures Size (4h): whale $-2,412,176 | mid $+3,326,605 | retail $+125,031 | avg trade $2,631 | source MIXED (whale -232% of net) | Futures CVD% (15m): -21.08% | NET $-2,895,018 | fill 100% | Futures OBI: now +0.9166 | spread 0.02 bps | price 59286.5 | Futures gate: BLOCKED (weak_4h_cvd) [observe-only] | Futures feed: trades 7050 msgs (last 0.2s) | book 11351 msgs (last 0.1s)
+2026-11-29 00:01:44,156 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:02:44,473 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:03:44,810 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:04:45,150 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:05:45,488 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:06:45,835 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:07:46,190 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:08:46,545 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:09:46,890 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:10:47,241 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:11:47,590 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:12:47,930 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:13:48,277 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:14:48,627 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:15:48,989 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:16:49,382 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:17:49,755 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:18:50,131 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:19:50,499 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:20:50,865 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:21:51,238 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-11-29 00:22:51,616 INFO [LTCUSDT] LTCUSDT FLOW BUY [4h_choch] | Symbol: LTCUSDT | Rule: 4h_choch CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | Trend Filter: 4h CHoCH | Current Price: 43.69 | CVD% (30m): +5.09% | move -0.16% | VWAP dist -0.16% | vol 109,881 | trades 499 | Flow (30m): INFLOW $57,737 | OUTFLOW $52,144 | NET $+5,594 | Size (30m): whale $+9,719 | mid $+2,311 | retail $-6,436 | avg trade $220 | CVD% (1h): +10.27% | move +0.05% | VWAP dist -0.15% | vol 152,828 | trades 762 | Flow (1h): INFLOW $84,263 | OUTFLOW $68,564 | NET $+15,699 | Size (1h): whale $+7,020 | mid $+13,125 | retail $-4,446 | avg trade $201 | CVD% (15m): +4.29% | Flow (15m): INFLOW $31,924 | OUTFLOW $29,297 | NET $+2,627 | Flow accel (15m/30m): 0.84x [STEADY] | Flow source: WHALE vs RETAIL divergence (whale 174% of net) | Pressure test: PENDING - flow present, price not responding yet | OBI (short): +0.1197 | now +0.1183 | Lead score: 31.8 | Spread bps: 2.29 | Footprint: row 0.01, ratio 1.23x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 12:22:51 AM | Alert Time (PKT): 2026-11-29 05:22:51 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m -0.03% | 1h -0.08% | funding +0.0050% | flat | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: [opposite] 1h Bearish CHoCH (3.4h ago, level 43.55, close 43.52); 4h Bullish CHoCH (140.4h ago, level 40.53, close 40.57); [opposite] 1d Bearish CHoCH (1800.4h ago, level 51.62, close 51.27) | HTF context: 1w: Bearish | Futures data: PARTIAL (30m 100%, 1h 87%, 4h 100%) | Futures CVD% (30m): +37.54% | vol $242,325 | trades 503 | fill 100% | Futures Flow (30m): INFLOW $166,652 | OUTFLOW $75,673 | NET $+90,979 | Futures Size (30m): whale $+54,750 | mid $+29,912 | retail $+6,316 | avg trade $482 | source WHALE-DRIVEN (60% of net) | Futures CVD% (1h): +43.28% | vol $340,904 | trades 676 | fill 87% | Futures Flow (1h): INFLOW $244,226 | OUTFLOW $96,678 | NET $+147,548 | Futures Size (1h): whale $+109,066 | mid $+32,135 | retail $+6,347 | avg trade $504 | source WHALE-DRIVEN (74% of net) | Futures CVD% (15m): -16.62% | NET $-17,489 | fill 100% | Futures OBI: now -0.2092 | spread 2.29 bps | price 43.65 | Futures gate: BLOCKED (weak_15m_cvd) [observe-only] | Futures feed: trades 676 msgs (last 19.8s) | book 9124 msgs (last 1.3s)
+2026-11-29 00:22:51,617 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-11-29 00:23:52,006 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-11-29 00:24:52,402 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-11-29 00:25:52,794 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-11-29 00:26:53,187 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-11-29 00:27:53,580 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-11-29 00:28:53,974 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-11-29 00:29:54,379 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-11-29 00:30:37,656 INFO [DIAG] health: uptime=1.0h msg_rate=96.4/s signals=2 eval_cycles=1798 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 00:30:37,656 INFO [DIAG] 1d_choch gates over last 30min: flow_weak=86% trend_buy_against_1d_bearish=7% underfill=6% cooldown=0% signal=0%
+2026-11-29 00:30:37,657 INFO [DIAG] 1h_choch gates over last 30min: underfill=70% flow_weak=27% sym_dup=2% trend_buy_against_1h_bearish=1%
+2026-11-29 00:30:37,657 INFO [DIAG] 4h_choch gates over last 30min: underfill=70% flow_weak=27% trend_sell_against_4h_bullish=2% already_fired=1% signal=0%
+2026-11-29 00:30:52,047 INFO [BTCUSDT] BTCUSDT FLOW SELL [1h_choch] | Symbol: BTCUSDT | Rule: 1h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1h CHoCH | Current Price: 59208.91 | CVD% (30m): -10.37% | move -0.18% | VWAP dist -0.09% | vol 3,257,484 | trades 5326 | Flow (30m): INFLOW $1,459,764 | OUTFLOW $1,797,720 | NET $-337,955 | Size (30m): whale $-538,213 | mid $+126,907 | retail $+73,350 | avg trade $612 | CVD% (1h): -34.78% | move -0.29% | VWAP dist -0.25% | vol 16,914,395 | trades 11597 | Flow (1h): INFLOW $5,515,944 | OUTFLOW $11,398,451 | NET $-5,882,507 | Size (1h): whale $-4,524,175 | mid $-1,670,177 | retail $+311,845 | avg trade $1,459 | CVD% (15m): -14.61% | Flow (15m): INFLOW $856,927 | OUTFLOW $1,150,057 | NET $-293,129 | Flow accel (15m/30m): 1.41x [STEADY] | Flow source: WHALE vs RETAIL divergence (whale 159% of net) | Pressure test: CONFIRMED - flow and price agree | OBI (short): -0.1365 | now +0.8472 | Lead score: 58.7 | Spread bps: 0.00 | Footprint: row 17.76, ratio 0.13x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 12:30:52 AM | Alert Time (PKT): 2026-11-29 05:30:52 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.07% | 1h +0.09% | funding +0.0050% | flat | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (34.5h ago, level 60390.7, close 59217); [opposite] 4h Bullish CHoCH (44.5h ago, level 61622.4, close 61673.4); 1d Bearish CHoCH (1800.5h ago, level 76264, close 75644.5) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): +8.46% | vol $38,671,459 | trades 8343 | fill 100% | Futures Flow (30m): INFLOW $20,971,597 | OUTFLOW $17,699,862 | NET $+3,271,735 | Futures Size (30m): whale $-3,391,929 | mid $+393,024 | retail $-272,829 | avg trade $4,635 | source MIXED (whale -104% of net) | Futures CVD% (1h): -1.42% | vol $64,437,680 | trades 15347 | fill 100% | Futures Flow (1h): INFLOW $31,760,096 | OUTFLOW $32,677,584 | NET $-917,488 | Futures Size (1h): whale $-192,870 | mid $+1,285,819 | retail $-175,462 | avg trade $4,199 | source MIXED (whale -21% of net) | Futures CVD% (15m): +5.32% | NET $+1,353,933 | fill 100% | Futures OBI: now +0.9136 | spread 0.02 bps | price 59178.1 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 15368 msgs (last 0.4s) | book 24197 msgs (last 0.3s)
+2026-11-29 00:30:54,778 INFO [ENGINE] State saved | alerts_today=3 connected=True
+2026-11-29 00:31:55,182 INFO [ENGINE] State saved | alerts_today=3 connected=True
+2026-11-29 00:32:50,122 INFO [BNBUSDT] BNBUSDT FLOW BUY [4h_choch] | Symbol: BNBUSDT | Rule: 4h_choch CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | Trend Filter: 4h CHoCH | Current Price: 550.97 | CVD% (30m): +21.35% | move -0.20% | VWAP dist -0.05% | vol 331,703 | trades 1692 | Flow (30m): INFLOW $201,264 | OUTFLOW $130,438 | NET $+70,826 | Size (30m): whale $+87,996 | mid $-18,882 | retail $+1,712 | avg trade $196 | CVD% (1h): +22.76% | move -0.28% | VWAP dist -0.14% | vol 631,450 | trades 2720 | Flow (1h): INFLOW $387,589 | OUTFLOW $243,860 | NET $+143,729 | Size (1h): whale $+94,272 | mid $+40,191 | retail $+9,266 | avg trade $232 | CVD% (15m): +44.35% | Flow (15m): INFLOW $151,802 | OUTFLOW $58,518 | NET $+93,285 | Flow accel (15m/30m): 2.08x [ACCELERATING] | Flow source: WHALE-DRIVEN (124% of net) | Pressure test: PENDING - flow present, price not responding yet | OBI (short): +0.2249 | now +0.5346 | Lead score: 107.2 | Spread bps: 0.18 | Footprint: row 0.17, ratio 92.63x, stacked x3, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 12:32:50 AM | Alert Time (PKT): 2026-11-29 05:32:50 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.04% | 1h +0.23% | funding +0.0068% | flat | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: [opposite] 1h Bearish CHoCH (34.5h ago, level 552.78, close 546.62); 4h Bullish CHoCH (44.5h ago, level 563.08, close 565.09); [opposite] 1d Bearish CHoCH (744.5h ago, level 705.86, close 698.46) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -9.10% | vol $313,702 | trades 1027 | fill 100% | Futures Flow (30m): INFLOW $142,579 | OUTFLOW $171,123 | NET $-28,545 | Futures Size (30m): whale $-20,016 | mid $-14,941 | retail $+6,412 | avg trade $305 | source MIXED (whale -70% of net) | Futures CVD% (1h): -19.31% | vol $488,726 | trades 1870 | fill 100% | Futures Flow (1h): INFLOW $197,186 | OUTFLOW $291,541 | NET $-94,355 | Futures Size (1h): whale $-73,194 | mid $-23,197 | retail $+2,035 | avg trade $261 | source MIXED (whale -78% of net) | Futures CVD% (15m): -9.15% | NET $-9,945 | fill 100% | Futures OBI: now -0.9448 | spread 0.18 bps | price 550.77 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 1911 msgs (last 0.0s) | book 15164 msgs (last 0.1s)
+2026-11-29 00:32:50,122 INFO [UNIUSDT] UNIUSDT FLOW BUY [1h_choch] | Symbol: UNIUSDT | Rule: 1h_choch CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | Trend Filter: 1h CHoCH | Current Price: 4.679 | CVD% (30m): +4.86% | move -0.19% | VWAP dist -0.07% | vol 200,441 | trades 773 | Flow (30m): INFLOW $105,095 | OUTFLOW $95,346 | NET $+9,749 | Size (30m): whale $+15,278 | mid $+9,231 | retail $-14,761 | avg trade $259 | CVD% (1h): +23.92% | move +0.09% | VWAP dist -0.08% | vol 424,483 | trades 1088 | Flow (1h): INFLOW $263,019 | OUTFLOW $161,465 | NET $+101,554 | Size (1h): whale $+30,049 | mid $+86,450 | retail $-14,945 | avg trade $390 | CVD% (15m): +7.90% | Flow (15m): INFLOW $60,852 | OUTFLOW $51,942 | NET $+8,910 | Flow accel (15m/30m): 1.62x [ACCELERATING] | Flow source: WHALE vs RETAIL divergence (whale 157% of net) | Pressure test: PENDING - flow present, price not responding yet | OBI (short): +0.1804 | now +0.2522 | Lead score: 25.3 | Spread bps: 2.14 | Footprint: row 0.001, ratio 42.23x, stacked x2, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 12:32:50 AM | Alert Time (PKT): 2026-11-29 05:32:50 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m -0.20% | 1h -0.09% | funding +0.0031% | flat | Trend (1H): Bullish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: 1h Bullish CHoCH (46.5h ago, level 4.735, close 4.826); 4h Bullish CHoCH (44.5h ago, level 4.855, close 4.885); [opposite] 1d Bearish CHoCH (1272.5h ago, level 8.447, close 7.91) | HTF context: 1w: Bullish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -21.14% | vol $443,407 | trades 619 | fill 100% | Futures Flow (30m): INFLOW $174,831 | OUTFLOW $268,576 | NET $-93,744 | Futures Size (30m): whale $-45,781 | mid $-30,841 | retail $-17,122 | avg trade $716 | source MIXED (whale -49% of net) | Futures CVD% (1h): -7.50% | vol $680,288 | trades 1124 | fill 100% | Futures Flow (1h): INFLOW $314,634 | OUTFLOW $365,654 | NET $-51,020 | Futures Size (1h): whale $-32,456 | mid $+1,162 | retail $-19,726 | avg trade $605 | source MIXED (whale -64% of net) | Futures CVD% (15m): -18.74% | NET $-48,020 | fill 100% | Futures OBI: now -0.2966 | spread 2.14 bps | price 4.677 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 1150 msgs (last 0.4s) | book 17180 msgs (last 0.1s)
+2026-11-29 00:32:55,588 INFO [ENGINE] State saved | alerts_today=5 connected=True
+2026-11-29 00:33:56,000 INFO [ENGINE] State saved | alerts_today=5 connected=True
+2026-11-29 00:34:56,403 INFO [ENGINE] State saved | alerts_today=5 connected=True
+2026-11-29 00:35:56,813 INFO [ENGINE] State saved | alerts_today=5 connected=True
+2026-11-29 00:36:57,213 INFO [ENGINE] State saved | alerts_today=5 connected=True
+2026-11-29 00:37:57,609 INFO [ENGINE] State saved | alerts_today=5 connected=True
+2026-11-29 00:38:58,011 INFO [ENGINE] State saved | alerts_today=5 connected=True
+2026-11-29 00:39:10,358 INFO [ETHUSDT] ETHUSDT FLOW SELL [1h_choch] | Symbol: ETHUSDT | Rule: 1h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1h CHoCH | Current Price: 1640.61 | CVD% (30m): -38.80% | move -0.37% | VWAP dist -0.07% | vol 4,166,792 | trades 3581 | Flow (30m): INFLOW $1,275,102 | OUTFLOW $2,891,690 | NET $-1,616,588 | Size (30m): whale $-1,336,539 | mid $-252,556 | retail $-27,493 | avg trade $1,164 | CVD% (1h): -29.62% | move -0.51% | VWAP dist -0.13% | vol 5,118,674 | trades 5413 | Flow (1h): INFLOW $1,801,197 | OUTFLOW $3,317,477 | NET $-1,516,280 | Size (1h): whale $-1,354,783 | mid $-146,355 | retail $-15,142 | avg trade $946 | CVD% (15m): -25.05% | Flow (15m): INFLOW $926,434 | OUTFLOW $1,545,677 | NET $-619,243 | Flow accel (15m/30m): 0.65x [STEADY] | Flow source: WHALE-DRIVEN (83% of net) | Pressure test: CONFIRMED - flow and price agree | OBI (short): -0.0320 | now -0.1501 | Lead score: 105.8 | Spread bps: 0.06 | Footprint: row 0.49, ratio 18.92x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 12:39:10 AM | Alert Time (PKT): 2026-11-29 05:39:10 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.13% | 1h +0.13% | funding +0.0055% | flat | Trend (1H): Bearish | Trend (4H): Bearish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (34.7h ago, level 1683.88, close 1654.84); 4h Bearish CHoCH (92.7h ago, level 1648.35, close 1640.95); 1d Bearish CHoCH (504.7h ago, level 2206.28, close 2127.46) | HTF context: 1w: Bullish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -7.33% | vol $40,702,333 | trades 12317 | fill 100% | Futures Flow (30m): INFLOW $18,859,808 | OUTFLOW $21,842,525 | NET $-2,982,717 | Futures Size (30m): whale $+2,778,649 | mid $+933,597 | retail $-729,529 | avg trade $3,305 | source WHALE vs RETAIL divergence (whale 93% of net) | Futures CVD% (1h): -8.18% | vol $53,888,428 | trades 18382 | fill 100% | Futures Flow (1h): INFLOW $24,739,469 | OUTFLOW $29,148,959 | NET $-4,409,490 | Futures Size (1h): whale $+2,190,067 | mid $+2,649,496 | retail $-430,073 | avg trade $2,932 | source WHALE vs RETAIL divergence (whale 50% of net) | Futures CVD% (15m): +10.74% | NET $+2,387,030 | fill 100% | Futures OBI: now -0.1277 | spread 0.06 bps | price 1639.85 | Futures gate: BLOCKED (weak_15m_cvd) [observe-only] | Futures feed: trades 21122 msgs (last 0.2s) | book 33765 msgs (last 0.0s)
+2026-11-29 00:39:58,420 INFO [ENGINE] State saved | alerts_today=6 connected=True
+2026-11-29 00:40:58,826 INFO [ENGINE] State saved | alerts_today=6 connected=True
+2026-11-29 00:41:59,256 INFO [ENGINE] State saved | alerts_today=6 connected=True
+2026-11-29 00:42:59,672 INFO [ENGINE] State saved | alerts_today=6 connected=True
+2026-11-29 00:44:00,086 INFO [ENGINE] State saved | alerts_today=6 connected=True
+2026-11-29 00:45:00,490 INFO [ENGINE] State saved | alerts_today=6 connected=True
+2026-11-29 00:46:00,901 INFO [ENGINE] State saved | alerts_today=6 connected=True
+2026-11-29 00:47:01,317 INFO [ENGINE] State saved | alerts_today=6 connected=True
+2026-11-29 00:47:46,924 INFO [PEPEUSDT] PEPEUSDT FLOW BUY [4h_choch] | Symbol: PEPEUSDT | Rule: 4h_choch CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | Trend Filter: 4h CHoCH | Current Price: 3.38e-06 | CVD% (30m): +26.08% | move +0.30% | VWAP dist +0.24% | vol 115,791 | trades 168 | Flow (30m): INFLOW $72,997 | OUTFLOW $42,794 | NET $+30,202 | Size (30m): whale $+29,845 | mid $+3,604 | retail $-3,246 | avg trade $689 | CVD% (1h): +16.36% | move +0.00% | VWAP dist +0.19% | vol 229,673 | trades 299 | Flow (1h): INFLOW $133,622 | OUTFLOW $96,051 | NET $+37,572 | Size (1h): whale $+12,368 | mid $+20,546 | retail $+4,657 | avg trade $768 | CVD% (15m): +53.34% | Flow (15m): INFLOW $19,317 | OUTFLOW $5,878 | NET $+13,439 | Flow accel (15m/30m): 2.04x [ACCELERATING] | Flow source: WHALE vs RETAIL divergence (whale 99% of net) | Pressure test: CONFIRMED - flow and price agree | OBI (short): +0.4177 | now +0.3557 | Lead score: 87.9 | Spread bps: 29.63 | Footprint: row 1e-08, ratio 259.46x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 12:47:46 AM | Alert Time (PKT): 2026-11-29 05:47:46 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.05% | 1h +0.31% | funding -0.0459% | NEW LONGS (strong) | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: [opposite] 1h Bearish CHoCH (12.8h ago, level 3.43e-06, close 3.42e-06); 4h Bullish CHoCH (132.8h ago, level 3.47e-06, close 3.63e-06); [opposite] 1d Bearish CHoCH (432.8h ago, level 4.59e-06, close 4.52e-06) | HTF context: 1w: Bullish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): +23.69% | vol $772,682 | trades 3097 | fill 100% | Futures Flow (30m): INFLOW $477,847 | OUTFLOW $294,835 | NET $+183,012 | Futures Size (30m): whale $+40,231 | mid $+75,302 | retail $+67,479 | avg trade $249 | source RETAIL-DRIVEN (chop risk) | Futures CVD% (1h): +23.13% | vol $1,246,934 | trades 5437 | fill 100% | Futures Flow (1h): INFLOW $767,700 | OUTFLOW $479,234 | NET $+288,465 | Futures Size (1h): whale $+74,164 | mid $+128,233 | retail $+86,069 | avg trade $229 | source MIXED (whale 26% of net) | Futures CVD% (15m): +50.59% | NET $+167,319 | fill 100% | Futures OBI: now -0.7662 | spread 0.30 bps | price 3.3734e-06 | Futures gate: BLOCKED (weak_obi) [observe-only] | Futures feed: trades 6731 msgs (last 0.0s) | book 20257 msgs (last 0.1s)
+2026-11-29 00:48:01,730 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:49:02,159 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:50:02,564 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:51:02,978 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:52:03,411 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:53:03,826 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:54:04,255 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:55:04,679 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:56:05,120 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:57:05,556 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:58:05,975 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 00:59:06,391 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 01:00:06,792 INFO [CHOCH] ETHUSDT 1h BEARISH CHoCH | level 1683.88000000 close 1654.84000000
+2026-11-29 01:00:06,792 INFO [CHOCH] SOLUSDT 1h BEARISH CHoCH | level 72.89000000 close 70.90000000
+2026-11-29 01:00:06,792 INFO [CHOCH] BTCUSDT 1h BEARISH CHoCH | level 60390.65000000 close 59217.01000000
+2026-11-29 01:00:06,792 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 01:00:06,792 INFO [CHOCH] ZECUSDT 1h BEARISH CHoCH | level 737.65000000 close 724.69000000
+2026-11-29 01:00:07,738 INFO [CHOCH] BNBUSDT 1h BEARISH CHoCH | level 552.78000000 close 546.62000000
+2026-11-29 01:00:07,742 INFO [CHOCH] XRPUSDT 1h BEARISH CHoCH | level 0.94170000 close 0.93870000
+2026-11-29 01:00:07,743 INFO [CHOCH] NEARUSDT 1h BEARISH CHoCH | level 3.07500000 close 2.96400000
+2026-11-29 01:00:07,745 INFO [CHOCH] HYPEUSDT 1h BEARISH CHoCH | level 62.72000000 close 62.69000000
+2026-11-29 01:00:08,370 INFO [CHOCH] TRUMPUSDT 1h BEARISH CHoCH | level 0.85900000 close 0.84800000
+2026-11-29 01:00:08,379 INFO [CHOCH] TRXUSDT 1h BEARISH CHoCH | level 0.30170000 close 0.30150000
+2026-11-29 01:00:08,463 INFO [CHOCH] UNIUSDT 1h BULLISH CHoCH | level 4.73500000 close 4.82600000
+2026-11-29 01:00:08,533 INFO [CHOCH] DOGEUSDT 1h BULLISH CHoCH | level 0.05724000 close 0.05750000
+2026-11-29 01:00:08,780 INFO [CHOCH] LTCUSDT 1h BEARISH CHoCH | level 43.55000000 close 43.52000000
+2026-11-29 01:00:08,787 INFO [CHOCH] PEPEUSDT 1h BEARISH CHoCH | level 0.00000343 close 0.00000342
+2026-11-29 01:00:08,846 INFO [CHOCH] SUIUSDT 1h BEARISH CHoCH | level 0.66440000 close 0.65990000
+2026-11-29 01:00:08,903 INFO [CHOCH] OPUSDT 1h BEARISH CHoCH | level 0.06930000 close 0.06870000
+2026-11-29 01:00:37,657 INFO [DIAG] health: uptime=1.5h msg_rate=98.3/s signals=7 eval_cycles=2698 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 01:00:37,657 INFO [DIAG] 1d_choch gates over last 30min: flow_weak=77% trend_buy_against_1d_bearish=15% underfill=6% cooldown=1%
+2026-11-29 01:00:37,658 INFO [DIAG] 1h_choch gates over last 30min: flow_weak=70% trend_buy_against_1h_bearish=23% already_fired=7% trend_sell_against_1h_bullish=0% trend_1h_refresh_pending=0% sym_dup=0% signal=0%
+2026-11-29 01:00:37,658 INFO [DIAG] 4h_choch gates over last 30min: flow_weak=70% trend_buy_against_4h_bearish=14% already_fired=9% sym_dup=4% trend_sell_against_4h_bullish=2% signal=0%
+2026-11-29 01:01:07,204 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 01:02:07,610 INFO [ENGINE] State saved | alerts_today=7 connected=True
+2026-11-29 01:02:51,549 INFO [UNIUSDT] UNIUSDT FLOW BUY [4h_choch] | Symbol: UNIUSDT | Rule: 4h_choch CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | Trend Filter: 4h CHoCH | Current Price: 4.676 | CVD% (30m): +6.48% | move -0.09% | VWAP dist +0.09% | vol 54,583 | trades 228 | Flow (30m): INFLOW $29,060 | OUTFLOW $25,523 | NET $+3,537 | Size (30m): whale $+0 | mid $+5,881 | retail $-2,344 | avg trade $239 | CVD% (1h): +5.21% | move -0.26% | VWAP dist -0.09% | vol 255,023 | trades 1001 | Flow (1h): INFLOW $134,154 | OUTFLOW $120,869 | NET $+13,285 | Size (1h): whale $+9,467 | mid $+27,211 | retail $-23,392 | avg trade $255 | CVD% (15m): +6.05% | Flow (15m): INFLOW $16,309 | OUTFLOW $14,447 | NET $+1,861 | Flow accel (15m/30m): 0.93x [STEADY] | Flow source: MIXED (whale 0% of net) | Pressure test: PENDING - flow present, price not responding yet | OBI (short): +0.1878 | now +0.1616 | Lead score: 75.8 | Spread bps: 2.14 | Footprint: row 0.001, ratio 0.56x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 01:02:51 AM | Alert Time (PKT): 2026-11-29 06:02:51 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.02% | 1h -0.13% | funding +0.0026% | flat | Trend (1H): Bullish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: 1h Bullish CHoCH (47.0h ago, level 4.735, close 4.826); 4h Bullish CHoCH (45.0h ago, level 4.855, close 4.885); [opposite] 1d Bearish CHoCH (1273.0h ago, level 8.447, close 7.91) | HTF context: 1w: Bullish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): +8.07% | vol $282,460 | trades 443 | fill 100% | Futures Flow (30m): INFLOW $152,627 | OUTFLOW $129,834 | NET $+22,793 | Futures Size (30m): whale $+0 | mid $+32,932 | retail $-10,140 | avg trade $638 | source MIXED (whale 0% of net) | Futures CVD% (1h): -20.44% | vol $653,596 | trades 1013 | fill 100% | Futures Flow (1h): INFLOW $260,002 | OUTFLOW $393,594 | NET $-133,592 | Futures Size (1h): whale $-45,781 | mid $-49,718 | retail $-38,093 | avg trade $645 | source MIXED (whale -34% of net) | Futures CVD% (15m): -33.84% | NET $-36,581 | fill 100% | Futures OBI: now -0.1730 | spread 2.14 bps | price 4.671 | Futures gate: BLOCKED (weak_1h_cvd) [observe-only] | Futures feed: trades 1544 msgs (last 7.0s) | book 26291 msgs (last 0.1s)
+2026-11-29 01:03:08,023 INFO [ENGINE] State saved | alerts_today=8 connected=True
+2026-11-29 01:04:08,450 INFO [ENGINE] State saved | alerts_today=8 connected=True
+2026-11-29 01:05:08,854 INFO [ENGINE] State saved | alerts_today=8 connected=True
+2026-11-29 01:06:09,261 INFO [ENGINE] State saved | alerts_today=8 connected=True
+2026-11-29 01:07:09,674 INFO [ENGINE] State saved | alerts_today=8 connected=True
+2026-11-29 01:08:10,092 INFO [ENGINE] State saved | alerts_today=8 connected=True
+2026-11-29 01:09:10,501 INFO [ENGINE] State saved | alerts_today=8 connected=True
+2026-11-29 01:10:10,904 INFO [ENGINE] State saved | alerts_today=8 connected=True
+2026-11-29 01:11:11,311 INFO [ENGINE] State saved | alerts_today=8 connected=True
+2026-11-29 01:12:11,716 INFO [ENGINE] State saved | alerts_today=8 connected=True
+2026-11-29 01:12:15,888 INFO [ETHUSDT] ETHUSDT FLOW SELL [4h_choch] | Symbol: ETHUSDT | Rule: 4h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 4h CHoCH | Current Price: 1641.02 | CVD% (30m): -4.30% | move -0.00% | VWAP dist -0.05% | vol 1,010,675 | trades 2847 | Flow (30m): INFLOW $483,623 | OUTFLOW $527,052 | NET $-43,430 | Size (30m): whale $-42,427 | mid $+11,037 | retail $-12,039 | avg trade $355 | CVD% (1h): -29.60% | move -0.32% | VWAP dist -0.04% | vol 5,195,937 | trades 6596 | Flow (1h): INFLOW $1,829,075 | OUTFLOW $3,366,862 | NET $-1,537,787 | Size (1h): whale $-1,424,247 | mid $-90,400 | retail $-23,139 | avg trade $788 | CVD% (15m): -11.13% | Flow (15m): INFLOW $220,283 | OUTFLOW $275,451 | NET $-55,168 | Flow accel (15m/30m): 2.59x [ACCELERATING] | Flow source: WHALE-DRIVEN (98% of net) | Pressure test: PENDING - flow present, price not responding yet | OBI (short): -0.1162 | now -0.5588 | Lead score: 85.9 | Spread bps: 0.06 | Footprint: row 0.49, ratio 0.84x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 01:12:15 AM | Alert Time (PKT): 2026-11-29 06:12:15 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.10% | 1h +0.32% | funding +0.0059% | NEW SHORTS (strong) | Trend (1H): Bearish | Trend (4H): Bearish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (35.2h ago, level 1683.88, close 1654.84); 4h Bearish CHoCH (93.2h ago, level 1648.35, close 1640.95); 1d Bearish CHoCH (505.2h ago, level 2206.28, close 2127.46) | HTF context: 1w: Bullish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): +9.52% | vol $16,222,181 | trades 9822 | fill 100% | Futures Flow (30m): INFLOW $8,882,906 | OUTFLOW $7,339,275 | NET $+1,543,631 | Futures Size (30m): whale $+710,682 | mid $-1,486,226 | retail $-768,087 | avg trade $1,652 | source WHALE vs RETAIL divergence (whale 46% of net) | Futures CVD% (1h): -0.17% | vol $57,720,569 | trades 22623 | fill 100% | Futures Flow (1h): INFLOW $28,811,751 | OUTFLOW $28,908,818 | NET $-97,066 | Futures Size (1h): whale $+2,111,756 | mid $-550,227 | retail $-1,464,462 | avg trade $2,551 | source WHALE vs RETAIL divergence (whale 2176% of net) | Futures CVD% (15m): +3.81% | NET $+290,441 | fill 100% | Futures OBI: now -0.8708 | spread 0.06 bps | price 1640.36 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 31772 msgs (last 0.6s) | book 51081 msgs (last 0.0s)
+2026-11-29 01:13:12,134 INFO [ENGINE] State saved | alerts_today=9 connected=True
+2026-11-29 01:14:12,555 INFO [ENGINE] State saved | alerts_today=9 connected=True
+2026-11-29 01:15:12,964 INFO [ENGINE] State saved | alerts_today=9 connected=True
+2026-11-29 01:16:13,376 INFO [ENGINE] State saved | alerts_today=9 connected=True
+2026-11-29 01:17:13,794 INFO [ENGINE] State saved | alerts_today=9 connected=True
+2026-11-29 01:18:14,203 INFO [ENGINE] State saved | alerts_today=9 connected=True
+2026-11-29 01:19:00,231 INFO [XRPUSDT] XRPUSDT FLOW SELL [1h_choch] | Symbol: XRPUSDT | Rule: 1h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1h CHoCH | Current Price: 0.9373 | CVD% (30m): -19.03% | move +0.04% | VWAP dist -0.07% | vol 755,443 | trades 1139 | Flow (30m): INFLOW $305,857 | OUTFLOW $449,586 | NET $-143,729 | Size (30m): whale $-10,476 | mid $-101,781 | retail $-31,471 | avg trade $663 | CVD% (1h): -19.87% | move -0.10% | VWAP dist -0.03% | vol 1,243,596 | trades 1835 | Flow (1h): INFLOW $498,251 | OUTFLOW $745,345 | NET $-247,094 | Size (1h): whale $-16,094 | mid $-127,280 | retail $-103,720 | avg trade $678 | CVD% (15m): -13.61% | Flow (15m): INFLOW $255,756 | OUTFLOW $336,363 | NET $-80,607 | Flow accel (15m/30m): 0.72x [STEADY] | Flow source: RETAIL-DRIVEN (chop risk) | Pressure test: PENDING - flow present, price not responding yet | OBI (short): -0.0305 | now -0.0607 | Lead score: 380.5 | Spread bps: 1.07 | Footprint: row 0.0003, ratio 3.25x, stacked x2, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 01:19:00 AM | Alert Time (PKT): 2026-11-29 06:19:00 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.12% | 1h +0.33% | funding +0.0029% | NEW SHORTS (strong) | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (35.3h ago, level 0.9417, close 0.9387); [opposite] 4h Bullish CHoCH (45.3h ago, level 0.9638, close 0.9786); 1d Bearish CHoCH (1801.3h ago, level 1.3098, close 1.2833) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -13.53% | vol $981,043 | trades 1368 | fill 100% | Futures Flow (30m): INFLOW $424,178 | OUTFLOW $556,865 | NET $-132,687 | Futures Size (30m): whale $+221,946 | mid $-35,611 | retail $-53,648 | avg trade $717 | source WHALE vs RETAIL divergence (whale 167% of net) | Futures CVD% (1h): -8.82% | vol $3,095,535 | trades 2914 | fill 100% | Futures Flow (1h): INFLOW $1,411,237 | OUTFLOW $1,684,298 | NET $-273,061 | Futures Size (1h): whale $+391,830 | mid $-5,950 | retail $-112,818 | avg trade $1,062 | source WHALE vs RETAIL divergence (whale 143% of net) | Futures CVD% (15m): -28.90% | NET $-184,621 | fill 100% | Futures OBI: now -0.2955 | spread 1.07 bps | price 0.9369 | Futures gate: ALIGNED (aligned) [observe-only] | Futures feed: trades 5481 msgs (last 1.5s) | book 42810 msgs (last 0.1s)
+2026-11-29 01:19:14,629 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:20:15,046 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:21:15,467 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:22:15,879 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:23:16,295 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:24:16,717 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:25:17,138 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:26:17,572 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:27:17,989 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:28:18,423 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:29:18,840 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:30:19,269 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:30:37,658 INFO [DIAG] health: uptime=2.0h msg_rate=94.0/s signals=10 eval_cycles=3597 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 01:30:37,658 INFO [DIAG] 1d_choch gates over last 30min: flow_weak=68% trend_buy_against_1d_bearish=26% underfill=6% cooldown=0%
+2026-11-29 01:30:37,658 INFO [DIAG] 1h_choch gates over last 30min: flow_weak=64% trend_buy_against_1h_bearish=28% already_fired=6% trend_sell_against_1h_bullish=2% signal=0%
+2026-11-29 01:30:37,659 INFO [DIAG] 4h_choch gates over last 30min: flow_weak=64% trend_buy_against_4h_bearish=18% already_fired=14% trend_sell_against_4h_bullish=4% sym_dup=0% signal=0%
+2026-11-29 01:31:19,689 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:32:20,137 INFO [ENGINE] State saved | alerts_today=10 connected=True
+2026-11-29 01:33:15,013 INFO [OPUSDT] OPUSDT FLOW SELL [1h_choch] | Symbol: OPUSDT | Rule: 1h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1h CHoCH | Current Price: 0.0664 | CVD% (30m): -39.58% | move -0.30% | VWAP dist -0.20% | vol 72,714 | trades 277 | Flow (30m): INFLOW $21,966 | OUTFLOW $50,748 | NET $-28,782 | Size (30m): whale $-14,570 | mid $-13,842 | retail $-371 | avg trade $263 | CVD% (1h): -33.64% | move -0.60% | VWAP dist -0.17% | vol 190,738 | trades 1012 | Flow (1h): INFLOW $63,289 | OUTFLOW $127,450 | NET $-64,161 | Size (1h): whale $-19,570 | mid $-32,479 | retail $-12,112 | avg trade $188 | CVD% (15m): -67.77% | Flow (15m): INFLOW $4,267 | OUTFLOW $22,207 | NET $-17,940 | Flow accel (15m/30m): 1.71x [ACCELERATING] | Flow source: MIXED (whale 51% of net) | Pressure test: CONFIRMED - flow and price agree | OBI (short): -0.0300 | now -0.0394 | Lead score: 131.8 | Spread bps: 15.05 | Footprint: row 0.0001, ratio 5.10x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 01:33:15 AM | Alert Time (PKT): 2026-11-29 06:33:15 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.28% | 1h +0.95% | funding -0.0115% | NEW SHORTS (strong) | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (20.6h ago, level 0.0693, close 0.0687); [opposite] 4h Bullish CHoCH (41.6h ago, level 0.0722, close 0.073); 1d Bearish CHoCH (745.6h ago, level 0.111, close 0.1014) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 51%) | Futures CVD% (30m): +11.42% | vol $256,418 | trades 3046 | fill 100% | Futures Flow (30m): INFLOW $142,856 | OUTFLOW $113,562 | NET $+29,294 | Futures Size (30m): whale $-7,283 | mid $-19,174 | retail $-2,837 | avg trade $84 | source MIXED (whale -25% of net) | Futures CVD% (1h): +7.04% | vol $699,111 | trades 7423 | fill 100% | Futures Flow (1h): INFLOW $374,162 | OUTFLOW $324,949 | NET $+49,213 | Futures Size (1h): whale $-10,695 | mid $-32,563 | retail $-5,955 | avg trade $94 | source MIXED (whale -22% of net) | Futures CVD% (15m): +17.67% | NET $+20,476 | fill 100% | Futures OBI: now +0.0687 | spread 1.51 bps | price 0.06636 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 22951 msgs (last 1.9s) | book 59036 msgs (last 0.3s)
+2026-11-29 01:33:20,573 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:34:20,992 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:35:21,436 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:36:21,854 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:37:22,307 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:38:22,739 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:39:23,163 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:40:23,596 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:41:24,023 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:42:24,457 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:43:24,904 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:44:25,365 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:45:25,794 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:46:26,228 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:47:26,656 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:48:27,112 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:49:27,567 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:50:28,025 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:51:28,482 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:52:28,926 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:53:29,372 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:54:29,809 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:55:30,274 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:56:30,758 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:57:31,224 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:58:31,710 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 01:59:32,169 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 02:00:07,010 INFO [CHOCH] SOLUSDT 1h BEARISH CHoCH | level 72.89000000 close 70.90000000
+2026-11-29 02:00:07,049 INFO [CHOCH] BTCUSDT 1h BEARISH CHoCH | level 60390.65000000 close 59217.01000000
+2026-11-29 02:00:07,086 INFO [CHOCH] ETHUSDT 1h BEARISH CHoCH | level 1683.88000000 close 1654.84000000
+2026-11-29 02:00:07,110 INFO [CHOCH] ZECUSDT 1h BEARISH CHoCH | level 737.65000000 close 724.69000000
+2026-11-29 02:00:07,449 INFO [CHOCH] XRPUSDT 1h BEARISH CHoCH | level 0.94170000 close 0.93870000
+2026-11-29 02:00:07,537 INFO [CHOCH] BNBUSDT 1h BEARISH CHoCH | level 552.78000000 close 546.62000000
+2026-11-29 02:00:07,544 INFO [CHOCH] NEARUSDT 1h BEARISH CHoCH | level 3.07500000 close 2.96400000
+2026-11-29 02:00:07,546 INFO [CHOCH] HYPEUSDT 1h BEARISH CHoCH | level 62.72000000 close 62.69000000
+2026-11-29 02:00:07,800 INFO [CHOCH] TRUMPUSDT 1h BEARISH CHoCH | level 0.85900000 close 0.84800000
+2026-11-29 02:00:07,879 INFO [CHOCH] UNIUSDT 1h BULLISH CHoCH | level 4.73500000 close 4.82600000
+2026-11-29 02:00:07,916 INFO [CHOCH] DOGEUSDT 1h BULLISH CHoCH | level 0.05724000 close 0.05750000
+2026-11-29 02:00:07,926 INFO [CHOCH] TRXUSDT 1h BEARISH CHoCH | level 0.30170000 close 0.30150000
+2026-11-29 02:00:08,107 INFO [CHOCH] PEPEUSDT 1h BEARISH CHoCH | level 0.00000343 close 0.00000342
+2026-11-29 02:00:08,184 INFO [CHOCH] LTCUSDT 1h BULLISH CHoCH | level 43.92000000 close 43.96000000
+2026-11-29 02:00:08,222 INFO [CHOCH] SUIUSDT 1h BEARISH CHoCH | level 0.66440000 close 0.65990000
+2026-11-29 02:00:08,232 INFO [CHOCH] OPUSDT 1h BEARISH CHoCH | level 0.06930000 close 0.06870000
+2026-11-29 02:00:32,638 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 02:00:37,659 INFO [DIAG] health: uptime=2.5h msg_rate=88.2/s signals=11 eval_cycles=4496 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 02:00:37,659 INFO [DIAG] 1d_choch gates over last 30min: flow_weak=90% trend_buy_against_1d_bearish=10%
+2026-11-29 02:00:37,659 INFO [DIAG] 1h_choch gates over last 30min: flow_weak=80% already_fired=10% trend_buy_against_1h_bearish=10% trend_sell_against_1h_bullish=1% trend_1h_refresh_pending=0% signal=0%
+2026-11-29 02:00:37,659 INFO [DIAG] 4h_choch gates over last 30min: flow_weak=80% trend_sell_against_4h_bullish=8% trend_buy_against_4h_bearish=6% already_fired=6%
+2026-11-29 02:01:33,099 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 02:02:33,541 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 02:03:33,996 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 02:04:34,469 INFO [ENGINE] State saved | alerts_today=11 connected=True
+2026-11-29 02:05:06,527 INFO [BNBUSDT] BNBUSDT FLOW SELL [1h_choch] | Symbol: BNBUSDT | Rule: 1h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1h CHoCH | Current Price: 551.95 | CVD% (30m): -7.57% | move +0.11% | VWAP dist +0.11% | vol 324,154 | trades 1729 | Flow (30m): INFLOW $149,806 | OUTFLOW $174,348 | NET $-24,542 | Size (30m): whale $+12,438 | mid $-39,972 | retail $+2,992 | avg trade $187 | CVD% (1h): -22.88% | move +0.09% | VWAP dist +0.14% | vol 747,381 | trades 3457 | Flow (1h): INFLOW $288,188 | OUTFLOW $459,193 | NET $-171,005 | Size (1h): whale $+0 | mid $-144,417 | retail $-26,589 | avg trade $216 | CVD% (15m): -9.17% | Flow (15m): INFLOW $32,101 | OUTFLOW $38,583 | NET $-6,482 | Flow accel (15m/30m): 1.21x [STEADY] | Flow source: MIXED (whale -51% of net) | Pressure test: PENDING - flow present, price not responding yet | OBI (short): -0.0854 | now +0.1534 | Lead score: 69.6 | Spread bps: 0.18 | Footprint: row 0.17, ratio 0.26x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 02:05:06 AM | Alert Time (PKT): 2026-11-29 07:05:06 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.21% | 1h +0.44% | funding +0.0093% | NEW LONGS (strong) | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (36.1h ago, level 552.78, close 546.62); [opposite] 4h Bullish CHoCH (46.1h ago, level 563.08, close 565.09); 1d Bearish CHoCH (746.1h ago, level 705.86, close 698.46) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): +17.11% | vol $305,429 | trades 1375 | fill 100% | Futures Flow (30m): INFLOW $178,844 | OUTFLOW $126,585 | NET $+52,259 | Futures Size (30m): whale $-31,591 | mid $-10,850 | retail $-9,818 | avg trade $222 | source MIXED (whale -60% of net) | Futures CVD% (1h): +11.13% | vol $575,059 | trades 2512 | fill 100% | Futures Flow (1h): INFLOW $319,520 | OUTFLOW $255,539 | NET $+63,981 | Futures Size (1h): whale $-11,600 | mid $-7,261 | retail $-45,120 | avg trade $229 | source MIXED (whale -18% of net) | Futures CVD% (15m): +39.83% | NET $+30,186 | fill 100% | Futures OBI: now +0.8695 | spread 0.18 bps | price 551.79 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 5651 msgs (last 1.5s) | book 36459 msgs (last 0.2s)
+2026-11-29 02:05:34,934 INFO [ENGINE] State saved | alerts_today=12 connected=True
+2026-11-29 02:06:35,390 INFO [ENGINE] State saved | alerts_today=12 connected=True
+2026-11-29 02:06:40,732 INFO [OPUSDT] OPUSDT FLOW BUY [4h_choch] | Symbol: OPUSDT | Rule: 4h_choch CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | Trend Filter: 4h CHoCH | Current Price: 0.0668 | CVD% (30m): +41.63% | move +0.75% | VWAP dist +0.33% | vol 125,612 | trades 163 | Flow (30m): INFLOW $88,952 | OUTFLOW $36,660 | NET $+52,292 | Size (30m): whale $+50,370 | mid $+7,886 | retail $-5,965 | avg trade $771 | CVD% (1h): +14.23% | move +0.60% | VWAP dist +0.35% | vol 194,017 | trades 412 | Flow (1h): INFLOW $110,814 | OUTFLOW $83,203 | NET $+27,611 | Size (1h): whale $+36,554 | mid $-5,259 | retail $-3,684 | avg trade $471 | CVD% (15m): +57.02% | Flow (15m): INFLOW $71,069 | OUTFLOW $19,455 | NET $+51,614 | Flow accel (15m/30m): 1.37x [STEADY] | Flow source: WHALE vs RETAIL divergence (whale 96% of net) | Pressure test: CONFIRMED - flow and price agree | OBI (short): +0.0300 | now +0.0641 | Lead score: 55.2 | Spread bps: 14.98 | Footprint: row 0.0001, ratio 2.64x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 02:06:40 AM | Alert Time (PKT): 2026-11-29 07:06:40 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m -0.05% | 1h +0.53% | funding -0.0060% | NEW LONGS (strong) | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: [opposite] 1h Bearish CHoCH (21.1h ago, level 0.0693, close 0.0687); 4h Bullish CHoCH (42.1h ago, level 0.0722, close 0.073); [opposite] 1d Bearish CHoCH (746.1h ago, level 0.111, close 0.1014) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 65%) | Futures CVD% (30m): +31.73% | vol $320,279 | trades 2817 | fill 100% | Futures Flow (30m): INFLOW $210,958 | OUTFLOW $109,321 | NET $+101,637 | Futures Size (30m): whale $+48,632 | mid $+45,000 | retail $+8,004 | avg trade $114 | source MIXED (whale 48% of net) | Futures CVD% (1h): +25.36% | vol $566,591 | trades 5642 | fill 100% | Futures Flow (1h): INFLOW $355,149 | OUTFLOW $211,442 | NET $+143,706 | Futures Size (1h): whale $+64,993 | mid $+63,525 | retail $+15,189 | avg trade $100 | source MIXED (whale 45% of net) | Futures CVD% (15m): +42.28% | NET $+85,518 | fill 100% | Futures OBI: now +0.3165 | spread 1.50 bps | price 0.06674 | Futures gate: ALIGNED (aligned) [observe-only] | Futures feed: trades 25999 msgs (last 0.8s) | book 72983 msgs (last 0.1s)
+2026-11-29 02:07:35,857 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:08:36,345 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:09:36,837 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:10:37,334 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:11:37,819 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:12:38,291 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:13:38,767 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:14:39,241 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:15:39,734 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:16:40,221 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:17:40,699 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:18:41,188 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:19:41,668 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:20:42,163 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:21:42,669 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:22:43,159 INFO [ENGINE] State saved | alerts_today=13 connected=True
+2026-11-29 02:22:56,000 INFO [BTCUSDT] BTCUSDT FLOW BUY [4h_choch] | Symbol: BTCUSDT | Rule: 4h_choch CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | Trend Filter: 4h CHoCH | Current Price: 59342.01 | CVD% (30m): +22.99% | move +0.17% | VWAP dist +0.02% | vol 9,036,905 | trades 7166 | Flow (30m): INFLOW $5,557,168 | OUTFLOW $3,479,737 | NET $+2,077,431 | Size (30m): whale $+1,658,318 | mid $+141,306 | retail $+277,807 | avg trade $1,261 | CVD% (1h): +14.85% | move +0.35% | VWAP dist +0.10% | vol 14,077,057 | trades 12847 | Flow (1h): INFLOW $8,083,816 | OUTFLOW $5,993,241 | NET $+2,090,575 | Size (1h): whale $+575,190 | mid $+1,031,441 | retail $+483,945 | avg trade $1,096 | CVD% (15m): +23.41% | Flow (15m): INFLOW $3,775,951 | OUTFLOW $2,343,300 | NET $+1,432,651 | Flow accel (15m/30m): 1.02x [STEADY] | Flow source: WHALE-DRIVEN (80% of net) | Pressure test: CONFIRMED - flow and price agree | OBI (short): +0.0309 | now +0.9729 | Lead score: 133.7 | Spread bps: 0.00 | Footprint: row 17.8, ratio 48.98x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 02:22:55 AM | Alert Time (PKT): 2026-11-29 07:22:55 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.08% | 1h +0.15% | funding +0.0040% | flat | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: [opposite] 1h Bearish CHoCH (36.4h ago, level 60390.7, close 59217); 4h Bullish CHoCH (46.4h ago, level 61622.4, close 61673.4); [opposite] 1d Bearish CHoCH (1802.4h ago, level 76264, close 75644.5) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -4.59% | vol $51,876,547 | trades 12337 | fill 100% | Futures Flow (30m): INFLOW $24,746,448 | OUTFLOW $27,130,099 | NET $-2,383,651 | Futures Size (30m): whale $-5,684,927 | mid $+2,461,475 | retail $+839,800 | avg trade $4,205 | source MIXED (whale -238% of net) | Futures CVD% (1h): -1.70% | vol $79,148,301 | trades 20838 | fill 100% | Futures Flow (1h): INFLOW $38,899,885 | OUTFLOW $40,248,416 | NET $-1,348,531 | Futures Size (1h): whale $-5,857,886 | mid $+2,979,305 | retail $+1,530,051 | avg trade $3,798 | source MIXED (whale -434% of net) | Futures CVD% (15m): -23.29% | NET $-6,297,488 | fill 100% | Futures OBI: now +0.6150 | spread 0.02 bps | price 59312.2 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 52904 msgs (last 1.9s) | book 71530 msgs (last 0.0s)
+2026-11-29 02:23:43,653 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:24:44,139 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:25:44,626 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:26:45,115 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:27:45,601 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:28:46,065 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:29:46,532 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:30:37,659 INFO [DIAG] health: uptime=3.0h msg_rate=85.9/s signals=14 eval_cycles=5395 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 02:30:37,659 INFO [DIAG] 1d_choch gates over last 30min: flow_weak=92% trend_buy_against_1d_bearish=8%
+2026-11-29 02:30:37,659 INFO [DIAG] 1h_choch gates over last 30min: flow_weak=80% trend_buy_against_1h_bearish=10% already_fired=8% trend_sell_against_1h_bullish=2% signal=0%
+2026-11-29 02:30:37,660 INFO [DIAG] 4h_choch gates over last 30min: flow_weak=80% already_fired=10% trend_sell_against_4h_bullish=6% trend_buy_against_4h_bearish=3% signal=0%
+2026-11-29 02:30:46,982 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:31:47,454 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:32:47,920 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:33:48,396 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:34:48,862 INFO [ENGINE] State saved | alerts_today=14 connected=True
+2026-11-29 02:35:40,940 INFO [ZECUSDT] ZECUSDT FLOW SELL [1h_choch] | Symbol: ZECUSDT | Rule: 1h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1h CHoCH | Current Price: 723.81 | CVD% (30m): -8.02% | move -0.13% | VWAP dist -0.37% | vol 1,688,146 | trades 6564 | Flow (30m): INFLOW $776,368 | OUTFLOW $911,778 | NET $-135,410 | Size (30m): whale $-67,913 | mid $+52,408 | retail $-119,906 | avg trade $257 | CVD% (1h): -11.05% | move +0.27% | VWAP dist -0.20% | vol 2,199,086 | trades 10017 | Flow (1h): INFLOW $978,031 | OUTFLOW $1,221,055 | NET $-243,024 | Size (1h): whale $-115,973 | mid $+56,568 | retail $-183,620 | avg trade $220 | CVD% (15m): -30.48% | Flow (15m): INFLOW $276,192 | OUTFLOW $518,354 | NET $-242,162 | Flow accel (15m/30m): 3.80x [ACCELERATING] | Flow source: RETAIL-DRIVEN (chop risk) | Pressure test: CONFIRMED - flow and price agree | OBI (short): -0.0304 | now -0.2604 | Lead score: 59.9 | Spread bps: 0.14 | Footprint: row 0.22, ratio 14.11x, stacked x3, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 02:35:40 AM | Alert Time (PKT): 2026-11-29 07:35:40 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m -0.22% | 1h +0.21% | funding +0.0036% | flat | Trend (1H): Bearish | Trend (4H): Bearish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (36.6h ago, level 737.65, close 724.69); 4h Bearish CHoCH (126.6h ago, level 776.98, close 776.93); 1d Bearish CHoCH (1250.6h ago, level 1271.09, close 1187.02) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): +9.54% | vol $17,904,699 | trades 18575 | fill 100% | Futures Flow (30m): INFLOW $9,806,081 | OUTFLOW $8,098,618 | NET $+1,707,463 | Futures Size (30m): whale $-80,634 | mid $-1,190,060 | retail $-436,768 | avg trade $964 | source MIXED (whale -5% of net) | Futures CVD% (1h): +3.73% | vol $27,169,901 | trades 28170 | fill 100% | Futures Flow (1h): INFLOW $14,091,553 | OUTFLOW $13,078,348 | NET $+1,013,206 | Futures Size (1h): whale $+316,427 | mid $-816,192 | retail $-513,441 | avg trade $964 | source WHALE vs RETAIL divergence (whale 31% of net) | Futures CVD% (15m): +0.18% | NET $+15,325 | fill 100% | Futures OBI: now +0.3483 | spread 0.14 bps | price 723.41 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 69211 msgs (last 0.3s) | book 75272 msgs (last 0.2s)
+2026-11-29 02:35:49,323 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:36:49,781 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:37:50,243 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:38:50,724 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:39:51,197 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:40:51,659 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:41:52,116 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:42:52,580 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:43:53,051 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:44:53,505 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:45:53,976 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:46:54,452 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:47:54,921 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:48:55,386 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:49:55,850 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:50:56,305 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:51:56,772 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:52:57,253 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:53:57,719 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:54:58,180 INFO [ENGINE] State saved | alerts_today=15 connected=True
+2026-11-29 02:55:04,232 INFO [SUIUSDT] SUIUSDT FLOW SELL [1h_choch] | Symbol: SUIUSDT | Rule: 1h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1h CHoCH | Current Price: 0.6516 | CVD% (30m): -4.48% | move -0.14% | VWAP dist -0.03% | vol 97,992 | trades 369 | Flow (30m): INFLOW $46,799 | OUTFLOW $51,193 | NET $-4,394 | Size (30m): whale $+0 | mid $-216 | retail $-4,178 | avg trade $266 | CVD% (1h): -7.85% | move -0.26% | VWAP dist -0.20% | vol 322,778 | trades 929 | Flow (1h): INFLOW $148,727 | OUTFLOW $174,050 | NET $-25,323 | Size (1h): whale $+12,059 | mid $-43,133 | retail $+5,751 | avg trade $347 | CVD% (15m): -15.25% | Flow (15m): INFLOW $20,231 | OUTFLOW $27,509 | NET $-7,279 | Flow accel (15m/30m): 3.40x [ACCELERATING] | Flow source: RETAIL-DRIVEN (chop risk) | Pressure test: CONFIRMED - flow and price agree | OBI (short): -0.0307 | now -0.2836 | Lead score: 32.5 | Spread bps: 1.53 | Footprint: row 0.0002, ratio 999.00x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 02:55:04 AM | Alert Time (PKT): 2026-11-29 07:55:04 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.07% | 1h +0.58% | funding +0.0098% | NEW SHORTS (strong) | Trend (1H): Bearish | Trend (4H): Bearish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (36.9h ago, level 0.6644, close 0.6599); 4h Bearish CHoCH (110.9h ago, level 0.6408, close 0.6397); 1d Bearish CHoCH (1250.9h ago, level 1.1032, close 1.0408) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -22.60% | vol $265,421 | trades 787 | fill 100% | Futures Flow (30m): INFLOW $102,719 | OUTFLOW $162,702 | NET $-59,983 | Futures Size (30m): whale $+33,327 | mid $+21,511 | retail $+5,145 | avg trade $337 | source MIXED (whale 56% of net) | Futures CVD% (1h): -26.28% | vol $755,797 | trades 1855 | fill 100% | Futures Flow (1h): INFLOW $278,590 | OUTFLOW $477,207 | NET $-198,617 | Futures Size (1h): whale $+88,783 | mid $+116,852 | retail $-7,018 | avg trade $407 | source WHALE vs RETAIL divergence (whale 45% of net) | Futures CVD% (15m): -0.22% | NET $-254 | fill 100% | Futures OBI: now -0.1267 | spread 1.54 bps | price 0.6512 | Futures gate: BLOCKED (weak_15m_cvd) [observe-only] | Futures feed: trades 6267 msgs (last 0.0s) | book 68885 msgs (last 0.4s)
+2026-11-29 02:55:58,651 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 02:56:59,125 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 02:57:59,615 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 02:59:00,123 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:00:00,625 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:00:07,168 INFO [CHOCH] ZECUSDT 1h BEARISH CHoCH | level 737.65000000 close 724.69000000
+2026-11-29 03:00:07,195 INFO [CHOCH] BTCUSDT 1h BEARISH CHoCH | level 60390.65000000 close 59217.01000000
+2026-11-29 03:00:07,221 INFO [CHOCH] SOLUSDT 1h BEARISH CHoCH | level 72.89000000 close 70.90000000
+2026-11-29 03:00:07,240 INFO [CHOCH] ETHUSDT 1h BEARISH CHoCH | level 1683.88000000 close 1654.84000000
+2026-11-29 03:00:07,535 INFO [CHOCH] XRPUSDT 1h BEARISH CHoCH | level 0.94170000 close 0.93870000
+2026-11-29 03:00:07,554 INFO [CHOCH] BNBUSDT 1h BEARISH CHoCH | level 552.78000000 close 546.62000000
+2026-11-29 03:00:07,564 INFO [CHOCH] NEARUSDT 1h BEARISH CHoCH | level 3.07500000 close 2.96400000
+2026-11-29 03:00:07,597 INFO [CHOCH] HYPEUSDT 1h BEARISH CHoCH | level 62.72000000 close 62.69000000
+2026-11-29 03:00:07,850 INFO [CHOCH] TRUMPUSDT 1h BEARISH CHoCH | level 0.85900000 close 0.84800000
+2026-11-29 03:00:07,859 INFO [CHOCH] TRXUSDT 1h BEARISH CHoCH | level 0.30170000 close 0.30150000
+2026-11-29 03:00:07,871 INFO [CHOCH] UNIUSDT 1h BULLISH CHoCH | level 4.73500000 close 4.82600000
+2026-11-29 03:00:07,904 INFO [CHOCH] DOGEUSDT 1h BULLISH CHoCH | level 0.05724000 close 0.05750000
+2026-11-29 03:00:08,155 INFO [CHOCH] PEPEUSDT 1h BEARISH CHoCH | level 0.00000343 close 0.00000342
+2026-11-29 03:00:08,164 INFO [CHOCH] LTCUSDT 1h BULLISH CHoCH | level 43.92000000 close 43.96000000
+2026-11-29 03:00:08,179 INFO [CHOCH] SUIUSDT 1h BEARISH CHoCH | level 0.66440000 close 0.65990000
+2026-11-29 03:00:08,212 INFO [CHOCH] OPUSDT 1h BEARISH CHoCH | level 0.06930000 close 0.06870000
+2026-11-29 03:00:37,660 INFO [DIAG] health: uptime=3.5h msg_rate=85.1/s signals=16 eval_cycles=6294 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 03:00:37,660 INFO [DIAG] 1d_choch gates over last 30min: flow_weak=96% trend_buy_against_1d_bearish=4%
+2026-11-29 03:00:37,660 INFO [DIAG] 1h_choch gates over last 30min: flow_weak=81% trend_buy_against_1h_bearish=11% already_fired=4% trend_sell_against_1h_bullish=4% trend_1h_refresh_pending=0% signal=0%
+2026-11-29 03:00:37,660 INFO [DIAG] 4h_choch gates over last 30min: flow_weak=81% already_fired=9% trend_sell_against_4h_bullish=4% sym_dup=4% trend_buy_against_4h_bearish=3%
+2026-11-29 03:01:01,110 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:02:01,584 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:03:02,057 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:04:02,530 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:05:03,016 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:06:03,491 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:07:03,978 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:08:04,478 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:09:04,975 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:10:05,496 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:11:06,016 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:12:06,551 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:13:07,064 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:14:07,574 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:15:08,082 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:16:08,605 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:17:09,091 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:18:09,601 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:19:10,106 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:20:10,595 INFO [ENGINE] State saved | alerts_today=16 connected=True
+2026-11-29 03:20:41,703 INFO [ZECUSDT] ZECUSDT FLOW SELL [4h_choch] | Symbol: ZECUSDT | Rule: 4h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 4h CHoCH | Current Price: 727.41 | CVD% (30m): -18.72% | move -0.10% | VWAP dist -0.22% | vol 1,910,664 | trades 5851 | Flow (30m): INFLOW $776,538 | OUTFLOW $1,134,126 | NET $-357,588 | Size (30m): whale $-309,234 | mid $-33,452 | retail $-14,902 | avg trade $327 | CVD% (1h): -17.25% | move +0.20% | VWAP dist -0.05% | vol 3,241,479 | trades 11395 | Flow (1h): INFLOW $1,341,123 | OUTFLOW $1,900,356 | NET $-559,233 | Size (1h): whale $-377,525 | mid $+5,776 | retail $-187,485 | avg trade $284 | CVD% (15m): -54.73% | Flow (15m): INFLOW $211,215 | OUTFLOW $721,975 | NET $-510,760 | Flow accel (15m/30m): 2.92x [ACCELERATING] | Flow source: WHALE-DRIVEN (86% of net) | Pressure test: CONFIRMED - flow and price agree | OBI (short): -0.1815 | now +0.7409 | Lead score: 184.2 | Spread bps: 1.24 | Footprint: row 0.22, ratio 26.68x, stacked x3, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 03:20:41 AM | Alert Time (PKT): 2026-11-29 08:20:41 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.38% | 1h -0.09% | funding +0.0032% | flat | Trend (1H): Bearish | Trend (4H): Bearish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (37.3h ago, level 737.65, close 724.69); 4h Bearish CHoCH (127.3h ago, level 776.98, close 776.93); 1d Bearish CHoCH (1251.3h ago, level 1271.09, close 1187.02) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): +13.08% | vol $21,519,147 | trades 19909 | fill 100% | Futures Flow (30m): INFLOW $12,166,609 | OUTFLOW $9,352,538 | NET $+2,814,070 | Futures Size (30m): whale $-996,497 | mid $-1,652,158 | retail $-165,416 | avg trade $1,081 | source MIXED (whale -35% of net) | Futures CVD% (1h): +8.94% | vol $37,580,237 | trades 34500 | fill 100% | Futures Flow (1h): INFLOW $20,469,497 | OUTFLOW $17,110,740 | NET $+3,358,756 | Futures Size (1h): whale $-939,793 | mid $-2,109,802 | retail $-309,161 | avg trade $1,089 | source MIXED (whale -28% of net) | Futures CVD% (15m): -5.95% | NET $-504,196 | fill 100% | Futures OBI: now -0.9939 | spread 0.14 bps | price 727.13 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 95353 msgs (last 0.0s) | book 96476 msgs (last 0.0s)
+2026-11-29 03:21:11,108 INFO [ENGINE] State saved | alerts_today=17 connected=True
+2026-11-29 03:22:11,605 INFO [ENGINE] State saved | alerts_today=17 connected=True
+2026-11-29 03:23:12,109 INFO [ENGINE] State saved | alerts_today=17 connected=True
+2026-11-29 03:23:37,867 INFO [BTCUSDT] BTCUSDT FLOW SELL [1d_choch] | Symbol: BTCUSDT | Rule: 1d_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1d CHoCH | Current Price: 59355.75 | CVD% (1h): -2.65% | move +0.00% | VWAP dist +0.02% | vol 6,587,346 | trades 11086 | Flow (1h): INFLOW $3,206,488 | OUTFLOW $3,380,858 | NET $-174,370 | Size (1h): whale $-388,205 | mid $+70,274 | retail $+143,560 | avg trade $594 | CVD% (4h): -11.62% | move -0.05% | VWAP dist +0.09% | vol 46,164,790 | trades 46063 | Flow (4h): INFLOW $20,399,760 | OUTFLOW $25,765,031 | NET $-5,365,271 | Size (4h): whale $-6,757,484 | mid $+177,895 | retail $+1,214,318 | avg trade $1,002 | CVD% (15m): -23.44% | Flow (15m): INFLOW $591,463 | OUTFLOW $953,559 | NET $-362,096 | Flow accel (15m/1h): 8.85x [ACCELERATING] | Flow source: WHALE vs RETAIL divergence (whale 223% of net) | Pressure test: PENDING - flow present, price not responding yet | OBI (4h): -0.0572 | now -0.8481 | Lead score: 52.9 | Spread bps: 0.00 | Footprint: row 17.81, ratio 21.12x, stacked x3, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 03:23:37 AM | Alert Time (PKT): 2026-11-29 08:23:37 AM | Rule: 1h + 4h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m -0.05% | 1h +0.09% | funding +0.0024% | flat | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (37.4h ago, level 60390.7, close 59217); [opposite] 4h Bullish CHoCH (47.4h ago, level 61622.4, close 61673.4); 1d Bearish CHoCH (1803.4h ago, level 76264, close 75644.5) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (1h): +12.42% | vol $53,711,163 | trades 16006 | fill 100% | Futures Flow (1h): INFLOW $30,191,043 | OUTFLOW $23,520,119 | NET $+6,670,924 | Futures Size (1h): whale $-3,044,034 | mid $-2,469,364 | retail $-1,157,526 | avg trade $3,356 | source MIXED (whale -46% of net) | Futures CVD% (4h): +1.23% | vol $256,245,050 | trades 69012 | fill 100% | Futures Flow (4h): INFLOW $129,697,670 | OUTFLOW $126,547,380 | NET $+3,150,290 | Futures Size (4h): whale $+7,618,039 | mid $-6,615,124 | retail $-4,153,205 | avg trade $3,713 | source WHALE vs RETAIL divergence (whale 242% of net) | Futures CVD% (15m): -22.10% | NET $-2,760,391 | fill 100% | Futures OBI: now -0.9464 | spread 0.02 bps | price 59323.6 | Futures gate: BLOCKED (weak_1h_cvd) [observe-only] | Futures feed: trades 69012 msgs (last 0.1s) | book 96835 msgs (last 0.0s)
+2026-11-29 03:24:12,609 INFO [ENGINE] State saved | alerts_today=18 connected=True
+2026-11-29 03:24:27,900 INFO [LTCUSDT] LTCUSDT FLOW BUY [1h_choch] | Symbol: LTCUSDT | Rule: 1h_choch CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | Trend Filter: 1h CHoCH | Current Price: 43.75 | CVD% (30m): +17.80% | move +0.00% | VWAP dist +0.00% | vol 85,773 | trades 411 | Flow (30m): INFLOW $50,521 | OUTFLOW $35,252 | NET $+15,269 | Size (30m): whale $+7,695 | mid $+6,815 | retail $+760 | avg trade $209 | CVD% (1h): +18.02% | move -0.30% | VWAP dist -0.02% | vol 160,879 | trades 856 | Flow (1h): INFLOW $94,932 | OUTFLOW $65,947 | NET $+28,985 | Size (1h): whale $+11,618 | mid $+23,568 | retail $-6,201 | avg trade $188 | CVD% (15m): +25.21% | Flow (15m): INFLOW $40,435 | OUTFLOW $24,152 | NET $+16,284 | Flow accel (15m/30m): 1.42x [STEADY] | Flow source: MIXED (whale 50% of net) | Pressure test: PENDING - flow present, price not responding yet | OBI (short): +0.2167 | now +0.2582 | Lead score: 356.0 | Spread bps: 2.29 | Footprint: row 0.01, ratio 15.15x, stacked x3, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 03:24:27 AM | Alert Time (PKT): 2026-11-29 08:24:27 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.04% | 1h -0.08% | funding +0.0052% | flat | Trend (1H): Bullish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: 1h Bullish CHoCH (2.4h ago, level 43.92, close 43.96); 4h Bullish CHoCH (143.4h ago, level 40.53, close 40.57); [opposite] 1d Bearish CHoCH (1803.4h ago, level 51.62, close 51.27) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): +8.52% | vol $194,596 | trades 388 | fill 100% | Futures Flow (30m): INFLOW $105,591 | OUTFLOW $89,005 | NET $+16,586 | Futures Size (30m): whale $-943 | mid $+25,361 | retail $-7,832 | avg trade $502 | source MIXED (whale -6% of net) | Futures CVD% (1h): -9.39% | vol $320,017 | trades 645 | fill 100% | Futures Flow (1h): INFLOW $144,989 | OUTFLOW $175,028 | NET $-30,039 | Futures Size (1h): whale $+5,527 | mid $-15,093 | retail $-20,472 | avg trade $496 | source WHALE vs RETAIL divergence (whale 18% of net) | Futures CVD% (15m): +6.04% | NET $+8,732 | fill 100% | Futures OBI: now +0.0225 | spread 2.29 bps | price 43.72 | Futures gate: BLOCKED (weak_1h_cvd) [observe-only] | Futures feed: trades 4162 msgs (last 1.0s) | book 43704 msgs (last 0.0s)
+2026-11-29 03:25:13,114 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:26:13,609 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:27:14,096 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:28:14,585 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:29:15,064 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:30:15,559 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:30:37,660 INFO [DIAG] health: uptime=4.0h msg_rate=87.3/s signals=19 eval_cycles=7193 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 03:30:37,661 INFO [DIAG] 1d_choch gates over last 30min: flow_weak=91% trend_buy_against_1d_bearish=9% cooldown=1% signal=0%
+2026-11-29 03:30:37,661 INFO [DIAG] 1h_choch gates over last 30min: flow_weak=80% trend_buy_against_1h_bearish=15% already_fired=4% trend_sell_against_1h_bullish=1% signal=0%
+2026-11-29 03:30:37,661 INFO [DIAG] 4h_choch gates over last 30min: flow_weak=80% trend_buy_against_4h_bearish=9% already_fired=8% trend_sell_against_4h_bullish=2% sym_dup=1% signal=0%
+2026-11-29 03:31:16,042 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:32:16,555 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:33:17,061 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:34:17,554 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:35:18,050 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:36:18,546 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:37:19,055 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:38:19,539 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:39:20,047 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:40:20,537 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:41:21,041 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:42:21,536 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:43:22,030 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:44:22,544 INFO [ENGINE] State saved | alerts_today=19 connected=True
+2026-11-29 03:44:31,038 INFO [ETHUSDT] ETHUSDT FLOW SELL [1d_choch] | Symbol: ETHUSDT | Rule: 1d_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 1d CHoCH | Current Price: 1643.15 | CVD% (1h): -14.53% | move -0.07% | VWAP dist -0.11% | vol 3,909,845 | trades 6704 | Flow (1h): INFLOW $1,670,873 | OUTFLOW $2,238,972 | NET $-568,099 | Size (1h): whale $-480,231 | mid $-12,863 | retail $-75,005 | avg trade $583 | CVD% (4h): -9.82% | move -0.27% | VWAP dist -0.01% | vol 17,387,323 | trades 25205 | Flow (4h): INFLOW $7,840,281 | OUTFLOW $9,547,042 | NET $-1,706,762 | Size (4h): whale $-1,485,175 | mid $-243,801 | retail $+22,214 | avg trade $690 | CVD% (15m): -25.62% | Flow (15m): INFLOW $673,588 | OUTFLOW $1,137,738 | NET $-464,150 | Flow accel (15m/1h): 1.76x [ACCELERATING] | Flow source: WHALE-DRIVEN (85% of net) | Pressure test: CONFIRMED - flow and price agree | OBI (4h): -0.0510 | now -0.6899 | Lead score: 209.6 | Spread bps: 0.06 | Footprint: row 0.49, ratio 0.08x, stacked x1, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 03:44:31 AM | Alert Time (PKT): 2026-11-29 08:44:31 AM | Rule: 1h + 4h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.19% | 1h +0.19% | funding +0.0056% | flat | Trend (1H): Bearish | Trend (4H): Bearish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (37.7h ago, level 1683.88, close 1654.84); 4h Bearish CHoCH (95.7h ago, level 1648.35, close 1640.95); 1d Bearish CHoCH (507.7h ago, level 2206.28, close 2127.46) | HTF context: 1w: Bullish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (1h): +1.67% | vol $49,869,108 | trades 19078 | fill 100% | Futures Flow (1h): INFLOW $25,351,369 | OUTFLOW $24,517,739 | NET $+833,630 | Futures Size (1h): whale $-229,082 | mid $-571,507 | retail $-33,041 | avg trade $2,614 | source MIXED (whale -27% of net) | Futures CVD% (4h): +2.47% | vol $223,060,826 | trades 78801 | fill 100% | Futures Flow (4h): INFLOW $114,285,007 | OUTFLOW $108,775,819 | NET $+5,509,188 | Futures Size (4h): whale $+2,172,555 | mid $-5,660,812 | retail $-2,020,931 | avg trade $2,831 | source WHALE vs RETAIL divergence (whale 39% of net) | Futures CVD% (15m): +11.34% | NET $+1,491,982 | fill 100% | Futures OBI: now -0.6908 | spread 0.06 bps | price 1642.42 | Futures gate: BLOCKED (weak_1h_cvd) [observe-only] | Futures feed: trades 82582 msgs (last 1.3s) | book 129557 msgs (last 0.1s)
+2026-11-29 03:45:23,043 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:46:23,561 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:47:24,054 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:48:24,563 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:49:25,062 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:50:25,567 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:51:26,078 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:52:26,573 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:53:27,086 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:54:27,584 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:55:28,082 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:56:28,569 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:57:29,076 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:58:29,574 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 03:59:30,080 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:00:07,324 INFO [CHOCH] ZECUSDT 1h BEARISH CHoCH | level 737.65000000 close 724.69000000
+2026-11-29 04:00:07,332 INFO [CHOCH] BTCUSDT 1h BEARISH CHoCH | level 60390.65000000 close 59217.01000000
+2026-11-29 04:00:07,334 INFO [CHOCH] SOLUSDT 1h BEARISH CHoCH | level 72.89000000 close 70.90000000
+2026-11-29 04:00:07,345 INFO [CHOCH] ETHUSDT 1h BEARISH CHoCH | level 1683.88000000 close 1654.84000000
+2026-11-29 04:00:08,040 INFO [CHOCH] BTCUSDT 4h BULLISH CHoCH | level 61622.38000000 close 61673.45000000
+2026-11-29 04:00:08,044 INFO [CHOCH] SOLUSDT 4h BEARISH CHoCH | level 69.89000000 close 69.05000000
+2026-11-29 04:00:08,049 INFO [CHOCH] ZECUSDT 4h BEARISH CHoCH | level 776.98000000 close 776.93000000
+2026-11-29 04:00:08,081 INFO [CHOCH] ETHUSDT 4h BEARISH CHoCH | level 1648.35000000 close 1640.95000000
+2026-11-29 04:00:08,530 INFO [CHOCH] XRPUSDT 1h BEARISH CHoCH | level 0.94170000 close 0.93870000
+2026-11-29 04:00:08,548 INFO [CHOCH] HYPEUSDT 1h BEARISH CHoCH | level 62.72000000 close 62.69000000
+2026-11-29 04:00:08,577 INFO [CHOCH] NEARUSDT 1h BEARISH CHoCH | level 3.07500000 close 2.96400000
+2026-11-29 04:00:08,582 INFO [CHOCH] BNBUSDT 1h BEARISH CHoCH | level 552.78000000 close 546.62000000
+2026-11-29 04:00:08,804 INFO [CHOCH] HYPEUSDT 4h BEARISH CHoCH | level 62.75000000 close 62.62000000
+2026-11-29 04:00:08,805 INFO [CHOCH] XRPUSDT 4h BULLISH CHoCH | level 0.96380000 close 0.97860000
+2026-11-29 04:00:08,815 INFO [CHOCH] BNBUSDT 4h BULLISH CHoCH | level 563.08000000 close 565.09000000
+2026-11-29 04:00:08,885 INFO [CHOCH] NEARUSDT 4h BEARISH CHoCH | level 2.84600000 close 2.81900000
+2026-11-29 04:00:09,087 INFO [CHOCH] TRUMPUSDT 1h BEARISH CHoCH | level 0.85900000 close 0.84800000
+2026-11-29 04:00:09,105 INFO [CHOCH] TRXUSDT 1h BEARISH CHoCH | level 0.30170000 close 0.30150000
+2026-11-29 04:00:09,109 INFO [CHOCH] UNIUSDT 1h BULLISH CHoCH | level 4.73500000 close 4.82600000
+2026-11-29 04:00:09,171 INFO [CHOCH] DOGEUSDT 1h BULLISH CHoCH | level 0.05724000 close 0.05750000
+2026-11-29 04:00:09,244 INFO [CHOCH] TRUMPUSDT 4h BEARISH CHoCH | level 0.87200000 close 0.86600000
+2026-11-29 04:00:09,264 INFO [CHOCH] UNIUSDT 4h BULLISH CHoCH | level 4.85500000 close 4.88500000
+2026-11-29 04:00:09,269 INFO [CHOCH] TRXUSDT 4h BEARISH CHoCH | level 0.30170000 close 0.30150000
+2026-11-29 04:00:09,334 INFO [CHOCH] DOGEUSDT 4h BULLISH CHoCH | level 0.05721000 close 0.05773000
+2026-11-29 04:00:09,501 INFO [CHOCH] PEPEUSDT 1h BEARISH CHoCH | level 0.00000343 close 0.00000342
+2026-11-29 04:00:09,521 INFO [CHOCH] LTCUSDT 1h BULLISH CHoCH | level 43.92000000 close 43.96000000
+2026-11-29 04:00:09,526 INFO [CHOCH] SUIUSDT 1h BEARISH CHoCH | level 0.66440000 close 0.65990000
+2026-11-29 04:00:09,624 INFO [CHOCH] OPUSDT 1h BEARISH CHoCH | level 0.06930000 close 0.06870000
+2026-11-29 04:00:09,656 INFO [CHOCH] PEPEUSDT 4h BULLISH CHoCH | level 0.00000347 close 0.00000363
+2026-11-29 04:00:09,675 INFO [CHOCH] LTCUSDT 4h BULLISH CHoCH | level 40.53000000 close 40.57000000
+2026-11-29 04:00:09,681 INFO [CHOCH] SUIUSDT 4h BEARISH CHoCH | level 0.64080000 close 0.63970000
+2026-11-29 04:00:09,784 INFO [CHOCH] OPUSDT 4h BULLISH CHoCH | level 0.07220000 close 0.07300000
+2026-11-29 04:00:30,576 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:00:37,661 INFO [DIAG] health: uptime=4.5h msg_rate=88.5/s signals=20 eval_cycles=8092 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 04:00:37,661 INFO [DIAG] 1d_choch gates over last 30min: flow_weak=96% cooldown=4% signal=0%
+2026-11-29 04:00:37,661 INFO [DIAG] 1h_choch gates over last 30min: flow_weak=88% already_fired=6% trend_buy_against_1h_bearish=5% trend_sell_against_1h_bullish=1% trend_1h_refresh_pending=0%
+2026-11-29 04:00:37,661 INFO [DIAG] 4h_choch gates over last 30min: flow_weak=88% already_fired=9% trend_sell_against_4h_bullish=2% trend_4h_refresh_pending=0%
+2026-11-29 04:01:31,061 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:02:31,557 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:03:32,043 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:04:32,561 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:05:33,057 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:06:33,562 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:07:34,073 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:08:34,557 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:09:35,057 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:10:35,552 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:11:36,055 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:12:36,551 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:13:37,041 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:14:37,527 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:15:38,028 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:16:38,521 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:17:39,005 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:18:39,490 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:19:39,974 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:20:40,469 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:21:40,963 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:22:41,456 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:23:41,937 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:24:42,427 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:25:42,906 INFO [ENGINE] State saved | alerts_today=20 connected=True
+2026-11-29 04:26:02,231 INFO [SUIUSDT] SUIUSDT FLOW SELL [4h_choch] | Symbol: SUIUSDT | Rule: 4h_choch CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | Trend Filter: 4h CHoCH | Current Price: 0.6497 | CVD% (30m): -28.00% | move -0.17% | VWAP dist -0.09% | vol 130,034 | trades 390 | Flow (30m): INFLOW $46,812 | OUTFLOW $83,222 | NET $-36,411 | Size (30m): whale $-15,896 | mid $-13,722 | retail $-6,792 | avg trade $333 | CVD% (1h): -6.22% | move -0.12% | VWAP dist -0.11% | vol 306,364 | trades 785 | Flow (1h): INFLOW $143,657 | OUTFLOW $162,707 | NET $-19,050 | Size (1h): whale $-9,074 | mid $+8,076 | retail $-18,052 | avg trade $390 | CVD% (15m): -44.96% | Flow (15m): INFLOW $18,790 | OUTFLOW $49,487 | NET $-30,697 | Flow accel (15m/30m): 1.61x [ACCELERATING] | Flow source: MIXED (whale 44% of net) | Pressure test: CONFIRMED - flow and price agree | OBI (short): -0.0301 | now -0.1660 | Lead score: 165.7 | Spread bps: 1.54 | Footprint: row 0.0002, ratio 136.78x, stacked x2, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 04:26:02 AM | Alert Time (PKT): 2026-11-29 09:26:02 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.00% | 1h +0.10% | funding +0.0099% | flat | Trend (1H): Bearish | Trend (4H): Bearish | Trend (1D): Bearish | CHoCH context: 1h Bearish CHoCH (38.4h ago, level 0.6644, close 0.6599); 4h Bearish CHoCH (112.4h ago, level 0.6408, close 0.6397); 1d Bearish CHoCH (1252.4h ago, level 1.1032, close 1.0408) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -21.23% | vol $299,439 | trades 558 | fill 100% | Futures Flow (30m): INFLOW $117,930 | OUTFLOW $181,509 | NET $-63,580 | Futures Size (30m): whale $+17,435 | mid $+29,770 | retail $+16,374 | avg trade $537 | source MIXED (whale 27% of net) | Futures CVD% (1h): +3.00% | vol $589,720 | trades 1168 | fill 100% | Futures Flow (1h): INFLOW $303,695 | OUTFLOW $286,026 | NET $+17,669 | Futures Size (1h): whale $-17,863 | mid $-13,656 | retail $+13,850 | avg trade $505 | source MIXED (whale -101% of net) | Futures CVD% (15m): -35.51% | NET $-68,565 | fill 100% | Futures OBI: now -0.0991 | spread 1.54 bps | price 0.6495 | Futures gate: BLOCKED (weak_1h_cvd) [observe-only] | Futures feed: trades 8158 msgs (last 1.4s) | book 96686 msgs (last 0.1s)
+2026-11-29 04:26:43,387 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:27:43,918 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:28:44,409 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:29:44,908 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:30:37,662 INFO [DIAG] health: uptime=5.0h msg_rate=105.8/s signals=21 eval_cycles=8991 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 04:30:37,662 INFO [DIAG] 1d_choch gates over last 30min: flow_weak=97% cooldown=3%
+2026-11-29 04:30:37,662 INFO [DIAG] 1h_choch gates over last 30min: flow_weak=93% trend_buy_against_1h_bearish=6% already_fired=1%
+2026-11-29 04:30:37,662 INFO [DIAG] 4h_choch gates over last 30min: flow_weak=93% already_fired=5% trend_buy_against_4h_bearish=2% signal=0%
+2026-11-29 04:30:45,410 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:31:45,897 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:32:46,374 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:33:46,858 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:34:47,349 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:35:47,854 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:36:48,363 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:37:48,876 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:38:49,371 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:39:49,855 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:40:50,348 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:41:50,839 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:42:51,326 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:43:51,807 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:44:52,301 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:45:52,786 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:46:53,292 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:47:53,774 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:48:54,280 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:49:54,773 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:50:55,269 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:51:55,776 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:52:56,265 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:53:56,770 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:54:57,254 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:55:57,765 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:56:58,247 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:57:58,731 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:58:59,212 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 04:59:59,696 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 05:00:07,011 INFO [CHOCH] ZECUSDT 1h BEARISH CHoCH | level 737.65000000 close 724.69000000
+2026-11-29 05:00:07,033 INFO [CHOCH] SOLUSDT 1h BEARISH CHoCH | level 72.89000000 close 70.90000000
+2026-11-29 05:00:07,125 INFO [CHOCH] ETHUSDT 1h BEARISH CHoCH | level 1683.88000000 close 1654.84000000
+2026-11-29 05:00:07,138 INFO [CHOCH] BTCUSDT 1h BEARISH CHoCH | level 60390.65000000 close 59217.01000000
+2026-11-29 05:00:07,418 INFO [CHOCH] XRPUSDT 1h BEARISH CHoCH | level 0.94170000 close 0.93870000
+2026-11-29 05:00:07,435 INFO [CHOCH] BNBUSDT 1h BEARISH CHoCH | level 552.78000000 close 546.62000000
+2026-11-29 05:00:07,494 INFO [CHOCH] HYPEUSDT 1h BEARISH CHoCH | level 62.72000000 close 62.69000000
+2026-11-29 05:00:07,515 INFO [CHOCH] NEARUSDT 1h BEARISH CHoCH | level 3.07500000 close 2.96400000
+2026-11-29 05:00:07,773 INFO [CHOCH] TRUMPUSDT 1h BEARISH CHoCH | level 0.85900000 close 0.84800000
+2026-11-29 05:00:07,790 INFO [CHOCH] TRXUSDT 1h BEARISH CHoCH | level 0.30170000 close 0.30150000
+2026-11-29 05:00:07,800 INFO [CHOCH] UNIUSDT 1h BULLISH CHoCH | level 4.73500000 close 4.82600000
+2026-11-29 05:00:07,867 INFO [CHOCH] DOGEUSDT 1h BULLISH CHoCH | level 0.05724000 close 0.05750000
+2026-11-29 05:00:08,077 INFO [CHOCH] PEPEUSDT 1h BEARISH CHoCH | level 0.00000343 close 0.00000342
+2026-11-29 05:00:08,098 INFO [CHOCH] LTCUSDT 1h BULLISH CHoCH | level 43.92000000 close 43.96000000
+2026-11-29 05:00:08,106 INFO [CHOCH] SUIUSDT 1h BEARISH CHoCH | level 0.66440000 close 0.65990000
+2026-11-29 05:00:08,173 INFO [CHOCH] OPUSDT 1h BEARISH CHoCH | level 0.06930000 close 0.06870000
+2026-11-29 05:00:37,663 INFO [DIAG] health: uptime=5.5h msg_rate=75.4/s signals=21 eval_cycles=9890 eval_errors=0 | state=ACTIVE (active)
+2026-11-29 05:00:37,663 INFO [DIAG] 1d_choch gates over last 30min: flow_weak=96% trend_buy_against_1d_bearish=4%
+2026-11-29 05:00:37,663 INFO [DIAG] 1h_choch gates over last 30min: flow_weak=79% trend_buy_against_1h_bearish=16% already_fired=4% trend_sell_against_1h_bullish=1% low_volume=1% trend_1h_refresh_pending=0%
+2026-11-29 05:00:37,663 INFO [DIAG] 4h_choch gates over last 30min: flow_weak=79% trend_buy_against_4h_bearish=11% already_fired=8% trend_sell_against_4h_bullish=1% low_volume=1%
+2026-11-29 05:01:00,181 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 05:02:00,672 INFO [ENGINE] State saved | alerts_today=21 connected=True
+2026-11-29 05:02:16,441 INFO [XRPUSDT] XRPUSDT FLOW BUY [4h_choch] | Symbol: XRPUSDT | Rule: 4h_choch CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | Trend Filter: 4h CHoCH | Current Price: 0.9344 | CVD% (30m): +23.60% | move +0.02% | VWAP dist +0.10% | vol 895,054 | trades 875 | Flow (30m): INFLOW $553,156 | OUTFLOW $341,899 | NET $+211,257 | Size (30m): whale $+11,988 | mid $+191,137 | retail $+8,132 | avg trade $1,023 | CVD% (1h): +8.52% | move +0.01% | VWAP dist +0.05% | vol 1,840,608 | trades 1620 | Flow (1h): INFLOW $998,719 | OUTFLOW $841,889 | NET $+156,830 | Size (1h): whale $+114,816 | mid $+32,309 | retail $+9,706 | avg trade $1,136 | CVD% (15m): +19.16% | Flow (15m): INFLOW $348,721 | OUTFLOW $236,555 | NET $+112,165 | Flow accel (15m/30m): 0.81x [STEADY] | Flow source: MIXED (whale 6% of net) | Pressure test: PENDING - flow present, price not responding yet | OBI (short): +0.2662 | now +0.1807 | Lead score: 472.1 | Spread bps: 1.07 | Footprint: row 0.0003, ratio 999.00x, stacked x2, ok=YES | Sessions: Asia | Alert Time (UTC): 2026-11-29 05:02:16 AM | Alert Time (PKT): 2026-11-29 10:02:16 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 15m +0.29% | 1h +1.27% | funding +0.0041% | NEW LONGS (strong) | Trend (1H): Bearish | Trend (4H): Bullish | Trend (1D): Bearish | CHoCH context: [opposite] 1h Bearish CHoCH (39.0h ago, level 0.9417, close 0.9387); 4h Bullish CHoCH (49.0h ago, level 0.9638, close 0.9786); [opposite] 1d Bearish CHoCH (1805.0h ago, level 1.3098, close 1.2833) | HTF context: 1w: Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -15.95% | vol $2,304,920 | trades 1380 | fill 100% | Futures Flow (30m): INFLOW $968,676 | OUTFLOW $1,336,244 | NET $-367,568 | Futures Size (30m): whale $-114,107 | mid $-268,461 | retail $+15,000 | avg trade $1,670 | source MIXED (whale -31% of net) | Futures CVD% (1h): -20.37% | vol $4,845,090 | trades 2902 | fill 100% | Futures Flow (1h): INFLOW $1,929,095 | OUTFLOW $2,915,995 | NET $-986,900 | Futures Size (1h): whale $-318,916 | mid $-737,421 | retail $+69,438 | avg trade $1,670 | source MIXED (whale -32% of net) | Futures CVD% (15m): +12.03% | NET $+109,139 | fill 100% | Futures OBI: now +0.0402 | spread 1.07 bps | price 0.9337 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 16052 msgs (last 1.4s) | book 130192 msgs (last 0.1s)
+2026-11-29 05:03:01,158 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:04:01,663 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:05:02,154 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:06:02,641 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:07:03,121 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:08:03,617 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:09:04,104 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:10:04,589 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:11:05,077 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:12:05,571 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:13:06,053 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:14:06,553 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:15:07,044 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:16:07,545 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:17:08,035 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:18:08,550 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:19:09,047 INFO [ENGINE] State saved | alerts_today=22 connected=True
+2026-11-29 05:20:09,539 INFO [ENGINE] State saved | alerts_today=22 connected=True
