@@ -1,51 +1,55 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Runs OLD combined engine (UNCHANGED) + NEW market-flow scanner together.
-No edits to orderflow_paper.py / choch_live.py / orderflow_choch_live.py."""
-from __future__ import annotations
-import asyncio, sys
-from dotenv import load_dotenv
-import orderflow_paper as of
-import orderflow_choch_live as oc
-import market_flow as mf
+name: orderflow-live
 
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
 
-def main() -> None:
-    load_dotenv()
-    of.setup_logging()
-    old = oc.CombinedEngine()
-    new = mf.MarketFlowEngine()
-    o, n = old.request_stop, new.request_stop
+concurrency:
+  group: orderflow-live
+  cancel-in-progress: false
 
-    def both(why: str) -> None:
-        o(why)
-        n(why)
+permissions:
+  contents: write
+  actions: write
 
-    old.request_stop = both
-    new.request_stop = both
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
 
-    async def run() -> int:
-        tasks = [asyncio.create_task(old.run()), asyncio.create_task(new.run())]
-        done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-        for t in pending:
-            both("sibling finished")
-        res = await asyncio.gather(*tasks, return_exceptions=True)
-        code = 0
-        for r in res:
-            if isinstance(r, Exception):
-                of.log.error("[RUN] engine crashed: %s", r)
-                code = 1
-            elif isinstance(r, int) and r != 0:
-                code = r
-        return code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-    code = 0
-    try:
-        code = asyncio.run(run())
-    except KeyboardInterrupt:
-        of.log.info("[RUN] interrupted")
-    sys.exit(code)
+      - name: Install deps
+        run: pip install aiohttp websockets python-dotenv
 
+      - name: Run bot
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: |
+          set +e
+          timeout -s INT -k 30 300m python run_all.py
+          echo "exit=$?"
+          exit 0
 
-if __name__ == "__main__":
-    main()
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add -f alerts_state.json windows_state.json futures_state.json market_flow_state.json || true
+          git commit -m "state [skip ci]" || true
+          git push || true
+
+      - name: Chain next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 20
+          gh workflow run orderflow-live.yml --ref ${{ github.ref_name }} || true
