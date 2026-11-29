@@ -1,4 +1,4 @@
-name: market-flow
+name: orderflow-live
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: market-flow
+  group: orderflow-live
   cancel-in-progress: false
 
 permissions:
@@ -19,30 +19,37 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install aiohttp websockets python-dotenv
-      - name: Run
+
+      - name: Install deps
+        run: pip install aiohttp websockets python-dotenv
+
+      - name: Run both engines
         env:
           NTFY_URL: ${{ secrets.NTFY_URL }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
         run: |
           set +e
-          timeout -s INT -k 30 300m python market_flow.py
+          timeout -s INT -k 30 300m python run_all.py
+          echo "exit=$?"
           exit 0
+
       - name: Save state
         if: always()
         run: |
           git config user.name bot
           git config user.email bot@users.noreply.github.com
-          git add -f market_flow_state.json || true
+          git add -f alerts_state.json windows_state.json futures_state.json market_flow_state.json || true
           git commit -m "state [skip ci]" || true
           git push || true
-      - name: Next run
+
+      - name: Chain next run
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           sleep 20
-          gh workflow run market-flow.yml --ref ${{ github.ref_name }} || true
+          gh workflow run orderflow-live.yml --ref ${{ github.ref_name }} || true
