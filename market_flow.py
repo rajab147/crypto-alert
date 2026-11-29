@@ -14,7 +14,7 @@ import orderflow_paper as of
 load_dotenv()
 
 MAJORS = ["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "ADA", "AVAX",
-          "LINK", "TON", "TRX", "DOT", "LTC", "SUI", "NEAR", "APT"]
+          "LINK", "BCH", "TRX", "DOT", "LTC", "SUI", "NEAR", "APT"]
 MAP_MIN = float(os.getenv("MF_MAP_MIN", "30"))
 HB_MIN = float(os.getenv("MF_HB_MIN", "60"))
 FLIP_MIN_USD = float(os.getenv("MF_FLIP_MIN", "3000000"))
