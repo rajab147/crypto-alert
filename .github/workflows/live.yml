@@ -1,91 +1,88 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Run BOTH engines concurrently:
-  1) orderflow_choch_live.py  (Spot order-flow + SMC/CHoCH + futures)
-  2) market_flow.py           (16-majors market-flow scanner)
-Each in its own subprocess: one crash does not kill the other.
-Separate log files; shared stdout so GitHub shows both.
-Exit code: 0 if all graceful, 1 if any real failure, 2 if files missing.
-"""
-from __future__ import annotations
+name: orderflow-live
 
-import os
-import signal
-import subprocess
-import sys
-import time
+on:
+  schedule:
+    - cron: "0 0,6,12,18 * * *"   # safety net (chain کے علاوہ)
+  workflow_dispatch:
 
-GRACEFUL = {0, 124, 130, 137, 143}
+# ---- FIX 1: نئی run پرانی کو cancel نہیں کرے گی ----
+concurrency:
+  group: orderflow-live
+  cancel-in-progress: false
 
-ENGINES = [
-    ("orderflow", "orderflow_choch_live.py", "orderflow.log"),
-    ("marketflow", "market_flow.py", "market_flow.log"),
-]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: write     # state push کے لیے
+      actions: write      # gh workflow run (chain) کے لیے
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-def log(msg: str) -> None:
-    print(f"[RUNALL] {msg}", flush=True)
+      - name: Install dependencies
+        run: pip install aiohttp websockets python-dotenv
 
+      # ---- FIX 4: فائل غائب ہو تو job فوراً سرخ ہو (خاموش success نہیں) ----
+      - name: Preflight engine files
+        run: |
+          ls -la
+          for f in run_all.py orderflow_paper.py choch_live.py orderflow_choch_live.py market_flow.py; do
+            if [ ! -f "$f" ]; then
+              echo "MISSING FILE: $f"
+              exit 1
+            fi
+          done
+          echo "all engine files present"
 
-def main() -> int:
-    missing = [fn for _, fn, _ in ENGINES if not os.path.exists(fn)]
-    if missing:
-        log(f"FATAL missing files: {missing}")
-        return 2
+      - name: Run both engines
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: |
+          set +e
+          timeout -s INT -k 30 300m python run_all.py
+          ec=$?
+          set -e
+          echo "run_all exit code: $ec"
+          if [ $ec -eq 0 ] || [ $ec -eq 124 ] || [ $ec -eq 130 ] || [ $ec -eq 137 ] || [ $ec -eq 143 ]; then
+            echo "graceful/timeout accepted"
+            exit 0
+          fi
+          exit $ec
 
-    procs: list[list] = []
-    for name, fn, logfile in ENGINES:
-        env = dict(os.environ)
-        env["ORDERFLOW_LOG_FILE"] = logfile
-        p = subprocess.Popen([sys.executable, "-u", fn], env=env)
-        procs.append([name, p, None])
-        log(f"started {name} ({fn}) pid={p.pid} log={logfile}")
+      # ---- FIX 3: market_flow state + log بھی commit ہوں ----
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "actions@github.com"
+          git add alerts_state.json windows_state.json futures_state.json \
+                  market_flow_state.json orderflow.log market_flow.log || true
+          git commit -m "state: update [skip ci]" || true
+          git push || true
 
-    def _on_sig(signum, frame):
-        log(f"signal {signum} -> terminating children")
-        for _, p, _ in procs:
-            if p.poll() is None:
-                p.terminate()
-        deadline = time.time() + 20
-        while time.time() < deadline and any(p.poll() is None for _, p, _ in procs):
-            time.sleep(0.5)
-        for _, p, _ in procs:
-            if p.poll() is None:
-                p.kill()
-        sys.exit(130 if signum == signal.SIGINT else 143)
-
-    signal.signal(signal.SIGINT, _on_sig)
-    signal.signal(signal.SIGTERM, _on_sig)
-
-    try:
-        while any(p.poll() is None for _, p, _ in procs):
-            for row in procs:
-                if row[2] is None and row[1].poll() is not None:
-                    row[2] = row[1].returncode
-                    log(f"{row[0]} exited code={row[2]}")
-                    if row[2] not in GRACEFUL:
-                        log(f"{row[0]} FAILED -> stopping other engine")
-                        for o in procs:
-                            if o[1].poll() is None:
-                                o[1].terminate()
-            time.sleep(1.0)
-    except KeyboardInterrupt:
-        _on_sig(signal.SIGINT, None)
-
-    for row in procs:
-        if row[2] is None:
-            row[2] = row[1].wait()
-            log(f"{row[0]} exited code={row[2]}")
-
-    codes = {row[0]: row[2] for row in procs}
-    bad = {n: c for n, c in codes.items() if c not in GRACEFUL}
-    if bad:
-        log(f"FAILED engines: {bad}")
-        return 1
-    log(f"all engines finished gracefully: {codes}")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+      # ---- FIX 2: chain صرف تب جب کوئی دوسری run active/queued نہ ہو ----
+      - name: Chain next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 20
+          ACTIVE=$(gh run list --workflow orderflow-live --limit 5 \
+                   --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
+          echo "active/queued runs (including this one): $ACTIVE"
+          if [ "$ACTIVE" -le 1 ]; then
+            echo "chaining next run"
+            gh workflow run orderflow-live --ref main || true
+          else
+            echo "skip chain: another run already active/queued"
+          fi
