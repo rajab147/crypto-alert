@@ -1,0 +1,88 @@
+name: orderflow-live
+
+on:
+  schedule:
+    - cron: "0 0,6,12,18 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: orderflow-live
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install aiohttp websockets python-dotenv
+
+      - name: Preflight engine files
+        run: |
+          ls -la
+          for f in run_all.py orderflow_paper.py choch_live.py orderflow_choch_live.py market_flow.py; do
+            if [ ! -f "$f" ]; then echo "MISSING FILE: $f"; exit 1; fi
+          done
+          python - <<'PY'
+          import orderflow_paper as o
+          assert "orderflow_signals" in o.CONFIG, "orderflow_paper.py WRONG VERSION (no orderflow_signals)"
+          for fn in ("clean_alert_text", "chunk_lines", "get_json", "money", "dur", "hhmm"):
+              assert hasattr(o, fn), f"orderflow_paper.py missing {fn}"
+          assert hasattr(o.NtfyAlerter, "send_full"), "NtfyAlerter.send_full missing"
+          print("orderflow_paper API OK (matched set)")
+          PY
+
+      - name: Run both engines
+        id: engines
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: |
+          set +e
+          timeout -s INT -k 30 300m python run_all.py
+          ec=$?
+          set -e
+          echo "run_all exit code: $ec"
+          if [ $ec -eq 0 ] || [ $ec -eq 124 ] || [ $ec -eq 130 ] || [ $ec -eq 137 ] || [ $ec -eq 143 ]; then
+            echo "graceful/timeout accepted"
+            exit 0
+          fi
+          exit $ec
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "actions@github.com"
+          git add alerts_state.json windows_state.json futures_state.json \
+                  market_flow_state.json orderflow.log market_flow.log || true
+          git commit -m "state: update [skip ci]" || true
+          git push || true
+
+      - name: Chain next run
+        if: always() && steps.engines.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 20
+          ACTIVE=$(gh run list --workflow orderflow-live --limit 5 \
+                   --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
+          echo "active/queued runs (including this one): $ACTIVE"
+          if [ "$ACTIVE" -le 1 ]; then
+            gh workflow run orderflow-live --ref main || true
+          else
+            echo "skip chain: another run already active/queued"
+          fi
