@@ -1,0 +1,118 @@
+name: orderflow-live
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: orderflow-live
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "aiohttp>=3.9" "websockets>=12" "python-dotenv>=1.0"
+
+      - name: Syntax check
+        id: syntax
+        run: |
+          ls -la
+          for f in smc_flow.py market_flow.py; do
+            if [ ! -f "$f" ]; then echo "MISSING FILE: $f"; exit 1; fi
+          done
+          python -m py_compile smc_flow.py market_flow.py
+          echo "syntax OK - both engines compile"
+
+      - name: Run both engines
+        id: engines
+        if: steps.syntax.outcome == 'success'
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+          RUN_SECONDS: "19800"
+          BINANCE_REST_BASE: "https://data-api.binance.vision"
+          BINANCE_WS_BASE: "wss://data-stream.binance.vision/stream"
+          BINANCE_REST: "https://data-api.binance.vision"
+          BINANCE_WS: "wss://data-stream.binance.vision/stream"
+          MAX_SYMBOLS: "50"
+          DEPTH_LEVELS: "20"
+          DEPTH_MS: "1000"
+          EMA_PERIOD: "20"
+          FUT_ENABLED: "1"
+          FUT_REQUIRE_OI: "1"
+          ALERT_MAX_BYTES: "2800"
+          MF_MAX_COINS: "50"
+          MF_REQUIRE_PERP: "0"
+          MF_COIN_ALERTS: "1"
+          MF_ALERT_MAX_BYTES: "2800"
+        run: |
+          set +e
+          echo "starting both engines for ${RUN_SECONDS}s"
+          python -u smc_flow.py & P1=$!
+          python -u market_flow.py & P2=$!
+          ( sleep "${RUN_SECONDS}"; kill -INT $P1 $P2 2>/dev/null ) & T=$!
+          wait -n
+          echo "a process exited - shutting down the rest gracefully"
+          kill -INT $P1 $P2 2>/dev/null
+          sleep 25
+          kill -TERM $P1 $P2 2>/dev/null
+          sleep 5
+          kill -KILL $P1 $P2 2>/dev/null
+          kill -KILL $T 2>/dev/null
+          echo "engines stopped"
+          exit 0
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "actions@github.com"
+          git rm -f --ignore-unmatch windows_state.json futures_state.json \
+            alerts_state.json orderflow.log market_flow.log || true
+          git add smc_state.json market_flow_state.json || true
+          git commit -m "state update [skip ci]" || echo "nothing to commit"
+          git push || echo "push failed - will retry next run"
+
+      - name: Chain next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ "${{ steps.syntax.outcome }}" != "success" ]; then
+            echo "syntax check failed - waiting 15 min before retry"
+            sleep 900
+          else
+            sleep 20
+          fi
+          ACTIVE=$(gh run list --workflow orderflow-live.yml --limit 5 \
+            --json status \
+            --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
+          echo "active or queued runs (including this one): $ACTIVE"
+          if [ "$ACTIVE" -le 1 ]; then
+            gh workflow run orderflow-live.yml --ref main && echo "next run chained"
+          else
+            echo "skip chain - another run already active or queued"
+          fi
