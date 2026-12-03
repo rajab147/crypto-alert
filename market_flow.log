@@ -90,3 +90,30 @@
 2026-12-03 01:49:28,412 INFO [MF] MARKET FLOW BUY 30m MF 30m -> BUY | bias 9.3% | net +$25.44M / gross $273.16M | S +$10.80M 16/16 | P +$14.64M 16/16 | ALIGNED | 1h +$46.97M (S100% P100%) | 4h +$31.15M (P4 100%) | BTC +$10.26M/+$11.43M px+0.40% | SOL +$262.2K/+$2.51M px+0.49% | ETH +$375.0K/+$958.8K px+0.47% | BCH -$10.5K/-$662.3K px+0.84% | OI BTC 3,380,842ctr $2010.1M 1.0h -12,790ctr (-0.38%) fund +0.0027% | fill S100% P100% | age S0.2s P0.0s | next>=03:19 now 01:49 UTC | ·
 2026-12-03 01:49:28,413 INFO [MF] DETAIL spot net=+$10.80M gross=+$55.28M bias=19.54% live=16 ready=16 | perp net=+$14.64M gross=+$217.88M bias=6.72% live=16 ready=16
 2026-12-03 02:12:44,542 INFO [MF] stop (SIGINT)
+2026-12-03 02:13:29,032 INFO [MF] restored perp windows (age 1.0min) | 16/16 ready 30m | next alert in 66min
+2026-12-03 02:13:29,795 INFO [MF] bootstrap BTC spot 30m vol $15918904 net +$2.67M | 4h fill 100%
+2026-12-03 02:13:29,947 INFO [MF] bootstrap ETH spot 30m vol $6032104 net -$35.0K | 4h fill 100%
+2026-12-03 02:13:30,100 INFO [MF] bootstrap SOL spot 30m vol $2606289 net -$3.1K | 4h fill 100%
+2026-12-03 02:13:30,252 INFO [MF] bootstrap BNB spot 30m vol $666922 net +$167.3K | 4h fill 100%
+2026-12-03 02:13:30,404 INFO [MF] bootstrap XRP spot 30m vol $1644112 net -$483.5K | 4h fill 100%
+2026-12-03 02:13:30,555 INFO [MF] bootstrap DOGE spot 30m vol $142816 net -$4.7K | 4h fill 100%
+2026-12-03 02:13:30,707 INFO [MF] bootstrap ADA spot 30m vol $191910 net -$33.3K | 4h fill 100%
+2026-12-03 02:13:30,860 INFO [MF] bootstrap AVAX spot 30m vol $57265 net +$2.4K | 4h fill 100%
+2026-12-03 02:13:31,012 INFO [MF] bootstrap LINK spot 30m vol $63135 net +$10.7K | 4h fill 100%
+2026-12-03 02:13:31,163 INFO [MF] bootstrap BCH spot 30m vol $89651 net -$10.4K | 4h fill 100%
+2026-12-03 02:13:31,315 INFO [MF] bootstrap TRX spot 30m vol $615083 net -$99.6K | 4h fill 100%
+2026-12-03 02:13:31,466 INFO [MF] bootstrap DOT spot 30m vol $57938 net +$893 | 4h fill 100%
+2026-12-03 02:13:31,617 INFO [MF] bootstrap LTC spot 30m vol $128776 net -$2.1K | 4h fill 100%
+2026-12-03 02:13:31,770 INFO [MF] bootstrap SUI spot 30m vol $141258 net -$27.4K | 4h fill 100%
+2026-12-03 02:13:31,923 INFO [MF] bootstrap NEAR spot 30m vol $1776149 net -$91.5K | 4h fill 100%
+2026-12-03 02:13:32,074 INFO [MF] bootstrap APT spot 30m vol $18442 net +$1.1K | 4h fill 100%
+2026-12-03 02:13:32,074 INFO [MF] spot bootstrap done for 16/16 majors
+2026-12-03 02:13:32,074 INFO [MF] START majors=16 windows=30m,1h,4h alert_gap=90min | gates: gross>=+$40.00M net>=+$5.00M bias>=6.0% fill>=90% coins>=10 require_perp=True max_feed_age=60s
+2026-12-03 02:13:32,074 INFO [MF] online (startup alert disabled; MF_ONLINE_ALERT=1 to enable)
+2026-12-03 02:13:32,558 INFO [MF] perp subscribe 16 instruments
+2026-12-03 02:13:32,663 INFO [MF] spot WS connected (16 majors)
+2026-12-03 02:13:52,086 INFO [MF] DIAG up=0.0h spot +$2.03M gross=+$30.46M live=16 ready=16 fill=100% | perp -$2.19M gross=+$167.14M live=16 ready=16 fill=100% | msgs S=692 P=673 | cooldown ticks=1 | next alert in 66min
+2026-12-03 02:43:52,167 INFO [MF] DIAG up=0.5h spot +$1.36M gross=+$25.32M live=16 ready=16 fill=100% | perp -$16.24M gross=+$168.43M live=16 ready=16 fill=100% | msgs S=37013 P=59691 | cooldown ticks=90 | next alert in 36min
+2026-12-03 03:13:52,246 INFO [MF] DIAG up=1.0h spot +$1.15M gross=+$25.94M live=16 ready=16 fill=100% | perp +$23.10M gross=+$101.58M live=16 ready=16 fill=100% | msgs S=72653 P=111172 | cooldown ticks=90 | next alert in 6min
+2026-12-03 03:19:32,260 INFO [MF] MARKET FLOW BUY 30m MF 30m -> BUY | bias 10.3% | net +$14.45M / gross $140.16M | S -$1.15M 16/16 | P +$15.59M 16/16 | DIVERGENT | 1h +$14.88M (S100% P100%) | 4h +$24.16M (P4 100%) | ETH +$9.0K/+$12.21M px-0.01% | NEAR +$487.5K/+$692.3K px+0.22% | XRP -$50.5K/+$753.6K px-0.23% | SOL -$35.3K/+$670.3K px-0.08% | OI BTC 3,389,732ctr $2011.9M 1.0h +1,624ctr (+0.05%) fund +0.0044% | fill S100% P100% | age S0.0s P0.0s | next>=04:49 now 03:19 UTC | ·
+2026-12-03 03:19:32,260 INFO [MF] DETAIL spot net=-$1.15M gross=+$27.83M bias=4.13% live=16 ready=16 | perp net=+$15.59M gross=+$112.34M bias=13.88% live=16 ready=16
