@@ -5797,3 +5797,561 @@ Most active: XRPUSDT x6, BTCUSDT x5, LINKUSDT x5, ETHUSDT x5, UNIUSDT x4
 2026-12-02 21:10:24,038 INFO [ENGINE] State saved | alerts_today=70 connected=True
 2026-12-02 21:11:24,717 INFO [ENGINE] State saved | alerts_today=70 connected=True
 2026-12-02 21:11:43,129 INFO [ENGINE] Stop requested (SIGINT)
+2026-12-02 21:12:45,302 INFO [BOOT] SMC/ICT + Spot + Futures | rules=1h_smc,4h_smc,1d_smc | rest=False | FUT_ENABLED=True FUT_REQUIRED=False FUT_PAIR_ONLY=True | alert_max_bytes=2800 split=True | OI=raw
+2026-12-02 21:12:45,302 INFO [SMC] internal_k=1.00 swing_k=2.50 eq_tol=0.35 disp=True sig=True block_range=False | history(days)={'1h': 40.0, '4h': 160.0, '1d': 400.0, '1w': 400.0} | NO indicator, NO bar counting
+2026-12-02 21:12:45,302 INFO [RULE] 1h_smc legs=['30m', '1h'] gate=1h timing=1h cooldown=45 fill=0.85 cvd={'30m': 4.0, '1h': 3.0}
+2026-12-02 21:12:45,302 INFO [RULE] 4h_smc legs=['30m', '1h'] gate=4h timing=1h cooldown=45 fill=0.85 cvd={'30m': 4.0, '1h': 3.0}
+2026-12-02 21:12:45,302 INFO [RULE] 1d_smc legs=['1h', '4h'] gate=1d timing=4h cooldown=180 fill=0.5 cvd={'1h': 2.5, '4h': 8.0}
+2026-12-02 21:12:45,460 INFO [ENGINE] Loaded state: day=2026-12-02 alerts_today=70
+2026-12-02 21:12:45,807 INFO [FUT] instruments rows=558 usable=543
+2026-12-02 21:12:45,808 INFO [FUT] pair-universe ready: 543 coins listed on both venues
+2026-12-02 21:12:45,808 INFO [ENGINE] Pair-universe filter: 543 bases
+2026-12-02 21:12:47,354 INFO [ENGINE] Selected 23 symbols | excluded 56 | not-on-both 273 | of 794 USDT pairs
+2026-12-02 21:12:47,354 INFO [BTCUSDT] #1 quoteVolume=$1,039,066,457 trades24h=4,477,488 change24h=-1.35%
+2026-12-02 21:12:47,354 INFO [ETHUSDT] #2 quoteVolume=$425,312,850 trades24h=2,249,534 change24h=-0.49%
+2026-12-02 21:12:47,354 INFO [SOLUSDT] #3 quoteVolume=$128,400,404 trades24h=402,498 change24h=-1.32%
+2026-12-02 21:12:47,354 INFO [ZECUSDT] #4 quoteVolume=$101,053,802 trades24h=471,782 change24h=-6.58%
+2026-12-02 21:12:47,354 INFO [NEARUSDT] #5 quoteVolume=$84,458,936 trades24h=332,761 change24h=+1.68%
+2026-12-02 21:12:47,354 INFO [BNBUSDT] #6 quoteVolume=$56,307,643 trades24h=497,432 change24h=-0.53%
+2026-12-02 21:12:47,354 INFO [XRPUSDT] #7 quoteVolume=$51,777,774 trades24h=240,150 change24h=-2.07%
+2026-12-02 21:12:47,354 INFO [HYPEUSDT] #8 quoteVolume=$26,293,852 trades24h=96,986 change24h=-2.74%
+2026-12-02 21:12:47,354 INFO [PEPEUSDT] #9 quoteVolume=$24,467,978 trades24h=59,811 change24h=-2.56%
+2026-12-02 21:12:47,354 INFO [TRXUSDT] #10 quoteVolume=$21,776,249 trades24h=99,615 change24h=+0.38%
+2026-12-02 21:12:47,354 INFO [DOGEUSDT] #11 quoteVolume=$19,692,500 trades24h=187,295 change24h=-0.53%
+2026-12-02 21:12:47,354 INFO [TRUMPUSDT] #12 quoteVolume=$16,722,315 trades24h=146,868 change24h=-8.43%
+2026-12-02 21:12:47,355 INFO [WLFIUSDT] #13 quoteVolume=$16,274,260 trades24h=78,678 change24h=-9.65%
+2026-12-02 21:12:47,355 INFO [UNIUSDT] #14 quoteVolume=$15,931,203 trades24h=77,366 change24h=-0.88%
+2026-12-02 21:12:47,355 INFO [LINKUSDT] #15 quoteVolume=$15,332,867 trades24h=173,177 change24h=-1.32%
+2026-12-02 21:12:47,355 INFO [LTCUSDT] #16 quoteVolume=$13,782,152 trades24h=109,583 change24h=-2.97%
+2026-12-02 21:12:47,355 INFO [ENAUSDT] #17 quoteVolume=$13,599,666 trades24h=61,164 change24h=-0.37%
+2026-12-02 21:12:47,355 INFO [SUIUSDT] #18 quoteVolume=$12,295,217 trades24h=113,932 change24h=-0.84%
+2026-12-02 21:12:47,355 INFO [ADAUSDT] #19 quoteVolume=$12,166,222 trades24h=49,951 change24h=-2.33%
+2026-12-02 21:12:47,355 INFO [VANAUSDT] #20 quoteVolume=$11,426,273 trades24h=128,070 change24h=-9.24%
+2026-12-02 21:12:47,355 INFO [ENGINE] ... and 3 more symbols
+2026-12-02 21:12:47,500 INFO [ENGINE] Restored warm windows for 20 symbols (age 1.4min)
+2026-12-02 21:12:47,502 INFO [ENGINE] Starting alerts: 23 symbols | rules=1h_smc,4h_smc,1d_smc | min_volume=30000 min_trades=50 | dup 30min/60s | rest=False | alert_max_bytes=2800 split=True
+2026-12-02 21:12:47,503 INFO [ENGINE] Keeping restored warm windows (no startup wipe)
+2026-12-02 21:12:47,503 INFO [ENGINE] Connecting Spot WebSocket (964 chars URL)
+2026-12-02 21:12:47,575 INFO [FUT] order-flow states ready for 23/23 symbols
+2026-12-02 21:12:47,717 INFO [FUT] Restored warm futures windows for 20 symbols (age 1.4min)
+2026-12-02 21:12:47,719 INFO [FUT] connecting futures feed for 23 instruments
+2026-12-02 21:12:48,306 INFO [FUT] subscribed trades + books5 for 23 instruments
+2026-12-02 21:12:48,397 INFO [ENGINE] Spot WebSocket connected, receiving data
+2026-12-02 21:12:49,719 INFO [FUT] REAL order-flow receiving: 11/23 symbols have trades
+2026-12-02 21:12:50,535 INFO [SMC] BTCUSDT 1h INTERNAL BULLISH CHoCH | level 60971.47000000 close 61319.44000000 disp 3.41x regime TRENDING rejected 48/18
+2026-12-02 21:12:50,535 INFO [SMC] BTCUSDT 1h SWING BEARISH CHoCH | level 79858.01000000 close 78851.99000000 disp 4.59x regime TRENDING rejected 48/18
+2026-12-02 21:12:50,536 INFO [SMC] ZECUSDT 1h INTERNAL BULLISH CHoCH | level 755.89000000 close 765.90000000 disp 1.55x regime TRENDING rejected 43/21
+2026-12-02 21:12:50,536 INFO [SMC] ZECUSDT 1h SWING BEARISH CHoCH | level 892.95000000 close 892.77000000 disp 1.27x regime TRENDING rejected 43/21
+2026-12-02 21:12:50,538 INFO [SMC] SOLUSDT 1h INTERNAL BEARISH CHoCH | level 70.27000000 close 69.79000000 disp 3.65x regime TRENDING rejected 35/16
+2026-12-02 21:12:50,538 INFO [SMC] SOLUSDT 1h SWING BEARISH CHoCH | level 99.69000000 close 96.17000000 disp 4.28x regime TRENDING rejected 35/16
+2026-12-02 21:12:50,539 INFO [SMC] ETHUSDT 1h INTERNAL BULLISH CHoCH | level 1679.36000000 close 1689.54000000 disp 3.03x regime TRENDING rejected 45/18
+2026-12-02 21:12:50,539 INFO [SMC] ETHUSDT 1h SWING BEARISH CHoCH | level 2306.41000000 close 2304.86000000 disp 1.26x regime TRENDING rejected 45/18
+2026-12-02 21:12:50,737 INFO [SMC] ZECUSDT 4h INTERNAL BULLISH CHoCH | level 1319.53000000 close 1350.70000000 disp 2.25x regime RANGE_FORMING rejected 32/14
+2026-12-02 21:12:50,738 INFO [SMC] ZECUSDT 4h SWING BEARISH CHoCH | level 852.84000000 close 822.54000000 disp 1.67x regime RANGE_FORMING rejected 32/14
+2026-12-02 21:12:50,739 INFO [SMC] BTCUSDT 4h INTERNAL BEARISH CHoCH | level 79858.01000000 close 77991.89000000 disp 3.57x regime RANGE_FORMING rejected 38/18
+2026-12-02 21:12:50,739 INFO [SMC] BTCUSDT 4h SWING BEARISH CHoCH | level 76568.72000000 close 76512.00000000 disp 1.10x regime RANGE_FORMING rejected 38/18
+2026-12-02 21:12:50,741 INFO [SMC] SOLUSDT 4h INTERNAL BEARISH CHoCH | level 99.69000000 close 95.64000000 disp 2.84x regime RANGE_FORMING rejected 36/11
+2026-12-02 21:12:50,741 INFO [SMC] SOLUSDT 4h SWING BEARISH CHoCH | level 108.49000000 close 106.18000000 disp 1.94x regime RANGE_FORMING rejected 36/11
+2026-12-02 21:12:50,742 INFO [SMC] ETHUSDT 4h INTERNAL BEARISH CHoCH | level 2416.88000000 close 2381.88000000 disp 2.53x regime TRENDING rejected 53/17
+2026-12-02 21:12:50,742 INFO [SMC] ETHUSDT 4h SWING BEARISH CHoCH | level 2435.66000000 close 2429.83000000 disp 3.38x regime TRENDING rejected 53/17
+2026-12-02 21:12:50,925 INFO [SMC] BTCUSDT 1d INTERNAL BEARISH CHoCH | level 81754.45000000 close 81682.01000000 disp 1.37x regime TRENDING rejected 22/6
+2026-12-02 21:12:50,925 INFO [SMC] BTCUSDT 1d SWING BEARISH CHoCH | level 84739.74000000 close 84650.16000000 disp 3.25x regime TRENDING rejected 22/6
+2026-12-02 21:12:50,926 INFO [SMC] ZECUSDT 1d INTERNAL BEARISH CHoCH | level 1134.55000000 close 1044.95000000 disp 2.07x regime TRENDING rejected 16/2
+2026-12-02 21:12:50,926 INFO [SMC] ZECUSDT 1d SWING BULLISH CHoCH | level 375.46000000 close 384.97000000 disp 2.48x regime TRENDING rejected 16/2
+2026-12-02 21:12:50,926 INFO [SMC] SOLUSDT 1d INTERNAL BEARISH CHoCH | level 73.96000000 close 72.87000000 disp 1.38x regime TRENDING rejected 19/4
+2026-12-02 21:12:50,926 INFO [SMC] SOLUSDT 1d SWING BULLISH CHoCH | level 109.14000000 close 112.72000000 disp 3.14x regime TRENDING rejected 19/4
+2026-12-02 21:12:50,927 INFO [SMC] ETHUSDT 1d INTERNAL BEARISH CHoCH | level 2245.54000000 close 2238.01000000 disp 3.40x regime RANGE_FORMING rejected 20/15
+2026-12-02 21:12:50,927 INFO [SMC] ETHUSDT 1d SWING BEARISH CHoCH | level 1569.69000000 close 1567.84000000 disp 1.39x regime RANGE_FORMING rejected 20/15
+2026-12-02 21:12:51,099 INFO [SMC] ZECUSDT 1w SWING BULLISH CHoCH | level 699.00000000 close 853.98000000 disp 4.35x regime TRENDING rejected 1/0
+2026-12-02 21:12:51,101 INFO [SMC] BTCUSDT 1w INTERNAL BEARISH CHoCH | level 65776.47000000 close 63332.01000000 disp 2.67x regime TRENDING rejected 1/0
+2026-12-02 21:12:51,101 INFO [SMC] SOLUSDT 1w INTERNAL BEARISH CHoCH | level 81.44000000 close 66.50000000 disp 2.30x regime TRENDING rejected 1/0
+2026-12-02 21:12:51,101 INFO [SMC] ETHUSDT 1w INTERNAL BEARISH CHoCH | level 1937.10000000 close 1690.51000000 disp 2.24x regime TRENDING rejected 1/0
+2026-12-02 21:12:51,297 INFO [SMC] NEARUSDT 1h INTERNAL BEARISH CHoCH | level 2.93000000 close 2.91100000 disp 2.22x regime TRENDING rejected 54/13
+2026-12-02 21:12:51,298 INFO [SMC] NEARUSDT 1h SWING BULLISH CHoCH | level 3.32200000 close 3.34700000 disp 5.69x regime TRENDING rejected 54/13
+2026-12-02 21:12:51,299 INFO [SMC] XRPUSDT 1h INTERNAL BEARISH CHoCH | level 0.95350000 close 0.95260000 disp 1.79x regime TRENDING rejected 35/16
+2026-12-02 21:12:51,299 INFO [SMC] XRPUSDT 1h SWING BEARISH CHoCH | level 1.04190000 close 1.04080000 disp 0.88x regime TRENDING rejected 35/16
+2026-12-02 21:12:51,299 INFO [SMC] HYPEUSDT 1h INTERNAL BULLISH CHoCH | level 63.32000000 close 63.57000000 disp 1.37x regime TRENDING rejected 46/15
+2026-12-02 21:12:51,299 INFO [SMC] HYPEUSDT 1h SWING BULLISH CHoCH | level 67.32000000 close 68.04000000 disp 2.35x regime TRENDING rejected 46/15
+2026-12-02 21:12:51,301 INFO [SMC] BNBUSDT 1h INTERNAL BULLISH CHoCH | level 560.17000000 close 560.91000000 disp 2.87x regime TRENDING rejected 59/18
+2026-12-02 21:12:51,301 INFO [SMC] BNBUSDT 1h SWING BULLISH CHoCH | level 560.06000000 close 561.21000000 disp 3.33x regime TRENDING rejected 59/18
+2026-12-02 21:12:51,481 INFO [SMC] HYPEUSDT 4h INTERNAL BULLISH CHoCH | level 67.32000000 close 68.04000000 disp 3.61x regime RANGE_FORMING rejected 17/6
+2026-12-02 21:12:51,481 INFO [SMC] HYPEUSDT 4h SWING BEARISH CHoCH | level 85.15000000 close 83.38000000 disp 2.01x regime RANGE_FORMING rejected 17/6
+2026-12-02 21:12:51,493 INFO [SMC] NEARUSDT 4h INTERNAL BEARISH CHoCH | level 4.64100000 close 4.61400000 disp 2.01x regime RANGE_FORMING rejected 38/16
+2026-12-02 21:12:51,493 INFO [SMC] NEARUSDT 4h SWING BEARISH CHoCH | level 4.05900000 close 4.01400000 disp 1.79x regime RANGE_FORMING rejected 38/16
+2026-12-02 21:12:51,496 INFO [SMC] XRPUSDT 4h INTERNAL BEARISH CHoCH | level 1.08800000 close 1.08650000 disp 3.28x regime TRENDING rejected 46/12
+2026-12-02 21:12:51,497 INFO [SMC] XRPUSDT 4h SWING BEARISH CHoCH | level 1.34640000 close 1.34220000 disp 1.96x regime TRENDING rejected 46/12
+2026-12-02 21:12:51,499 INFO [SMC] BNBUSDT 4h INTERNAL BEARISH CHoCH | level 715.66000000 close 714.89000000 disp 1.91x regime TRENDING rejected 48/24
+2026-12-02 21:12:51,499 INFO [SMC] BNBUSDT 4h SWING BEARISH CHoCH | level 753.59000000 close 731.42000000 disp 4.92x regime TRENDING rejected 48/24
+2026-12-02 21:12:51,655 INFO [SMC] HYPEUSDT 1d INTERNAL BEARISH CHoCH | level 86.09000000 close 84.23000000 disp 2.17x regime TRENDING rejected 0/0
+2026-12-02 21:12:51,655 INFO [SMC] HYPEUSDT 1d SWING BEARISH CHoCH | level 76.36000000 close 74.56000000 disp 1.44x regime TRENDING rejected 0/0
+2026-12-02 21:12:51,674 INFO [SMC] NEARUSDT 1d INTERNAL BEARISH CHoCH | level 4.46400000 close 4.05900000 disp 2.67x regime TRENDING rejected 16/4
+2026-12-02 21:12:51,674 INFO [SMC] NEARUSDT 1d SWING BULLISH CHoCH | level 2.81700000 close 3.14700000 disp 3.46x regime TRENDING rejected 16/4
+2026-12-02 21:12:51,681 INFO [SMC] XRPUSDT 1d INTERNAL BEARISH CHoCH | level 2.20530000 close 2.10980000 disp 1.54x regime TRENDING rejected 22/6
+2026-12-02 21:12:51,681 INFO [SMC] XRPUSDT 1d SWING BULLISH CHoCH | level 1.52040000 close 1.53630000 disp 2.68x regime TRENDING rejected 22/6
+2026-12-02 21:12:51,682 INFO [SMC] BNBUSDT 1d INTERNAL BEARISH CHoCH | level 718.02000000 close 698.46000000 disp 4.76x regime TRENDING rejected 15/6
+2026-12-02 21:12:51,682 INFO [SMC] BNBUSDT 1d SWING BEARISH CHoCH | level 546.52000000 close 540.84000000 disp 2.52x regime TRENDING rejected 15/6
+2026-12-02 21:12:51,829 INFO [SMC] HYPEUSDT 1w INTERNAL BEARISH CHoCH | level 76.36000000 close 74.56000000 disp 3.69x regime TRENDING rejected 0/0
+2026-12-02 21:12:51,849 INFO [SMC] NEARUSDT 1w SWING BULLISH CHoCH | level 3.07500000 close 4.16700000 disp 4.95x regime TRENDING rejected 2/0
+2026-12-02 21:12:51,855 INFO [SMC] XRPUSDT 1w INTERNAL BEARISH CHoCH | level 0.99360000 close 0.97420000 disp 1.51x regime TRENDING rejected 0/0
+2026-12-02 21:12:51,855 INFO [SMC] XRPUSDT 1w SWING BEARISH CHoCH | level 0.99360000 close 0.97420000 disp 1.51x regime TRENDING rejected 0/0
+2026-12-02 21:12:51,856 INFO [SMC] BNBUSDT 1w INTERNAL BEARISH CHoCH | level 592.19000000 close 584.23000000 disp 0.91x regime TRENDING rejected 1/0
+2026-12-02 21:12:52,022 INFO [SMC] PEPEUSDT 1h INTERNAL BULLISH CHoCH | level 0.00000353 close 0.00000355 disp 1.48x regime TRENDING rejected 40/28
+2026-12-02 21:12:52,022 INFO [SMC] PEPEUSDT 1h SWING BEARISH CHoCH | level 0.00000429 close 0.00000428 disp 1.46x regime TRENDING rejected 40/28
+2026-12-02 21:12:52,048 INFO [SMC] TRXUSDT 1h INTERNAL BEARISH CHoCH | level 0.30340000 close 0.30180000 disp 3.28x regime TRENDING rejected 44/22
+2026-12-02 21:12:52,048 INFO [SMC] TRXUSDT 1h SWING BEARISH CHoCH | level 0.31650000 close 0.31620000 disp 1.02x regime TRENDING rejected 44/22
+2026-12-02 21:12:52,052 INFO [SMC] DOGEUSDT 1h INTERNAL BULLISH CHoCH | level 0.05687000 close 0.05695000 disp 0.82x regime TRENDING rejected 48/12
+2026-12-02 21:12:52,052 INFO [SMC] DOGEUSDT 1h SWING BULLISH CHoCH | level 0.05828000 close 0.05841000 disp 2.32x regime TRENDING rejected 48/12
+2026-12-02 21:12:52,054 INFO [SMC] TRUMPUSDT 1h INTERNAL BULLISH CHoCH | level 0.81200000 close 0.82900000 disp 1.85x regime TRENDING rejected 39/18
+2026-12-02 21:12:52,055 INFO [SMC] TRUMPUSDT 1h SWING BEARISH CHoCH | level 0.81800000 close 0.80600000 disp 2.20x regime TRENDING rejected 39/18
+2026-12-02 21:12:52,215 INFO [SMC] PEPEUSDT 4h INTERNAL BULLISH CHoCH | level 0.00000364 close 0.00000382 disp 3.34x regime TRENDING rejected 32/12
+2026-12-02 21:12:52,216 INFO [SMC] PEPEUSDT 4h SWING BULLISH CHoCH | level 0.00000245 close 0.00000247 disp 0.81x regime TRENDING rejected 32/12
+2026-12-02 21:12:52,241 INFO [SMC] TRXUSDT 4h INTERNAL BEARISH CHoCH | level 0.30630000 close 0.30420000 disp 3.02x regime TRENDING rejected 50/20
+2026-12-02 21:12:52,241 INFO [SMC] TRXUSDT 4h SWING BEARISH CHoCH | level 0.30330000 close 0.30320000 disp 2.97x regime TRENDING rejected 50/20
+2026-12-02 21:12:52,250 INFO [SMC] DOGEUSDT 4h INTERNAL BEARISH CHoCH | level 0.07378000 close 0.07336000 disp 3.10x regime RANGE_FORMING rejected 44/23
+2026-12-02 21:12:52,250 INFO [SMC] DOGEUSDT 4h SWING BEARISH CHoCH | level 0.09149000 close 0.09016000 disp 3.70x regime RANGE_FORMING rejected 44/23
+2026-12-02 21:12:52,252 INFO [SMC] TRUMPUSDT 4h INTERNAL BEARISH CHoCH | level 1.78500000 close 1.76100000 disp 1.73x regime TRENDING rejected 36/11
+2026-12-02 21:12:52,252 INFO [SMC] TRUMPUSDT 4h SWING BEARISH CHoCH | level 1.61100000 close 1.60300000 disp 1.15x regime TRENDING rejected 36/11
+2026-12-02 21:12:52,399 INFO [SMC] PEPEUSDT 1d INTERNAL BULLISH CHoCH | level 0.00000292 close 0.00000298 disp 3.10x regime TRENDING rejected 23/6
+2026-12-02 21:12:52,399 INFO [SMC] PEPEUSDT 1d SWING BULLISH CHoCH | level 0.00000412 close 0.00000477 disp 3.86x regime TRENDING rejected 23/6
+2026-12-02 21:12:52,423 INFO [SMC] TRXUSDT 1d INTERNAL BEARISH CHoCH | level 0.30380000 close 0.30220000 disp 2.59x regime TRENDING rejected 14/8
+2026-12-02 21:12:52,423 INFO [SMC] TRXUSDT 1d SWING BULLISH CHoCH | level 0.31880000 close 0.32200000 disp 1.49x regime TRENDING rejected 14/8
+2026-12-02 21:12:52,432 INFO [SMC] DOGEUSDT 1d INTERNAL BEARISH CHoCH | level 0.08148000 close 0.07889000 disp 2.34x regime TRENDING rejected 17/9
+2026-12-02 21:12:52,433 INFO [SMC] DOGEUSDT 1d SWING BEARISH CHoCH | level 0.11747000 close 0.11728000 disp 2.21x regime TRENDING rejected 17/9
+2026-12-02 21:12:52,434 INFO [SMC] TRUMPUSDT 1d INTERNAL BEARISH CHoCH | level 1.88200000 close 1.88000000 disp 2.12x regime TRENDING rejected 16/7
+2026-12-02 21:12:52,434 INFO [SMC] TRUMPUSDT 1d SWING BEARISH CHoCH | level 4.80100000 close 4.76500000 disp 1.57x regime TRENDING rejected 16/7
+2026-12-02 21:12:52,573 INFO [SMC] PEPEUSDT 1w INTERNAL BEARISH CHoCH | level 0.00000402 close 0.00000345 disp 0.93x regime TRENDING rejected 3/0
+2026-12-02 21:12:52,597 INFO [SMC] TRXUSDT 1w INTERNAL BULLISH CHoCH | level 0.31780000 close 0.32200000 disp 1.21x regime TRENDING rejected 1/0
+2026-12-02 21:12:52,606 INFO [SMC] DOGEUSDT 1w INTERNAL BEARISH CHoCH | level 0.08915000 close 0.08628000 disp 2.26x regime TRENDING rejected 0/0
+2026-12-02 21:12:52,608 INFO [SMC] TRUMPUSDT 1w INTERNAL BEARISH CHoCH | level 2.96800000 close 2.86800000 disp 0.80x regime TRENDING rejected 0/0
+2026-12-02 21:12:52,768 INFO [SMC] WLFIUSDT 1h INTERNAL BULLISH CHoCH | level 0.01490000 close 0.01540000 disp 3.12x regime TRENDING rejected 44/16
+2026-12-02 21:12:52,768 INFO [SMC] WLFIUSDT 1h SWING BEARISH CHoCH | level 0.05270000 close 0.05260000 disp 1.03x regime TRENDING rejected 44/16
+2026-12-02 21:12:52,789 INFO [SMC] UNIUSDT 1h INTERNAL BEARISH CHoCH | level 5.10400000 close 5.09600000 disp 1.38x regime TRENDING rejected 34/16
+2026-12-02 21:12:52,790 INFO [SMC] UNIUSDT 1h SWING BEARISH CHoCH | level 6.77600000 close 6.68600000 disp 5.32x regime TRENDING rejected 34/16
+2026-12-02 21:12:52,801 INFO [SMC] LINKUSDT 1h INTERNAL BEARISH CHoCH | level 9.17800000 close 9.16300000 disp 1.24x regime RANGE_FORMING rejected 49/21
+2026-12-02 21:12:52,802 INFO [SMC] LINKUSDT 1h SWING BULLISH CHoCH | level 9.32800000 close 9.40400000 disp 2.38x regime RANGE_FORMING rejected 49/21
+2026-12-02 21:12:52,804 INFO [SMC] LTCUSDT 1h INTERNAL BEARISH CHoCH | level 42.37000000 close 42.16000000 disp 2.10x regime RANGE_FORMING rejected 49/21
+2026-12-02 21:12:52,804 INFO [SMC] LTCUSDT 1h SWING BEARISH CHoCH | level 42.96000000 close 42.91000000 disp 1.36x regime RANGE_FORMING rejected 49/21
+2026-12-02 21:12:52,961 INFO [SMC] WLFIUSDT 4h INTERNAL BEARISH CHoCH | level 0.05380000 close 0.05340000 disp 0.88x regime TRENDING rejected 54/19
+2026-12-02 21:12:52,961 INFO [SMC] WLFIUSDT 4h SWING BEARISH CHoCH | level 0.05380000 close 0.05340000 disp 0.88x regime TRENDING rejected 54/19
+2026-12-02 21:12:52,983 INFO [SMC] UNIUSDT 4h INTERNAL BEARISH CHoCH | level 7.12000000 close 6.97300000 disp 3.81x regime TRENDING rejected 35/16
+2026-12-02 21:12:52,983 INFO [SMC] UNIUSDT 4h SWING BEARISH CHoCH | level 7.12000000 close 6.97300000 disp 3.81x regime TRENDING rejected 35/16
+2026-12-02 21:12:52,998 INFO [SMC] LINKUSDT 4h INTERNAL BEARISH CHoCH | level 12.62500000 close 12.41900000 disp 3.15x regime TRENDING rejected 45/17
+2026-12-02 21:12:52,998 INFO [SMC] LINKUSDT 4h SWING BEARISH CHoCH | level 11.02600000 close 10.88700000 disp 1.71x regime TRENDING rejected 45/17
+2026-12-02 21:12:53,001 INFO [SMC] LTCUSDT 4h INTERNAL BEARISH CHoCH | level 61.06000000 close 60.71000000 disp 2.20x regime TRENDING rejected 53/19
+2026-12-02 21:12:53,001 INFO [SMC] LTCUSDT 4h SWING BEARISH CHoCH | level 61.94000000 close 61.06000000 disp 2.53x regime TRENDING rejected 53/19
+2026-12-02 21:12:53,143 INFO [SMC] WLFIUSDT 1d INTERNAL BEARISH CHoCH | level 0.10060000 close 0.09990000 disp 0.83x regime TRENDING rejected 12/0
+2026-12-02 21:12:53,143 INFO [SMC] WLFIUSDT 1d SWING BEARISH CHoCH | level 0.12590000 close 0.11110000 disp 3.31x regime TRENDING rejected 12/0
+2026-12-02 21:12:53,164 INFO [SMC] UNIUSDT 1d INTERNAL BEARISH CHoCH | level 6.47100000 close 6.23300000 disp 1.42x regime TRENDING rejected 13/4
+2026-12-02 21:12:53,164 INFO [SMC] UNIUSDT 1d SWING BULLISH CHoCH | level 4.43300000 close 4.52300000 disp 1.47x regime TRENDING rejected 13/4
+2026-12-02 21:12:53,180 INFO [SMC] LINKUSDT 1d INTERNAL BEARISH CHoCH | level 10.62000000 close 10.41100000 disp 1.27x regime TRENDING rejected 20/7
+2026-12-02 21:12:53,180 INFO [SMC] LINKUSDT 1d SWING BULLISH CHoCH | level 10.72000000 close 11.99000000 disp 3.83x regime TRENDING rejected 20/7
+2026-12-02 21:12:53,184 INFO [SMC] LTCUSDT 1d INTERNAL BULLISH CHoCH | level 53.17000000 close 54.69000000 disp 3.34x regime TRENDING rejected 20/7
+2026-12-02 21:12:53,184 INFO [SMC] LTCUSDT 1d SWING BEARISH CHoCH | level 74.29000000 close 72.21000000 disp 2.58x regime TRENDING rejected 20/7
+2026-12-02 21:12:53,338 INFO [SMC] UNIUSDT 1w INTERNAL BULLISH CHoCH | level 7.29500000 close 8.73200000 disp 3.05x regime TRENDING rejected 3/1
+2026-12-02 21:12:53,338 INFO [SMC] UNIUSDT 1w SWING BULLISH CHoCH | level 7.17800000 close 7.29500000 disp 3.59x regime TRENDING rejected 3/1
+2026-12-02 21:12:53,354 INFO [SMC] LINKUSDT 1w INTERNAL BULLISH CHoCH | level 13.23300000 close 14.02400000 disp 1.45x regime TRENDING rejected 2/0
+2026-12-02 21:12:53,357 INFO [SMC] LTCUSDT 1w INTERNAL BEARISH CHoCH | level 42.53000000 close 40.21000000 disp 1.28x regime TRENDING rejected 2/0
+2026-12-02 21:12:53,357 INFO [SMC] LTCUSDT 1w SWING BEARISH CHoCH | level 42.53000000 close 40.21000000 disp 1.28x regime TRENDING rejected 2/0
+2026-12-02 21:12:53,512 INFO [SMC] ENAUSDT 1h INTERNAL BULLISH CHoCH | level 0.10900000 close 0.10910000 disp 1.30x regime RANGE_FORMING rejected 40/15
+2026-12-02 21:12:53,513 INFO [SMC] ENAUSDT 1h SWING BEARISH CHoCH | level 0.17300000 close 0.17130000 disp 2.59x regime RANGE_FORMING rejected 40/15
+2026-12-02 21:12:53,531 INFO [SMC] SUIUSDT 1h INTERNAL BEARISH CHoCH | level 0.63970000 close 0.63830000 disp 1.79x regime TRENDING rejected 41/24
+2026-12-02 21:12:53,531 INFO [SMC] SUIUSDT 1h SWING BEARISH CHoCH | level 0.90480000 close 0.87450000 disp 4.91x regime TRENDING rejected 41/24
+2026-12-02 21:12:53,548 INFO [SMC] ADAUSDT 1h INTERNAL BEARISH CHoCH | level 0.14670000 close 0.14580000 disp 1.88x regime TRENDING rejected 48/23
+2026-12-02 21:12:53,549 INFO [SMC] ADAUSDT 1h SWING BEARISH CHoCH | level 0.20350000 close 0.20240000 disp 2.00x regime TRENDING rejected 48/23
+2026-12-02 21:12:53,551 INFO [SMC] VANAUSDT 1h INTERNAL BULLISH CHoCH | level 0.82500000 close 0.87200000 disp 1.40x regime TRENDING rejected 46/23
+2026-12-02 21:12:53,551 INFO [SMC] VANAUSDT 1h SWING BULLISH CHoCH | level 0.66200000 close 0.66400000 disp 1.02x regime TRENDING rejected 46/23
+2026-12-02 21:12:53,578 INFO [BNBUSDT] BNBUSDT FLOW BUY [1h_smc] | Symbol: BNBUSDT | Rule: 1h_smc CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | SMC: 1h swing bullish | 1h internal bullish | Regime TRENDING | FUT: 30m -17.8% | 1h -12.3% | 15m -30.0% | OBI +0.236 | gate BLOCKED (weak_30m_cvd) | Trend Filter: 1h structure | Current Price: 565.55 | CVD% (30m): +19.23% | move +0.01% | VWAP dist -0.04% | vol 750,896 | trades 3178 | Flow (30m): INFLOW $447,641 | OUTFLOW $303,255 | NET $+144,385 | Size (30m): whale $+166,005 | mid $-7,945 | retail $-13,674 | avg trade $236 | CVD% (1h): +8.65% | move -0.08% | VWAP dist -0.03% | vol 1,383,551 | trades 5940 | Flow (1h): INFLOW $751,614 | OUTFLOW $631,937 | NET $+119,676 | Size (1h): whale $+128,099 | mid $-24,049 | retail $+15,627 | avg trade $233 | CVD% (15m): +24.94% | Flow (15m): INFLOW $259,841 | OUTFLOW $156,107 | NET $+103,734 | Flow accel (15m/30m): 1.30x [STEADY] | Flow source: WHALE vs RETAIL divergence (whale 115% of net) | Pressure test: PENDING - flow present, price not responding yet | Exit pressure (spot 5m): SELL $72,843 | BUY $167,401 | sell rate 1.75x [normal] | Sell rate (30m): 1.58x baseline | Sell rate (1h): 1.43x baseline | OBI (short): +0.1608 | now -0.1140 | Lead score: 384.6 | Spread bps: 0.18 | Footprint: n/a | Sessions: none | Alert Time (UTC): 2026-12-02 09:12:53 PM | Alert Time (PKT): 2026-12-03 02:12:53 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | Structure (1H): swing Bullish | internal Bullish | Regime TRENDING | fake breaks rejected 77 | Range box (1H): 542.67 - 560.06 | ATR 3.57233 | Structure (4H): swing Bearish | internal Bearish | Regime TRENDING | fake breaks rejected 72 | Range box (4H): 537.16 - 569.41 | ATR 7.93313 | Structure (1D): swing Bearish | internal Bearish | Regime TRENDING | fake breaks rejected 21 | Range box (1D): 546.52 - 799.41 | ATR 24.1148 | CHoCH context: 1h internal Bullish CHoCH (139.2h ago, level 560.17, disp 2.87x); 1h swing Bullish CHoCH (43.2h ago, level 560.06, disp 3.33x); [opposite] 4h internal Bearish CHoCH (1113.2h ago, level 715.66, disp 1.91x); [opposite] 4h swing Bearish CHoCH (1329.2h ago, level 753.59, disp 4.92x); [opposite] 1d internal Bearish CHoCH (837.2h ago, level 718.02, disp 4.76x); [opposite] 1d swing Bearish CHoCH (309.2h ago, level 546.52, disp 2.52x) | CVD divergence (1H): BULLISH hidden (price HL, CVD LL) | CVD divergence (4H): BEARISH hidden (price LH, CVD HH) | CVD divergence (1D): BEARISH regular (price HH, CVD LH) | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -17.77% | vol $284,718 | trades 1469 | fill 100% | Futures Flow (30m): INFLOW $117,067 | OUTFLOW $167,651 | NET $-50,584 | Futures Size (30m): whale $-35,011 | mid $-7,717 | retail $-7,857 | avg trade $194 | source MIXED (whale -69% of net) | Futures CVD% (1h): -12.35% | vol $444,627 | trades 2518 | fill 100% | Futures Flow (1h): INFLOW $194,861 | OUTFLOW $249,766 | NET $-54,905 | Futures Size (1h): whale $-35,011 | mid $-17,136 | retail $-2,758 | avg trade $177 | source MIXED (whale -64% of net) | Futures exit pressure (5m): SELL $20,942 | BUY $27,292 | sell rate 0.39x [normal] | Futures sell rate (30m): 0.71x baseline | Futures sell rate (1h): 1.01x baseline | Futures CVD% (15m): -30.04% | NET $-59,860 | fill 100% | Futures OBI: now +0.2356 | spread 0.18 bps | price 565.32 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 2 msgs (last 2.1s) | book 32 msgs (last 0.1s)
+2026-12-02 21:12:53,708 INFO [SMC] ENAUSDT 4h INTERNAL BEARISH CHoCH | level 0.23220000 close 0.22670000 disp 3.06x regime RANGE_FORMING rejected 37/21
+2026-12-02 21:12:53,708 INFO [SMC] ENAUSDT 4h SWING BEARISH CHoCH | level 0.20430000 close 0.19530000 disp 3.07x regime RANGE_FORMING rejected 37/21
+2026-12-02 21:12:53,726 INFO [SMC] SUIUSDT 4h INTERNAL BEARISH CHoCH | level 1.02840000 close 1.00880000 disp 2.72x regime TRENDING rejected 36/14
+2026-12-02 21:12:53,726 INFO [SMC] SUIUSDT 4h SWING BEARISH CHoCH | level 1.02670000 close 1.00880000 disp 2.72x regime TRENDING rejected 36/14
+2026-12-02 21:12:53,743 INFO [SMC] ADAUSDT 4h INTERNAL BEARISH CHoCH | level 0.22070000 close 0.22000000 disp 1.33x regime RANGE_FORMING rejected 36/9
+2026-12-02 21:12:53,743 INFO [SMC] ADAUSDT 4h SWING BEARISH CHoCH | level 0.23160000 close 0.22690000 disp 2.53x regime RANGE_FORMING rejected 36/9
+2026-12-02 21:12:53,746 INFO [SMC] VANAUSDT 4h INTERNAL BULLISH CHoCH | level 0.71100000 close 0.81800000 disp 3.19x regime RANGE_FORMING rejected 44/15
+2026-12-02 21:12:53,746 INFO [SMC] VANAUSDT 4h SWING BEARISH CHoCH | level 0.98200000 close 0.97300000 disp 2.70x regime RANGE_FORMING rejected 44/15
+2026-12-02 21:12:53,890 INFO [SMC] ENAUSDT 1d INTERNAL BEARISH CHoCH | level 0.18830000 close 0.17550000 disp 3.52x regime TRENDING rejected 15/5
+2026-12-02 21:12:53,890 INFO [SMC] ENAUSDT 1d SWING BULLISH CHoCH | level 0.12500000 close 0.13170000 disp 2.75x regime TRENDING rejected 15/5
+2026-12-02 21:12:53,907 INFO [SMC] SUIUSDT 1d INTERNAL BEARISH CHoCH | level 0.86950000 close 0.84150000 disp 2.79x regime TRENDING rejected 21/10
+2026-12-02 21:12:53,907 INFO [SMC] SUIUSDT 1d SWING BULLISH CHoCH | level 0.85040000 close 0.85750000 disp 1.45x regime TRENDING rejected 21/10
+2026-12-02 21:12:53,927 INFO [SMC] ADAUSDT 1d INTERNAL BULLISH CHoCH | level 0.20120000 close 0.22910000 disp 4.19x regime TRENDING rejected 16/6
+2026-12-02 21:12:53,928 INFO [SMC] ADAUSDT 1d SWING BULLISH CHoCH | level 0.20120000 close 0.22910000 disp 4.19x regime TRENDING rejected 16/6
+2026-12-02 21:12:53,929 INFO [SMC] VANAUSDT 1d INTERNAL BEARISH CHoCH | level 2.71200000 close 2.59400000 disp 3.09x regime TRENDING rejected 17/4
+2026-12-02 21:12:53,929 INFO [SMC] VANAUSDT 1d SWING BEARISH CHoCH | level 1.18700000 close 1.12200000 disp 1.74x regime TRENDING rejected 17/4
+2026-12-02 21:12:54,064 INFO [SMC] ENAUSDT 1w INTERNAL BULLISH CHoCH | level 0.17620000 close 0.21690000 disp 3.26x regime TRENDING rejected 4/0
+2026-12-02 21:12:54,081 INFO [SMC] SUIUSDT 1w INTERNAL BEARISH CHoCH | level 1.36850000 close 1.10150000 disp 1.58x regime TRENDING rejected 2/0
+2026-12-02 21:12:54,081 INFO [SMC] SUIUSDT 1w SWING BEARISH CHoCH | level 0.67120000 close 0.65670000 disp 0.84x regime TRENDING rejected 2/0
+2026-12-02 21:12:54,103 INFO [SMC] VANAUSDT 1w INTERNAL BEARISH CHoCH | level 1.22300000 close 1.12600000 disp 2.07x regime TRENDING rejected 0/0
+2026-12-02 21:12:54,278 INFO [SMC] TAOUSDT 1h INTERNAL BEARISH CHoCH | level 187.80000000 close 187.70000000 disp 0.99x regime RANGE rejected 45/17
+2026-12-02 21:12:54,278 INFO [SMC] TAOUSDT 1h SWING BULLISH CHoCH | level 197.90000000 close 198.00000000 disp 1.27x regime RANGE rejected 45/17
+2026-12-02 21:12:54,297 INFO [SMC] GRAMUSDT 1h INTERNAL BEARISH CHoCH | level 0.96900000 close 0.96600000 disp 0.88x regime RANGE_FORMING rejected 46/25
+2026-12-02 21:12:54,297 INFO [SMC] GRAMUSDT 1h SWING BULLISH CHoCH | level 1.00200000 close 1.00400000 disp 5.06x regime RANGE_FORMING rejected 46/25
+2026-12-02 21:12:54,472 INFO [SMC] TAOUSDT 4h INTERNAL BEARISH CHoCH | level 247.10000000 close 234.20000000 disp 3.56x regime TRENDING rejected 39/13
+2026-12-02 21:12:54,473 INFO [SMC] TAOUSDT 4h SWING BEARISH CHoCH | level 263.40000000 close 261.20000000 disp 2.26x regime TRENDING rejected 39/13
+2026-12-02 21:12:54,489 INFO [SMC] GRAMUSDT 4h INTERNAL BULLISH CHoCH | level 1.19700000 close 1.20600000 disp 0.96x regime TRENDING rejected 38/16
+2026-12-02 21:12:54,489 INFO [SMC] GRAMUSDT 4h SWING BEARISH CHoCH | level 1.34900000 close 1.33200000 disp 2.38x regime TRENDING rejected 38/16
+2026-12-02 21:12:54,655 INFO [SMC] TAOUSDT 1d INTERNAL BEARISH CHoCH | level 268.60000000 close 257.50000000 disp 1.86x regime TRENDING rejected 10/6
+2026-12-02 21:12:54,655 INFO [SMC] TAOUSDT 1d SWING BEARISH CHoCH | level 214.40000000 close 198.00000000 disp 2.02x regime TRENDING rejected 10/6
+2026-12-02 21:12:54,665 INFO [SMC] GRAMUSDT 1d INTERNAL BULLISH CHoCH | level 1.47300000 close 1.61600000 disp 3.76x regime RANGE_FORMING rejected 5/4
+2026-12-02 21:12:54,665 INFO [SMC] GRAMUSDT 1d SWING BEARISH CHoCH | level 1.31800000 close 1.31700000 disp 2.04x regime RANGE_FORMING rejected 5/4
+2026-12-02 21:13:48,451 INFO [ENGINE] State saved | alerts_today=71 connected=True
+2026-12-02 21:14:49,313 INFO [ENGINE] State saved | alerts_today=71 connected=True
+2026-12-02 21:15:50,208 INFO [ENGINE] State saved | alerts_today=71 connected=True
+2026-12-02 21:16:51,098 INFO [ENGINE] State saved | alerts_today=71 connected=True
+2026-12-02 21:17:51,997 INFO [ENGINE] State saved | alerts_today=71 connected=True
+2026-12-02 21:18:52,905 INFO [ENGINE] State saved | alerts_today=71 connected=True
+2026-12-02 21:19:53,808 INFO [ENGINE] State saved | alerts_today=71 connected=True
+2026-12-02 21:20:54,743 INFO [ENGINE] State saved | alerts_today=71 connected=True
+2026-12-02 21:21:55,690 INFO [ENGINE] State saved | alerts_today=71 connected=True
+2026-12-02 21:22:56,620 INFO [ENGINE] State saved | alerts_today=71 connected=True
+2026-12-02 21:23:04,109 INFO [HYPEUSDT] HYPEUSDT FLOW BUY [1h_smc] | Symbol: HYPEUSDT | Rule: 1h_smc CONFLUENCE | Direction: BUY | Stage: COUNTER-MOVE (price against flow) | SMC: 1h swing bullish | 1h internal bullish | Regime TRENDING | FUT: 30m -32.2% | 1h -25.5% | 15m -2.1% | OBI -0.813 | gate BLOCKED (weak_30m_cvd) | Trend Filter: 1h structure | Current Price: 66.16 | CVD% (30m): +6.77% | move -1.43% | VWAP dist -0.47% | vol 504,657 | trades 1002 | Flow (30m): INFLOW $269,407 | OUTFLOW $235,251 | NET $+34,156 | Size (30m): whale $+4,908 | mid $+71,288 | retail $-42,039 | avg trade $504 | CVD% (1h): +3.07% | move -1.71% | VWAP dist -0.80% | vol 719,923 | trades 1493 | Flow (1h): INFLOW $371,005 | OUTFLOW $348,918 | NET $+22,087 | Size (1h): whale $+6,612 | mid $+68,801 | retail $-53,325 | avg trade $482 | CVD% (15m): +22.09% | Flow (15m): INFLOW $50,332 | OUTFLOW $32,116 | NET $+18,215 | Flow accel (15m/30m): 3.26x [ACCELERATING] | Flow source: WHALE vs RETAIL divergence (whale 14% of net) | Pressure test: ABSORPTION - flow is losing, bigger player opposite | Exit pressure (spot 5m): SELL $13,693 | BUY $42,429 | sell rate 1.49x [normal] | Sell rate (30m): 0.31x baseline | Sell rate (1h): 0.45x baseline | OBI (short): +0.0378 | now +0.0272 | Lead score: 4.7 | Spread bps: 1.51 | Footprint: row 0.02, ratio 999.00x, stacked x2, ok=YES | Footprint absorption: no (extreme-row volume 0.0% of candle) | Sessions: none | Alert Time (UTC): 2026-12-02 09:23:04 PM | Alert Time (PKT): 2026-12-03 02:23:04 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 14,293,073 ctr ($94.46M) | 15m +5,176 ctr (+0.04%) | 1h +5,176 ctr (+0.04%) | funding +0.0100% | Structure (1H): swing Bullish | internal Bullish | Regime TRENDING | fake breaks rejected 61 | Range box (1H): 61.41 - 70.4 | ATR 0.948153 | Structure (4H): swing Bearish | internal Bullish | Regime RANGE_FORMING | fake breaks rejected 23 | Range box (4H): 56.99 - 70.02 | ATR 1.97465 | Structure (1D): swing Bearish | internal Bearish | Regime TRENDING | fake breaks rejected 0 | Range box (1D): 76.36 - 94.18 | ATR 5.19627 | CHoCH context: 1h internal Bullish CHoCH (80.4h ago, level 63.32, disp 1.37x); 1h swing Bullish CHoCH (46.4h ago, level 67.32, disp 2.35x); 4h internal Bullish CHoCH (49.4h ago, level 67.32, disp 3.61x); [opposite] 4h swing Bearish CHoCH (1329.4h ago, level 85.15, disp 2.01x); [opposite] 1d internal Bearish CHoCH (1341.4h ago, level 86.09, disp 2.17x); [opposite] 1d swing Bearish CHoCH (597.4h ago, level 76.36, disp 1.44x) | CVD divergence (1H): BULLISH hidden (price HL, CVD LL) | CVD divergence (4H): BULLISH hidden (price HL, CVD LL) | CVD divergence (1D): BEARISH hidden (price LH, CVD HH) | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -32.18% | vol $3,923,948 | trades 12380 | fill 100% | Futures Flow (30m): INFLOW $1,330,666 | OUTFLOW $2,593,282 | NET $-1,262,616 | Futures Size (30m): whale $-941,767 | mid $-92,324 | retail $-228,524 | avg trade $317 | source MIXED (whale -75% of net) | Futures CVD% (1h): -25.50% | vol $5,438,325 | trades 18846 | fill 100% | Futures Flow (1h): INFLOW $2,025,666 | OUTFLOW $3,412,659 | NET $-1,386,992 | Futures Size (1h): whale $-915,227 | mid $-233,613 | retail $-238,152 | avg trade $289 | source MIXED (whale -66% of net) | Futures exit pressure (5m): SELL $114,294 | BUY $64,178 | sell rate 0.88x [normal] | Futures sell rate (30m): 0.23x baseline | Futures sell rate (1h): 0.38x baseline | Futures CVD% (15m): -2.13% | NET $-15,601 | fill 100% | Futures OBI: now -0.8131 | spread 0.15 bps | price 66.121 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 2767 msgs (last 0.5s) | book 4050 msgs (last 0.0s)
+2026-12-02 21:23:57,549 INFO [ENGINE] State saved | alerts_today=72 connected=True
+2026-12-02 21:24:58,482 INFO [ENGINE] State saved | alerts_today=72 connected=True
+2026-12-02 21:25:59,461 INFO [ENGINE] State saved | alerts_today=72 connected=True
+2026-12-02 21:27:00,431 INFO [ENGINE] State saved | alerts_today=72 connected=True
+2026-12-02 21:28:01,431 INFO [ENGINE] State saved | alerts_today=72 connected=True
+2026-12-02 21:29:02,386 INFO [ENGINE] State saved | alerts_today=72 connected=True
+2026-12-02 21:30:03,353 INFO [ENGINE] State saved | alerts_today=72 connected=True
+2026-12-02 21:31:04,357 INFO [ENGINE] State saved | alerts_today=72 connected=True
+2026-12-02 21:32:05,347 INFO [ENGINE] State saved | alerts_today=72 connected=True
+2026-12-02 21:32:26,624 INFO [LINKUSDT] LINKUSDT FLOW SELL [4h_smc] | Symbol: LINKUSDT | Rule: 4h_smc CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | SMC: 4h swing bearish | 1h internal bearish | Regime TRENDING | FUT: 30m -49.7% | 1h -29.1% | 15m -60.3% | OBI +0.033 | gate BLOCKED (weak_obi) | Trend Filter: 4h structure | Current Price: 8.924 | CVD% (30m): -34.27% | move -0.37% | VWAP dist -0.24% | vol 277,652 | trades 1449 | Flow (30m): INFLOW $91,244 | OUTFLOW $186,408 | NET $-95,164 | Size (30m): whale $-56,047 | mid $-62,844 | retail $+23,726 | avg trade $192 | CVD% (1h): -21.73% | move -1.00% | VWAP dist -0.43% | vol 409,065 | trades 2791 | Flow (1h): INFLOW $160,081 | OUTFLOW $248,984 | NET $-88,903 | Size (1h): whale $-74,554 | mid $-63,287 | retail $+48,938 | avg trade $147 | CVD% (15m): -54.84% | Flow (15m): INFLOW $42,588 | OUTFLOW $146,034 | NET $-103,446 | Flow accel (15m/30m): 1.60x [ACCELERATING] | Flow source: WHALE vs RETAIL divergence (whale 59% of net) | Pressure test: CONFIRMED - flow and price agree | Exit pressure (spot 5m): BUY $10,567 | SELL $78,888 | buy rate 0.66x [normal] | Buy rate (30m): 0.65x baseline | Buy rate (1h): 0.78x baseline | OBI (short): -0.0312 | now -0.3575 | Lead score: 93.0 | Spread bps: 1.12 | Footprint: row 0.003, ratio 25.91x, stacked x3, ok=YES | Footprint absorption: no (extreme-row volume 3.7% of candle) | Sessions: none | Alert Time (UTC): 2026-12-02 09:32:26 PM | Alert Time (PKT): 2026-12-03 02:32:26 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 1,951,088 ctr ($17.41M) | 15m +470 ctr (+0.02%) | 1h +741 ctr (+0.04%) | funding +0.0069% | Structure (1H): swing Bullish | internal Bearish | Regime RANGE_FORMING | fake breaks rejected 70 | Range box (1H): 8.997 - 9.407 | ATR 0.0763166 | Structure (4H): swing Bearish | internal Bearish | Regime TRENDING | fake breaks rejected 62 | Range box (4H): 8.186 - 9.599 | ATR 0.171103 | Structure (1D): swing Bullish | internal Bearish | Regime TRENDING | fake breaks rejected 27 | Range box (1D): 7.201 - 15.452 | ATR 0.548772 | CHoCH context: 1h internal Bearish CHoCH (112.5h ago, level 9.178, disp 1.24x); [opposite] 1h swing Bullish CHoCH (144.5h ago, level 9.328, disp 2.38x); 4h internal Bearish CHoCH (1185.5h ago, level 12.625, disp 3.15x); 4h swing Bearish CHoCH (1873.5h ago, level 11.026, disp 1.71x); 1d internal Bearish CHoCH (597.5h ago, level 10.62, disp 1.27x); [opposite] 1d swing Bullish CHoCH (2493.5h ago, level 10.72, disp 3.83x) | CVD divergence (1H): BULLISH regular (price LL, CVD HL) | CVD divergence (4H): BULLISH hidden (price HL, CVD LL) | CVD divergence (1D): BULLISH hidden (price HL, CVD LL) | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -49.72% | vol $458,132 | trades 838 | fill 100% | Futures Flow (30m): INFLOW $115,169 | OUTFLOW $342,963 | NET $-227,794 | Futures Size (30m): whale $+66,821 | mid $+139,977 | retail $+20,996 | avg trade $547 | source MIXED (whale 29% of net) | Futures CVD% (1h): -29.10% | vol $834,008 | trades 1579 | fill 100% | Futures Flow (1h): INFLOW $295,650 | OUTFLOW $538,358 | NET $-242,708 | Futures Size (1h): whale $+29,110 | mid $+175,705 | retail $+37,893 | avg trade $528 | source MIXED (whale 12% of net) | Futures exit pressure (5m): BUY $17,369 | SELL $85,880 | buy rate 1.32x [normal] | Futures buy rate (30m): 0.89x baseline | Futures buy rate (1h): 0.69x baseline | Futures CVD% (15m): -60.33% | NET $-132,628 | fill 100% | Futures OBI: now +0.0331 | spread 1.12 bps | price 8.918 | Futures gate: BLOCKED (weak_obi) [observe-only] | Futures feed: trades 569 msgs (last 2.1s) | book 6979 msgs (last 0.1s)
+2026-12-02 21:33:06,334 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:34:07,347 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:35:08,390 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:36:09,428 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:37:10,435 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:38:11,442 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:39:12,445 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:40:13,479 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:41:14,509 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:42:15,574 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:42:47,575 INFO [DIAG] health: uptime=0.5h msg_rate=154.0/s signals=3 eval_cycles=899 eval_errors=0 | state=ACTIVE (active)
+2026-12-02 21:42:47,575 INFO [DIAG] 1d_smc gates over last 30min: flow_weak=78% underfill=14% trend_sell_against_1d_swing_bullish=5% trend_buy_timing_4h_bearish=3% trend_buy_against_1d_swing_bearish=0%
+2026-12-02 21:42:47,575 INFO [DIAG] 1h_smc gates over last 30min: flow_weak=69% underfill=14% trend_sell_timing_1h_bullish=6% trend_sell_against_1h_swing_bullish=4% low_volume=4% trend_buy_against_1h_swing_bearish=3% already_fired=1% signal=0%
+2026-12-02 21:42:47,575 INFO [DIAG] 4h_smc gates over last 30min: flow_weak=69% underfill=14% trend_sell_timing_1h_bullish=9% low_volume=4% trend_buy_against_4h_swing_bearish=3% already_fired=2% trend_4h_refresh_pending=0% signal=0%
+2026-12-02 21:42:47,575 INFO [DIAG] all gates over last 30min: spread=94% warmup=4% stale=1%
+2026-12-02 21:43:16,599 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:44:17,637 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:45:18,738 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:46:19,821 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:47:20,890 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:48:21,949 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:49:23,038 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:50:24,104 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:51:25,156 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:52:26,251 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:53:27,337 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:54:28,384 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:55:29,454 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:56:30,532 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:57:31,625 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:58:32,682 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 21:59:33,802 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:00:07,751 INFO [SMC] HYPEUSDT 1h INTERNAL BEARISH CHoCH | level 66.07000000 close 65.95000000 disp 1.07x regime TRENDING rejected 47/15
+2026-12-02 22:00:34,899 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:01:36,009 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:02:37,082 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:03:38,159 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:04:39,222 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:05:40,293 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:06:41,431 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:07:42,523 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:08:43,633 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:09:44,719 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:10:45,785 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:11:46,912 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:12:47,594 INFO [DIAG] health: uptime=1.0h msg_rate=149.5/s signals=3 eval_cycles=1798 eval_errors=0 | state=ACTIVE (active)
+2026-12-02 22:12:47,597 INFO [DIAG] 1d_smc gates over last 30min: flow_weak=83% underfill=14% trend_sell_against_1d_swing_bullish=2% trend_buy_against_1d_swing_bearish=1%
+2026-12-02 22:12:47,598 INFO [DIAG] 1h_smc gates over last 30min: flow_weak=77% underfill=10% trend_buy_against_1h_swing_bearish=4% trend_buy_timing_1h_bearish=4% trend_sell_against_1h_swing_bullish=3% trend_sell_timing_1h_bullish=2% trend_buy_against_1h_swing_None=1% trend_1h_refresh_pending=0%
+2026-12-02 22:12:47,599 INFO [DIAG] 4h_smc gates over last 30min: flow_weak=77% underfill=10% trend_buy_against_4h_swing_bearish=8% trend_sell_timing_1h_bullish=4% trend_buy_against_4h_swing_None=1% already_fired=0%
+2026-12-02 22:12:47,602 INFO [DIAG] all gates over last 30min: spread=100%
+2026-12-02 22:12:48,020 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:13:49,138 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:14:50,216 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:15:51,328 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:16:52,475 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:17:53,564 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:18:54,672 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:19:55,792 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:20:56,906 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:21:58,001 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:22:59,098 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:24:00,222 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:25:01,369 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:26:02,508 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:27:03,583 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:28:04,713 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:29:05,834 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:30:06,980 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:31:08,086 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:32:09,226 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:33:10,318 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:34:11,438 INFO [ENGINE] State saved | alerts_today=73 connected=True
+2026-12-02 22:34:45,946 INFO [PEPEUSDT] PEPEUSDT FLOW BUY [4h_smc] | Symbol: PEPEUSDT | Rule: 4h_smc CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | SMC: 4h swing bullish | 1h internal bullish | Regime TRENDING | FUT: 30m +10.8% | 1h -2.8% | 15m +14.1% | OBI -0.586 | gate BLOCKED (weak_1h_cvd) | Trend Filter: 4h structure | Current Price: 3.41e-06 | CVD% (30m): +19.55% | move +0.00% | VWAP dist +0.16% | vol 265,102 | trades 328 | Flow (30m): INFLOW $158,460 | OUTFLOW $106,643 | NET $+51,817 | Size (30m): whale $+24,733 | mid $+46,539 | retail $-19,455 | avg trade $808 | CVD% (1h): +7.48% | move +0.29% | VWAP dist +0.45% | vol 1,191,649 | trades 1070 | Flow (1h): INFLOW $640,413 | OUTFLOW $551,236 | NET $+89,177 | Size (1h): whale $+120,842 | mid $-33,247 | retail $+1,583 | avg trade $1,114 | CVD% (15m): +14.13% | Flow (15m): INFLOW $44,643 | OUTFLOW $33,591 | NET $+11,052 | Flow accel (15m/30m): 0.72x [STEADY] | Flow source: WHALE vs RETAIL divergence (whale 48% of net) | Pressure test: PENDING - flow present, price not responding yet | Exit pressure (spot 5m): SELL $21,754 | BUY $12,959 | sell rate 3.68x [SUDDEN SELLING (exit pressure)] | Sell rate (30m): 1.28x baseline | Sell rate (1h): 0.45x baseline | OBI (short): +0.2930 | now +0.2966 | Lead score: 390.9 | Spread bps: 29.37 | Footprint: row 1e-08, ratio 999.00x, stacked x1, ok=YES | Footprint absorption: no (extreme-row volume 0.0% of candle) | Sessions: none | Alert Time (UTC): 2026-12-02 10:34:45 PM | Alert Time (PKT): 2026-12-03 03:34:45 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 789,429 ctr ($26.85M) | 15m +741 ctr (+0.09%) | 1h -2,901 ctr (-0.37%) | funding -0.0256% | Structure (1H): swing Bearish | internal Bullish | Regime TRENDING | fake breaks rejected 69 | Range box (1H): 3.3e-06 - 3.82e-06 | ATR 5.04635e-08 | Structure (4H): swing Bullish | internal Bullish | Regime TRENDING | fake breaks rejected 44 | Range box (4H): 3.27e-06 - 3.82e-06 | ATR 1.06179e-07 | Structure (1D): swing Bullish | internal Bullish | Regime TRENDING | fake breaks rejected 29 | Range box (1D): 3.24e-06 - 5.38e-06 | ATR 3.38076e-07 | CHoCH context: 1h internal Bullish CHoCH (68.6h ago, level 3.53e-06, disp 1.48x); [opposite] 1h swing Bearish CHoCH (911.6h ago, level 4.29e-06, disp 1.49x); 4h internal Bullish CHoCH (46.6h ago, level 3.64e-06, disp 3.34x); 4h swing Bullish CHoCH (3670.6h ago, level 2.45e-06, disp 0.81x); 1d internal Bullish CHoCH (3118.6h ago, level 2.92e-06, disp 3.10x); 1d swing Bullish CHoCH (1750.6h ago, level 4.12e-06, disp 3.86x) | CVD divergence (4H): BEARISH regular (price HH, CVD LH) | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): +10.78% | vol $604,937 | trades 3281 | fill 100% | Futures Flow (30m): INFLOW $335,087 | OUTFLOW $269,850 | NET $+65,237 | Futures Size (30m): whale $-13,622 | mid $+68,192 | retail $+10,667 | avg trade $184 | source MIXED (whale -21% of net) | Futures CVD% (1h): -2.80% | vol $4,656,285 | trades 13036 | fill 100% | Futures Flow (1h): INFLOW $2,262,970 | OUTFLOW $2,393,315 | NET $-130,344 | Futures Size (1h): whale $+59,862 | mid $-279,167 | retail $+88,961 | avg trade $357 | source MIXED (whale 46% of net) | Futures exit pressure (5m): SELL $38,169 | BUY $36,500 | sell rate 1.49x [normal] | Futures sell rate (30m): 0.82x baseline | Futures sell rate (1h): 0.18x baseline | Futures CVD% (15m): +14.05% | NET $+29,258 | fill 100% | Futures OBI: now -0.5860 | spread 0.29 bps | price 3.3995e-06 | Futures gate: BLOCKED (weak_1h_cvd) [observe-only] | Futures feed: trades 17851 msgs (last 0.4s) | book 32966 msgs (last 0.1s)
+2026-12-02 22:35:12,526 INFO [ENGINE] State saved | alerts_today=74 connected=True
+2026-12-02 22:36:13,617 INFO [ENGINE] State saved | alerts_today=74 connected=True
+2026-12-02 22:37:14,734 INFO [ENGINE] State saved | alerts_today=74 connected=True
+2026-12-02 22:38:15,815 INFO [ENGINE] State saved | alerts_today=74 connected=True
+2026-12-02 22:39:16,899 INFO [ENGINE] State saved | alerts_today=74 connected=True
+2026-12-02 22:40:17,999 INFO [ENGINE] State saved | alerts_today=74 connected=True
+2026-12-02 22:41:19,075 INFO [ENGINE] State saved | alerts_today=74 connected=True
+2026-12-02 22:42:20,175 INFO [ENGINE] State saved | alerts_today=74 connected=True
+2026-12-02 22:42:47,606 INFO [DIAG] health: uptime=1.5h msg_rate=142.9/s signals=4 eval_cycles=2697 eval_errors=0 | state=ACTIVE (active)
+2026-12-02 22:42:47,606 INFO [DIAG] 1d_smc gates over last 30min: flow_weak=79% underfill=14% trend_sell_against_1d_swing_bullish=4% trend_buy_against_1d_swing_bearish=2% trend_buy_timing_4h_bearish=2%
+2026-12-02 22:42:47,606 INFO [DIAG] 1h_smc gates over last 30min: flow_weak=87% trend_buy_against_1h_swing_bearish=9% trend_buy_timing_1h_bearish=3% low_volume=1% trend_sell_timing_1h_bullish=0%
+2026-12-02 22:42:47,606 INFO [DIAG] 4h_smc gates over last 30min: flow_weak=87% trend_buy_against_4h_swing_bearish=12% low_volume=1% already_fired=1% trend_sell_timing_1h_bullish=0% signal=0%
+2026-12-02 22:42:47,606 INFO [DIAG] all gates over last 30min: spread=100%
+2026-12-02 22:43:21,331 INFO [ENGINE] State saved | alerts_today=74 connected=True
+2026-12-02 22:44:22,419 INFO [ENGINE] State saved | alerts_today=74 connected=True
+2026-12-02 22:45:06,526 INFO [DOGEUSDT] DOGEUSDT FLOW BUY [1h_smc] | Symbol: DOGEUSDT | Rule: 1h_smc CONFLUENCE | Direction: BUY | Stage: EARLY (flow leads price) | SMC: 1h swing bullish | 1h internal bullish | Regime TRENDING | FUT: 30m -6.8% | 1h -18.2% | 15m +14.4% | OBI +0.036 | gate BLOCKED (weak_30m_cvd) | Trend Filter: 1h structure | Current Price: 0.05826 | CVD% (30m): +10.68% | move -0.22% | VWAP dist -0.11% | vol 113,438 | trades 602 | Flow (30m): INFLOW $62,774 | OUTFLOW $50,664 | NET $+12,110 | Size (30m): whale $+11,146 | mid $+6,644 | retail $-5,680 | avg trade $188 | CVD% (1h): +3.07% | move -0.27% | VWAP dist -0.02% | vol 720,344 | trades 2398 | Flow (1h): INFLOW $371,232 | OUTFLOW $349,112 | NET $+22,120 | Size (1h): whale $+17,830 | mid $+16,709 | retail $-12,418 | avg trade $300 | CVD% (15m): +22.96% | Flow (15m): INFLOW $41,581 | OUTFLOW $26,055 | NET $+15,526 | Flow accel (15m/30m): 2.15x [ACCELERATING] | Flow source: WHALE vs RETAIL divergence (whale 92% of net) | Pressure test: PENDING - flow present, price not responding yet | Exit pressure (spot 5m): SELL $9,259 | BUY $21,136 | sell rate 1.10x [normal] | Sell rate (30m): 1.12x baseline | Sell rate (1h): 0.30x baseline | OBI (short): +0.1171 | now +0.1336 | Lead score: 47.9 | Spread bps: 1.72 | Footprint: row 2e-05, ratio 999.00x, stacked x1, ok=YES | Footprint absorption: no (extreme-row volume 0.0% of candle) | Sessions: none | Alert Time (UTC): 2026-12-02 10:45:06 PM | Alert Time (PKT): 2026-12-03 03:45:06 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 1,032,212 ctr ($60.10M) | 15m -1,453 ctr (-0.14%) | 1h -11,523 ctr (-1.10%) | funding +0.0100% | Structure (1H): swing Bullish | internal Bullish | Regime TRENDING | fake breaks rejected 61 | Range box (1H): 0.05563 - 0.06042 | ATR 0.000535109 | Structure (4H): swing Bearish | internal Bearish | Regime RANGE_FORMING | fake breaks rejected 67 | Range box (4H): 0.05341 - 0.05889 | ATR 0.0011465 | Structure (1D): swing Bearish | internal Bearish | Regime TRENDING | fake breaks rejected 26 | Range box (1D): 0.06909 - 0.10044 | ATR 0.00327211 | CHoCH context: 1h internal Bullish CHoCH (153.8h ago, level 0.05687, disp 0.82x); 1h swing Bullish CHoCH (60.8h ago, level 0.05828, disp 2.32x); [opposite] 4h internal Bearish CHoCH (694.8h ago, level 0.07378, disp 3.10x); [opposite] 4h swing Bearish CHoCH (1366.8h ago, level 0.09149, disp 3.70x); [opposite] 1d internal Bearish CHoCH (3910.8h ago, level 0.08148, disp 2.34x); [opposite] 1d swing Bearish CHoCH (7390.8h ago, level 0.11747, disp 2.21x) | CVD divergence (4H): BEARISH regular (price HH, CVD LH) | CVD divergence (1D): BULLISH hidden (price HL, CVD LL) | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -6.82% | vol $1,395,240 | trades 1128 | fill 100% | Futures Flow (30m): INFLOW $650,011 | OUTFLOW $745,229 | NET $-95,218 | Futures Size (30m): whale $+32,960 | mid $-134,703 | retail $+6,525 | avg trade $1,237 | source MIXED (whale 35% of net) | Futures CVD% (1h): -18.20% | vol $6,097,040 | trades 5016 | fill 100% | Futures Flow (1h): INFLOW $2,493,643 | OUTFLOW $3,603,397 | NET $-1,109,754 | Futures Size (1h): whale $-472,496 | mid $-302,400 | retail $-334,858 | avg trade $1,216 | source MIXED (whale -43% of net) | Futures exit pressure (5m): SELL $122,816 | BUY $309,701 | sell rate 1.11x [normal] | Futures sell rate (30m): 0.99x baseline | Futures sell rate (1h): 0.39x baseline | Futures CVD% (15m): +14.35% | NET $+115,622 | fill 100% | Futures OBI: now +0.0362 | spread 1.72 bps | price 0.05822 | Futures gate: BLOCKED (weak_30m_cvd) [observe-only] | Futures feed: trades 7218 msgs (last 1.5s) | book 40363 msgs (last 0.0s)
+2026-12-02 22:45:23,505 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:46:24,598 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:47:25,693 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:48:26,775 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:49:27,845 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:50:28,929 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:51:30,034 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:52:31,124 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:53:32,205 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:54:33,310 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:55:34,377 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:56:35,490 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:57:36,589 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:58:37,725 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 22:59:38,832 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:00:39,939 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:01:41,081 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:02:42,200 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:03:43,295 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:04:44,418 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:05:45,504 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:06:46,651 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:07:47,746 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:08:48,888 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:09:49,962 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:10:51,107 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:11:52,213 INFO [ENGINE] State saved | alerts_today=75 connected=True
+2026-12-02 23:12:06,028 INFO [XRPUSDT] XRPUSDT FLOW SELL [1h_smc] | Symbol: XRPUSDT | Rule: 1h_smc CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | SMC: 1h swing bearish | 1h internal bearish | Regime TRENDING | FUT: 30m -23.4% | 1h -19.3% | 15m -35.4% | OBI -0.201 | gate ALIGNED (aligned) | Trend Filter: 1h structure | Current Price: 0.9319 | CVD% (30m): -5.98% | move -0.12% | VWAP dist -0.07% | vol 876,977 | trades 1419 | Flow (30m): INFLOW $412,258 | OUTFLOW $464,720 | NET $-52,462 | Size (30m): whale $-14,477 | mid $-58,090 | retail $+20,105 | avg trade $618 | CVD% (1h): -5.49% | move -0.19% | VWAP dist -0.22% | vol 2,474,816 | trades 2960 | Flow (1h): INFLOW $1,169,436 | OUTFLOW $1,305,381 | NET $-135,945 | Size (1h): whale $-185,769 | mid $+76,270 | retail $-26,446 | avg trade $836 | CVD% (15m): -7.62% | Flow (15m): INFLOW $303,373 | OUTFLOW $353,408 | NET $-50,035 | Flow accel (15m/30m): 1.27x [STEADY] | Flow source: WHALE vs RETAIL divergence (whale 28% of net) | Pressure test: CONFIRMED - flow and price agree | Exit pressure (spot 5m): BUY $42,905 | SELL $198,819 | buy rate 0.33x [normal] | Buy rate (30m): 0.58x baseline | Buy rate (1h): 0.42x baseline | OBI (short): -0.0543 | now -0.0446 | Lead score: 50.7 | Spread bps: 1.07 | Footprint: row 0.0003, ratio 43.09x, stacked x2, ok=YES | Footprint absorption: no (extreme-row volume 2.3% of candle) | Sessions: none | Alert Time (UTC): 2026-12-02 11:12:06 PM | Alert Time (PKT): 2026-12-03 04:12:06 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 608,499 ctr ($56.68M) | 15m -2,514 ctr (-0.41%) | 1h -307 ctr (-0.05%) | funding +0.0023% | Structure (1H): swing Bearish | internal Bearish | Regime TRENDING | fake breaks rejected 52 | Range box (1H): 0.9168 - 0.9613 | ATR 0.00696415 | Structure (4H): swing Bearish | internal Bearish | Regime TRENDING | fake breaks rejected 58 | Range box (4H): 0.8815 - 0.9926 | ATR 0.014626 | Structure (1D): swing Bullish | internal Bearish | Regime TRENDING | fake breaks rejected 28 | Range box (1D): 0.9936 - 1.5727 | ATR 0.0492329 | CHoCH context: 1h internal Bearish CHoCH (300.2h ago, level 0.9535, disp 1.79x); 1h swing Bearish CHoCH (498.2h ago, level 1.0419, disp 0.88x); 4h internal Bearish CHoCH (3083.2h ago, level 1.088, disp 3.28x); 4h swing Bearish CHoCH (1227.2h ago, level 1.3464, disp 1.96x); 1d internal Bearish CHoCH (9095.2h ago, level 2.2053, disp 1.54x); [opposite] 1d swing Bullish CHoCH (1751.2h ago, level 1.5204, disp 2.68x) | CVD divergence (1H): BULLISH hidden (price HL, CVD LL) | CVD divergence (4H): BULLISH hidden (price HL, CVD LL) | CVD divergence (1D): BULLISH hidden (price HL, CVD LL) | HTF context: 1w swing Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -23.41% | vol $3,013,455 | trades 2201 | fill 100% | Futures Flow (30m): INFLOW $1,154,038 | OUTFLOW $1,859,418 | NET $-705,380 | Futures Size (30m): whale $+725,276 | mid $-32,715 | retail $+12,819 | avg trade $1,369 | source WHALE-DRIVEN (103% of net) | Futures CVD% (1h): -19.34% | vol $5,448,070 | trades 3953 | fill 100% | Futures Flow (1h): INFLOW $2,197,103 | OUTFLOW $3,250,967 | NET $-1,053,864 | Futures Size (1h): whale $+857,783 | mid $+181,612 | retail $+14,469 | avg trade $1,378 | source WHALE-DRIVEN (81% of net) | Futures exit pressure (5m): BUY $166,804 | SELL $98,364 | buy rate 0.59x [normal] | Futures buy rate (30m): 0.84x baseline | Futures buy rate (1h): 0.90x baseline | Futures CVD% (15m): -35.42% | NET $-805,758 | fill 100% | Futures OBI: now -0.2006 | spread 1.07 bps | price 0.9312 | Futures gate: ALIGNED (aligned) [observe-only] | Futures feed: trades 10041 msgs (last 1.1s) | book 55969 msgs (last 0.0s)
+2026-12-02 23:12:47,607 INFO [DIAG] health: uptime=2.0h msg_rate=160.6/s signals=6 eval_cycles=3596 eval_errors=0 | state=ACTIVE (active)
+2026-12-02 23:12:47,607 INFO [DIAG] 1d_smc gates over last 30min: flow_weak=76% underfill=14% trend_sell_against_1d_swing_bullish=4% trend_buy_against_1d_swing_bearish=4% trend_buy_timing_4h_bearish=2%
+2026-12-02 23:12:47,607 INFO [DIAG] 1h_smc gates over last 30min: flow_weak=75% trend_buy_timing_1h_bearish=7% trend_buy_against_1h_swing_bearish=6% already_fired=5% trend_sell_timing_1h_bullish=3% trend_sell_against_1h_swing_bullish=2% low_volume=1% trend_buy_against_1h_swing_None=0% trend_1h_refresh_pending=0% signal=0%
+2026-12-02 23:12:47,607 INFO [DIAG] 4h_smc gates over last 30min: flow_weak=75% trend_buy_against_4h_swing_bearish=18% trend_sell_timing_1h_bullish=5% low_volume=1% trend_buy_against_4h_swing_None=0% sym_dup=0% trend_1h_timing_pending=0%
+2026-12-02 23:12:47,607 INFO [DIAG] all gates over last 30min: spread=100%
+2026-12-02 23:12:53,400 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:13:54,592 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:14:55,705 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:15:56,834 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:16:57,939 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:17:59,080 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:19:00,187 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:20:01,369 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:21:02,557 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:22:03,775 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:23:04,927 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:24:06,097 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:25:07,253 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:26:08,396 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:27:09,543 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:28:10,715 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:29:11,845 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:30:12,996 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:31:14,167 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:32:15,363 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:33:16,538 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:34:17,734 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:35:18,857 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:36:20,044 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:37:21,175 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:38:22,340 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:39:23,469 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:40:24,632 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:41:25,782 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:42:26,925 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:42:47,608 INFO [DIAG] health: uptime=2.5h msg_rate=155.5/s signals=6 eval_cycles=4495 eval_errors=0 | state=ACTIVE (active)
+2026-12-02 23:42:47,608 INFO [DIAG] 1d_smc gates over last 30min: flow_weak=89% trend_buy_against_1d_swing_bearish=6% trend_sell_against_1d_swing_bullish=2% trend_sell_timing_4h_bullish=1% trend_buy_timing_4h_bearish=1% underfill=0%
+2026-12-02 23:42:47,608 INFO [DIAG] 1h_smc gates over last 30min: flow_weak=80% trend_buy_timing_1h_bearish=6% trend_sell_against_1h_swing_bullish=5% trend_buy_against_1h_swing_bearish=4% already_fired=2% trend_sell_timing_1h_bullish=2% trend_buy_against_1h_swing_None=2%
+2026-12-02 23:42:47,608 INFO [DIAG] 4h_smc gates over last 30min: flow_weak=80% trend_buy_against_4h_swing_bearish=11% trend_sell_timing_1h_bullish=6% trend_buy_against_4h_swing_None=2% sym_dup=1%
+2026-12-02 23:42:47,608 INFO [DIAG] all gates over last 30min: spread=100%
+2026-12-02 23:43:28,128 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:44:29,328 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:45:30,495 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:46:31,681 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:47:32,840 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:48:33,982 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:49:35,181 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:50:36,317 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:51:37,476 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:52:38,646 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:53:39,806 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:54:41,006 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:55:42,147 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:56:43,308 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:57:44,452 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:58:45,638 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-02 23:59:46,785 INFO [ENGINE] State saved | alerts_today=76 connected=True
+2026-12-03 00:00:01,001 INFO [ENGINE] Daily rollover:
+Signal Summary 2026-12-02
+Alerts sent: 76
+1d_choch SELL: 3
+1h_choch BUY: 13
+1h_choch SELL: 10
+1h_smc FLOW BUY: 6
+1h_smc FLOW SELL: 5
+4h_choch BUY: 29
+4h_choch SELL: 5
+4h_smc FLOW BUY: 2
+4h_smc FLOW SELL: 3
+Most active: DOGEUSDT x8, XRPUSDT x7, LINKUSDT x6, SUIUSDT x6, BNBUSDT x6
+2026-12-03 00:00:11,121 INFO [SMC] PEPEUSDT 4h SWING BULLISH CHoCH | level 0.00000283 close 0.00000284 disp 3.50x regime TRENDING rejected 33/13
+2026-12-03 00:00:47,997 INFO [ENGINE] State saved | alerts_today=0 connected=True
+2026-12-03 00:01:49,192 INFO [ENGINE] State saved | alerts_today=0 connected=True
+2026-12-03 00:02:50,373 INFO [ENGINE] State saved | alerts_today=0 connected=True
+2026-12-03 00:03:51,559 INFO [ENGINE] State saved | alerts_today=0 connected=True
+2026-12-03 00:04:52,728 INFO [ENGINE] State saved | alerts_today=0 connected=True
+2026-12-03 00:05:05,005 INFO [VANAUSDT] VANAUSDT FLOW BUY [1h_smc] | Symbol: VANAUSDT | Rule: 1h_smc CONFLUENCE | Direction: BUY | Stage: BUILDING | SMC: 1h swing bullish | 1h internal bullish | Regime TRENDING | FUT: 30m +13.3% | 1h +7.6% | 15m +12.4% | OBI -0.313 | gate BLOCKED (weak_obi) | Exit pressure: SELL rate 12.54x [SUDDEN] | Trend Filter: 1h structure | Current Price: 0.67 | CVD% (30m): +20.30% | move +0.90% | VWAP dist -0.58% | vol 163,901 | trades 832 | Flow (30m): INFLOW $98,590 | OUTFLOW $65,311 | NET $+33,280 | Size (30m): whale $-2,611 | mid $+42,142 | retail $-6,251 | avg trade $197 | CVD% (1h): +9.90% | move +0.60% | VWAP dist -0.13% | vol 248,091 | trades 1664 | Flow (1h): INFLOW $136,326 | OUTFLOW $111,764 | NET $+24,562 | Size (1h): whale $-3,005 | mid $+29,511 | retail $-1,944 | avg trade $149 | CVD% (15m): +21.50% | Flow (15m): INFLOW $90,336 | OUTFLOW $58,359 | NET $+31,977 | Flow accel (15m/30m): 1.06x [STEADY] | Flow source: MIXED (whale -8% of net) | Pressure test: CONFIRMED - flow and price agree | Exit pressure (spot 5m): SELL $53,771 | BUY $85,373 | sell rate 23.44x [SUDDEN SELLING (exit pressure)] | Sell rate (30m): 23.30x baseline | Sell rate (1h): 10.20x baseline | OBI (short): +0.0322 | now +0.2614 | Lead score: 22.5 | Spread bps: 14.91 | Footprint: row 0.001, ratio 1.02x, stacked x3, ok=YES | Footprint absorption: no (extreme-row volume 49.4% of candle) | Sessions: Asia | Alert Time (UTC): 2026-12-03 12:05:05 AM | Alert Time (PKT): 2026-12-03 05:05:05 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 11,887,861 ctr ($0.78M) | 15m -238,361 ctr (-1.97%) | 1h -365,985 ctr (-2.99%) | funding -0.1898% | Structure (1H): swing Bullish | internal Bullish | Regime TRENDING | fake breaks rejected 69 | Range box (1H): 0.521 - 0.872 | ATR 0.0255477 | Structure (4H): swing Bearish | internal Bullish | Regime RANGE_FORMING | fake breaks rejected 59 | Range box (4H): 0.528 - 0.731 | ATR 0.0888102 | Structure (1D): swing Bearish | internal Bearish | Regime TRENDING | fake breaks rejected 21 | Range box (1D): 0.829 - 1.164 | ATR 0.124217 | CHoCH context: 1h internal Bullish CHoCH (36.1h ago, level 0.825, disp 1.40x); 1h swing Bullish CHoCH (327.1h ago, level 0.662, disp 1.02x); 4h internal Bullish CHoCH (40.1h ago, level 0.711, disp 3.19x); [opposite] 4h swing Bearish CHoCH (1176.1h ago, level 0.982, disp 2.70x); [opposite] 1d internal Bearish CHoCH (9048.1h ago, level 2.712, disp 2.93x); [opposite] 1d swing Bearish CHoCH (4344.1h ago, level 1.187, disp 1.74x) | CVD divergence (1H): BULLISH hidden (price HL, CVD LL) | CVD divergence (4H): BULLISH regular (price LL, CVD HL) | CVD divergence (1D): BULLISH hidden (price HL, CVD LL) | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): +13.26% | vol $160,353 | trades 3394 | fill 100% | Futures Flow (30m): INFLOW $90,806 | OUTFLOW $69,547 | NET $+21,258 | Futures Size (30m): whale $+7,601 | mid $+903 | retail $+12,754 | avg trade $47 | source RETAIL-DRIVEN (chop risk) | Futures CVD% (1h): +7.65% | vol $257,235 | trades 5778 | fill 100% | Futures Flow (1h): INFLOW $138,456 | OUTFLOW $118,778 | NET $+19,678 | Futures Size (1h): whale $+5,526 | mid $-11,009 | retail $+25,161 | avg trade $45 | source RETAIL-DRIVEN (chop risk) | Futures exit pressure (5m): SELL $53,152 | BUY $68,433 | sell rate 12.54x [SUDDEN SELLING (exit pressure)] | Futures sell rate (30m): 16.21x baseline | Futures sell rate (1h): 8.91x baseline | Futures CVD% (15m): +12.44% | NET $+17,510 | fill 100% | Futures OBI: now -0.3131 | spread 1.52 bps | price 0.6591 | Futures gate: BLOCKED (weak_obi) [observe-only] | Futures feed: trades 11136 msgs (last 0.0s) | book 37899 msgs (last 0.0s)
+2026-12-03 00:05:53,904 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-12-03 00:06:55,054 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-12-03 00:07:56,241 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-12-03 00:08:57,428 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-12-03 00:09:58,581 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-12-03 00:10:59,768 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-12-03 00:12:00,961 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-12-03 00:12:47,609 INFO [DIAG] health: uptime=3.0h msg_rate=153.1/s signals=7 eval_cycles=5395 eval_errors=0 | state=ACTIVE (active)
+2026-12-03 00:12:47,609 INFO [DIAG] 1d_smc gates over last 30min: flow_weak=96% trend_sell_against_1d_swing_bullish=1% trend_buy_against_1d_swing_bearish=1% trend_sell_timing_4h_bullish=1%
+2026-12-03 00:12:47,609 INFO [DIAG] 1h_smc gates over last 30min: flow_weak=87% trend_buy_against_1h_swing_bearish=5% trend_buy_timing_1h_bearish=3% trend_buy_against_1h_swing_None=2% already_fired=1% trend_sell_against_1h_swing_bullish=1% trend_sell_timing_1h_bullish=1% signal=0%
+2026-12-03 00:12:47,609 INFO [DIAG] 4h_smc gates over last 30min: flow_weak=87% trend_buy_against_4h_swing_bearish=10% trend_buy_against_4h_swing_None=2% trend_sell_timing_1h_bullish=2%
+2026-12-03 00:12:47,609 INFO [DIAG] all gates over last 30min: spread=100%
+2026-12-03 00:13:02,199 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-12-03 00:14:03,381 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-12-03 00:15:04,594 INFO [ENGINE] State saved | alerts_today=1 connected=True
+2026-12-03 00:15:15,582 INFO [LTCUSDT] LTCUSDT FLOW SELL [1h_smc] | Symbol: LTCUSDT | Rule: 1h_smc CONFLUENCE | Direction: SELL | Stage: EARLY (flow leads price) | SMC: 1h swing bearish | 1h internal bearish | Regime RANGE_FORMING | FUT: 30m -32.1% | 1h -14.5% | 15m -35.8% | OBI -0.366 | gate ALIGNED (aligned) | Trend Filter: 1h structure | Current Price: 41.47 | CVD% (30m): -39.00% | move -0.62% | VWAP dist -0.36% | vol 234,388 | trades 627 | Flow (30m): INFLOW $71,483 | OUTFLOW $162,905 | NET $-91,422 | Size (30m): whale $-36,341 | mid $-56,733 | retail $+1,651 | avg trade $374 | CVD% (1h): -31.80% | move -0.88% | VWAP dist -0.43% | vol 428,722 | trades 1565 | Flow (1h): INFLOW $146,192 | OUTFLOW $282,530 | NET $-136,339 | Size (1h): whale $-63,839 | mid $-65,069 | retail $-7,432 | avg trade $274 | CVD% (15m): -44.71% | Flow (15m): INFLOW $33,808 | OUTFLOW $88,487 | NET $-54,679 | Flow accel (15m/30m): 1.15x [STEADY] | Flow source: WHALE vs RETAIL divergence (whale 40% of net) | Pressure test: CONFIRMED - flow and price agree | Exit pressure (spot 5m): BUY $9,303 | SELL $24,874 | buy rate 0.76x [normal] | Buy rate (30m): 0.75x baseline | Buy rate (1h): 0.75x baseline | OBI (short): -0.0312 | now -0.0872 | Lead score: 62.6 | Spread bps: 2.41 | Footprint: row 0.01, ratio 0.15x, stacked x1, ok=YES | Footprint absorption: no (extreme-row volume 82.9% of candle) | Sessions: Asia | Alert Time (UTC): 2026-12-03 12:15:15 AM | Alert Time (PKT): 2026-12-03 05:15:15 AM | Rule: 30m + 1h CVD% + 15m CVD% + OBI alignment | OI (Futures): 457,052 ctr ($18.94M) | 15m +756 ctr (+0.17%) | 1h -917 ctr (-0.20%) | funding +0.0043% | Structure (1H): swing Bearish | internal Bearish | Regime RANGE_FORMING | fake breaks rejected 70 | Range box (1H): 42.74 - 44.29 | ATR 0.344 | Structure (4H): swing Bearish | internal Bearish | Regime TRENDING | fake breaks rejected 73 | Range box (4H): 38.76 - 45.2 | ATR 0.784768 | Structure (1D): swing Bearish | internal Bullish | Regime TRENDING | fake breaks rejected 27 | Range box (1D): 40.92 - 72.59 | ATR 2.3274 | CHoCH context: 1h internal Bearish CHoCH (4.3h ago, level 42.37, disp 2.10x); 1h swing Bearish CHoCH (59.3h ago, level 42.96, disp 1.36x); 4h internal Bearish CHoCH (1216.3h ago, level 61.06, disp 2.20x); 4h swing Bearish CHoCH (1228.3h ago, level 61.94, disp 2.53x); [opposite] 1d internal Bullish CHoCH (2136.3h ago, level 53.17, disp 3.34x); 1d swing Bearish CHoCH (7728.3h ago, level 74.29, disp 2.58x) | CVD divergence (1H): BEARISH regular (price HH, CVD LH) | CVD divergence (4H): BEARISH regular (price HH, CVD LH) | CVD divergence (1D): BULLISH hidden (price HL, CVD LL) | HTF context: 1w swing Bearish | Futures data: FULL (30m 100%, 1h 100%, 4h 100%) | Futures CVD% (30m): -32.09% | vol $587,986 | trades 787 | fill 100% | Futures Flow (30m): INFLOW $199,659 | OUTFLOW $388,326 | NET $-188,667 | Futures Size (30m): whale $+128,887 | mid $+62,675 | retail $-2,895 | avg trade $747 | source WHALE vs RETAIL divergence (whale 68% of net) | Futures CVD% (1h): -14.49% | vol $1,120,252 | trades 1733 | fill 100% | Futures Flow (1h): INFLOW $478,936 | OUTFLOW $641,316 | NET $-162,379 | Futures Size (1h): whale $+152,201 | mid $+58,027 | retail $-47,849 | avg trade $646 | source WHALE vs RETAIL divergence (whale 94% of net) | Futures exit pressure (5m): BUY $46,255 | SELL $132,873 | buy rate 0.76x [normal] | Futures buy rate (30m): 1.51x baseline | Futures buy rate (1h): 1.18x baseline | Futures CVD% (15m): -35.80% | NET $-186,965 | fill 100% | Futures OBI: now -0.3656 | spread 2.41 bps | price 41.44 | Futures gate: ALIGNED (aligned) [observe-only] | Futures feed: trades 4441 msgs (last 7.6s) | book 52035 msgs (last 0.9s)
+2026-12-03 00:16:05,742 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:17:06,946 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:18:08,139 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:19:09,327 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:20:10,512 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:21:11,707 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:22:12,902 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:23:14,134 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:24:15,309 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:25:16,483 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:26:17,648 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:27:18,843 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:28:20,007 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:29:21,188 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:30:22,361 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:31:23,519 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:32:24,716 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:33:25,871 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:34:27,047 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:35:28,208 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:36:29,396 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:37:30,578 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:38:31,752 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:39:32,931 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:40:34,087 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:41:35,248 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:42:36,420 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:42:47,610 INFO [DIAG] health: uptime=3.5h msg_rate=146.3/s signals=8 eval_cycles=6294 eval_errors=0 | state=ACTIVE (active)
+2026-12-03 00:42:47,610 INFO [DIAG] 1d_smc gates over last 30min: flow_weak=97% trend_buy_against_1d_swing_bearish=3%
+2026-12-03 00:42:47,610 INFO [DIAG] 1h_smc gates over last 30min: flow_weak=71% trend_buy_against_1h_swing_bearish=21% already_fired=4% trend_buy_timing_1h_bearish=4% trend_sell_against_1h_swing_None=0% signal=0%
+2026-12-03 00:42:47,610 INFO [DIAG] 4h_smc gates over last 30min: flow_weak=71% trend_buy_against_4h_swing_bearish=28% sym_dup=1% trend_sell_against_4h_swing_None=0%
+2026-12-03 00:42:47,610 INFO [DIAG] all gates over last 30min: spread=100%
+2026-12-03 00:43:37,616 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:44:38,787 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:45:39,968 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:46:41,152 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:47:42,325 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:48:43,479 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:49:44,648 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:50:45,835 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:51:47,009 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:52:48,236 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:53:49,398 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:54:50,550 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:55:51,723 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:56:52,915 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:57:54,065 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:58:55,245 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 00:59:56,411 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:00:57,565 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:01:58,750 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:02:59,980 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:04:01,179 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:05:02,363 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:06:03,571 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:07:04,733 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:08:05,909 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:09:07,070 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:10:08,280 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:11:09,442 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:12:10,677 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:12:47,611 INFO [DIAG] health: uptime=4.0h msg_rate=179.3/s signals=8 eval_cycles=7193 eval_errors=0 | state=ACTIVE (active)
+2026-12-03 01:12:47,611 INFO [DIAG] 1d_smc gates over last 30min: flow_weak=98% trend_buy_timing_4h_bearish=1% trend_buy_against_1d_swing_bearish=1%
+2026-12-03 01:12:47,611 INFO [DIAG] 1h_smc gates over last 30min: flow_weak=64% trend_buy_against_1h_swing_bearish=23% already_fired=9% trend_buy_timing_1h_bearish=4% trend_1h_refresh_pending=0%
+2026-12-03 01:12:47,611 INFO [DIAG] 4h_smc gates over last 30min: flow_weak=64% trend_buy_against_4h_swing_bearish=35% already_fired=1%
+2026-12-03 01:12:47,612 INFO [DIAG] all gates over last 30min: spread=100%
+2026-12-03 01:13:11,823 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:14:12,999 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:15:14,254 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:16:15,440 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:17:16,652 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:18:17,866 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:19:19,056 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:20:20,269 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:21:21,549 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:22:22,753 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:23:23,935 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:24:25,137 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:25:26,286 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:26:27,450 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:27:28,614 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:28:29,775 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:29:30,919 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:30:32,091 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:31:33,243 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:32:34,426 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:33:35,642 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:34:36,816 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:35:38,012 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:36:39,177 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:37:40,405 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:38:41,588 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:39:42,771 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:40:43,970 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:41:45,189 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:42:46,391 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:42:47,612 INFO [DIAG] health: uptime=4.5h msg_rate=232.2/s signals=8 eval_cycles=8092 eval_errors=0 | state=ACTIVE (active)
+2026-12-03 01:42:47,613 INFO [DIAG] 1d_smc gates over last 30min: flow_weak=98% trend_buy_timing_4h_bearish=1% trend_buy_against_1d_swing_bearish=1%
+2026-12-03 01:42:47,613 INFO [DIAG] 1h_smc gates over last 30min: flow_weak=76% trend_buy_against_1h_swing_bearish=16% already_fired=5% trend_buy_timing_1h_bearish=3%
+2026-12-03 01:42:47,613 INFO [DIAG] 4h_smc gates over last 30min: flow_weak=76% trend_buy_against_4h_swing_bearish=24%
+2026-12-03 01:42:47,613 INFO [DIAG] all gates over last 30min: spread=100%
+2026-12-03 01:43:47,592 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:44:48,774 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:45:49,963 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:46:51,180 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:47:52,376 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:48:53,550 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:49:54,722 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:50:55,911 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:51:57,149 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:52:58,301 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:53:59,479 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:55:00,669 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:56:01,910 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:57:03,075 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:58:04,293 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 01:59:05,492 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:00:06,721 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:01:07,921 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:02:09,157 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:03:10,384 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:04:11,582 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:05:12,789 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:06:13,977 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:07:15,165 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:08:16,343 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:09:17,526 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:10:18,731 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:11:19,910 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:12:21,069 INFO [ENGINE] State saved | alerts_today=2 connected=True
+2026-12-03 02:12:44,542 INFO [ENGINE] Stop requested (SIGINT)

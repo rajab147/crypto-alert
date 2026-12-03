@@ -46,3 +46,47 @@
 2026-12-02 20:42:06,317 INFO [MF] DIAG up=4.5h spot +$7.92M gross=+$41.01M live=16 ready=16 fill=100% | perp +$14.71M gross=+$118.24M live=16 ready=16 fill=100% | msgs S=451343 P=625990 | cooldown ticks=90 | next alert in 35min
 2026-12-02 21:11:43,129 INFO [MF] stop (SIGINT)
 2026-12-02 21:11:48,263 INFO [MF] shutdown complete
+2026-12-02 21:12:44,832 INFO [MF] restored perp windows (age 1.7min) | 16/16 ready 30m | next alert in 4min
+2026-12-02 21:12:45,675 INFO [MF] bootstrap BTC spot 30m vol $14649245 net +$2.03M | 4h fill 100%
+2026-12-02 21:12:45,803 INFO [MF] bootstrap ETH spot 30m vol $9040842 net -$1.47M | 4h fill 100%
+2026-12-02 21:12:45,931 INFO [MF] bootstrap SOL spot 30m vol $1972229 net -$161.5K | 4h fill 100%
+2026-12-02 21:12:46,059 INFO [MF] bootstrap BNB spot 30m vol $794228 net +$125.7K | 4h fill 100%
+2026-12-02 21:12:46,188 INFO [MF] bootstrap XRP spot 30m vol $1665368 net +$328.3K | 4h fill 100%
+2026-12-02 21:12:46,315 INFO [MF] bootstrap DOGE spot 30m vol $364282 net +$12.0K | 4h fill 100%
+2026-12-02 21:12:46,444 INFO [MF] bootstrap ADA spot 30m vol $154241 net -$1.1K | 4h fill 100%
+2026-12-02 21:12:46,572 INFO [MF] bootstrap AVAX spot 30m vol $100988 net +$33.3K | 4h fill 100%
+2026-12-02 21:12:46,700 INFO [MF] bootstrap LINK spot 30m vol $145756 net +$20.6K | 4h fill 100%
+2026-12-02 21:12:46,828 INFO [MF] bootstrap BCH spot 30m vol $74496 net +$596 | 4h fill 100%
+2026-12-02 21:12:46,955 INFO [MF] bootstrap TRX spot 30m vol $151920 net -$85.3K | 4h fill 100%
+2026-12-02 21:12:47,081 INFO [MF] bootstrap DOT spot 30m vol $65454 net +$28.3K | 4h fill 100%
+2026-12-02 21:12:47,210 INFO [MF] bootstrap LTC spot 30m vol $173704 net -$22.9K | 4h fill 100%
+2026-12-02 21:12:47,338 INFO [MF] bootstrap SUI spot 30m vol $723017 net +$275.7K | 4h fill 100%
+2026-12-02 21:12:47,467 INFO [MF] bootstrap NEAR spot 30m vol $16539179 net +$255.9K | 4h fill 100%
+2026-12-02 21:12:47,595 INFO [MF] bootstrap APT spot 30m vol $57687 net -$3.2K | 4h fill 100%
+2026-12-02 21:12:47,595 INFO [MF] spot bootstrap done for 16/16 majors
+2026-12-02 21:12:47,596 INFO [MF] START majors=16 windows=30m,1h,4h alert_gap=90min | gates: gross>=+$40.00M net>=+$5.00M bias>=6.0% fill>=90% coins>=10 require_perp=True max_feed_age=60s
+2026-12-02 21:12:47,596 INFO [MF] online (startup alert disabled; MF_ONLINE_ALERT=1 to enable)
+2026-12-02 21:12:48,172 INFO [MF] perp subscribe 16 instruments
+2026-12-02 21:12:48,309 INFO [MF] spot WS connected (16 majors)
+2026-12-02 21:13:07,610 INFO [MF] DIAG up=0.0h spot +$1.45M gross=+$47.04M live=16 ready=16 fill=100% | perp -$9.05M gross=+$139.59M live=16 ready=16 fill=100% | msgs S=491 P=464 | cooldown ticks=1 | next alert in 4min
+2026-12-02 21:16:47,623 INFO [MF] MARKET FLOW SELL 30m MF 30m -> SELL | bias 7.4% | net -$14.31M / gross $192.42M | S -$1.00M 16/16 | P -$13.30M 16/16 | ALIGNED | 1h +$5.22M (S100% P100%) | 4h +$49.15M (P4 100%) | ETH -$1.91M/-$9.08M px-0.49% | BTC +$336.0K/-$5.02M px-0.31% | NEAR +$64.4K/+$754.2K px-1.45% | SUI +$275.8K/+$92.9K px-0.24% | OI BTC 3,387,178ctr $2015.0M 3m -224ctr (-0.01%) fund +0.0069% | fill S99% P100% | age S0.5s P0.2s | next>=22:46 now 21:16 UTC | ·
+2026-12-02 21:16:47,623 INFO [MF] DETAIL spot net=-$1.00M gross=+$48.06M bias=2.09% live=16 ready=16 | perp net=-$13.30M gross=+$144.36M bias=9.22% live=16 ready=16
+2026-12-02 21:43:07,698 INFO [MF] DIAG up=0.5h spot -$3.95M gross=+$57.17M live=16 ready=16 fill=100% | perp -$32.29M gross=+$271.73M live=16 ready=16 fill=100% | msgs S=59253 P=94404 | cooldown ticks=89 | next alert in 64min
+2026-12-02 21:43:07,698 INFO [MF] DIAG alert gates: alert_sent=100%
+2026-12-02 22:13:07,782 INFO [MF] DIAG up=1.0h spot -$9.77M gross=+$70.99M live=16 ready=16 fill=100% | perp -$43.97M gross=+$383.82M live=16 ready=16 fill=100% | msgs S=133418 P=236204 | cooldown ticks=90 | next alert in 34min
+2026-12-02 22:43:07,872 INFO [MF] DIAG up=1.5h spot +$4.01M gross=+$23.59M live=16 ready=16 fill=100% | perp -$16.25M gross=+$90.63M live=16 ready=16 fill=100% | msgs S=165991 P=276622 | cooldown ticks=90 | next alert in 4min
+2026-12-02 22:46:47,882 INFO [MF] MARKET FLOW SELL 30m MF 30m -> SELL | bias 15.5% | net -$18.44M / gross $119.11M | S +$4.96M 16/16 | P -$23.41M 16/16 | DIVERGENT | 1h +$10.08M (S100% P100%) | 4h -$85.49M (P4 100%) | ETH -$60.0K/-$7.83M px-0.34% | BTC +$4.67M/-$11.60M px-0.38% | SOL +$446.2K/-$3.18M px-0.52% | XRP -$125.4K/-$451.6K px-0.30% | OI BTC 3,367,512ctr $1993.7M 1.0h -1,831ctr (-0.05%) fund +0.0043% | fill S100% P100% | age S0.3s P0.4s | next>=00:16 now 22:46 UTC | ·
+2026-12-02 22:46:47,882 INFO [MF] DETAIL spot net=+$4.96M gross=+$24.93M bias=19.90% live=16 ready=16 | perp net=-$23.41M gross=+$94.18M bias=24.85% live=16 ready=16
+2026-12-02 23:13:07,959 INFO [MF] DIAG up=2.0h spot -$174.3K gross=+$35.26M live=16 ready=16 fill=100% | perp +$3.22M gross=+$158.30M live=16 ready=16 fill=100% | msgs S=212760 P=356519 | cooldown ticks=89 | next alert in 64min
+2026-12-02 23:13:07,959 INFO [MF] DIAG alert gates: alert_sent=100%
+2026-12-02 23:43:08,048 INFO [MF] DIAG up=2.5h spot -$11.30M gross=+$72.94M live=16 ready=16 fill=100% | perp -$56.64M gross=+$425.50M live=16 ready=16 fill=100% | msgs S=301601 P=524157 | cooldown ticks=90 | next alert in 34min
+2026-12-03 00:13:08,140 INFO [MF] DIAG up=3.0h spot +$2.54M gross=+$47.12M live=16 ready=16 fill=100% | perp -$219.7K gross=+$159.01M live=16 ready=16 fill=100% | msgs S=354325 P=605923 | cooldown ticks=90 | next alert in 4min
+2026-12-03 00:19:28,156 INFO [MF] MARKET FLOW BUY 30m MF 30m -> BUY | bias 6.5% | net +$12.40M / gross $189.93M | S +$5.33M 16/16 | P +$7.07M 16/16 | ALIGNED | 1h -$54.16M (S100% P100%) | 4h -$140.55M (P4 100%) | ETH +$1.32M/+$8.14M px+0.28% | BTC +$4.42M/+$597.1K px+0.22% | SOL +$155.4K/-$1.13M px-0.04% | DOGE -$49.7K/-$540.7K px-0.07% | OI BTC 3,386,308ctr $2000.4M 1.0h +11,954ctr (+0.35%) fund +0.0024% | fill S100% P100% | age S0.1s P0.0s | next>=01:49 now 00:19 UTC | ·
+2026-12-03 00:19:28,157 INFO [MF] DETAIL spot net=+$5.33M gross=+$44.88M bias=11.87% live=16 ready=16 | perp net=+$7.07M gross=+$145.05M bias=4.87% live=16 ready=16
+2026-12-03 00:43:08,223 INFO [MF] DIAG up=3.5h spot +$8.93M gross=+$39.91M live=16 ready=16 fill=100% | perp +$23.33M gross=+$147.65M live=16 ready=16 fill=100% | msgs S=401607 P=673707 | cooldown ticks=81 | next alert in 66min
+2026-12-03 00:43:08,223 INFO [MF] DIAG alert gates: weak_net=44% weak_bias=44% alert_sent=11%
+2026-12-03 01:13:08,307 INFO [MF] DIAG up=4.0h spot +$17.83M gross=+$54.19M live=16 ready=16 fill=100% | perp +$16.83M gross=+$194.81M live=16 ready=16 fill=100% | msgs S=448872 P=747454 | cooldown ticks=90 | next alert in 36min
+2026-12-03 01:43:08,392 INFO [MF] DIAG up=4.5h spot +$9.10M gross=+$54.20M live=16 ready=16 fill=100% | perp +$9.89M gross=+$220.54M live=16 ready=16 fill=100% | msgs S=505775 P=831150 | cooldown ticks=90 | next alert in 6min
+2026-12-03 01:49:28,412 INFO [MF] MARKET FLOW BUY 30m MF 30m -> BUY | bias 9.3% | net +$25.44M / gross $273.16M | S +$10.80M 16/16 | P +$14.64M 16/16 | ALIGNED | 1h +$46.97M (S100% P100%) | 4h +$31.15M (P4 100%) | BTC +$10.26M/+$11.43M px+0.40% | SOL +$262.2K/+$2.51M px+0.49% | ETH +$375.0K/+$958.8K px+0.47% | BCH -$10.5K/-$662.3K px+0.84% | OI BTC 3,380,842ctr $2010.1M 1.0h -12,790ctr (-0.38%) fund +0.0027% | fill S100% P100% | age S0.2s P0.0s | next>=03:19 now 01:49 UTC | ·
+2026-12-03 01:49:28,413 INFO [MF] DETAIL spot net=+$10.80M gross=+$55.28M bias=19.54% live=16 ready=16 | perp net=+$14.64M gross=+$217.88M bias=6.72% live=16 ready=16
+2026-12-03 02:12:44,542 INFO [MF] stop (SIGINT)
