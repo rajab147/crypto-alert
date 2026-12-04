@@ -1,5 +1,4 @@
 name: orderflow-live
-
 on:
   schedule:
     - cron: "0 */6 * * *"
@@ -17,7 +16,6 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,13 +36,11 @@ jobs:
         id: syntax
         run: |
           ls -la
-          for f in smc_flow.py market_flow.py; do
-            if [ ! -f "$f" ]; then echo "MISSING FILE: $f"; exit 1; fi
-          done
-          python -m py_compile smc_flow.py market_flow.py
-          echo "syntax OK - both engines compile"
+          if [ ! -f "flow_engine.py" ]; then echo "MISSING FILE: flow_engine.py"; exit 1; fi
+          python -m py_compile flow_engine.py
+          echo "syntax OK - flow_engine compiles"
 
-      - name: Run both engines
+      - name: Run flow engine
         id: engines
         if: steps.syntax.outcome == 'success'
         env:
@@ -52,36 +48,62 @@ jobs:
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           PYTHONUNBUFFERED: "1"
           RUN_SECONDS: "19800"
+
           BINANCE_REST_BASE: "https://data-api.binance.vision"
           BINANCE_WS_BASE: "wss://data-stream.binance.vision/stream"
           BINANCE_REST: "https://data-api.binance.vision"
           BINANCE_WS: "wss://data-stream.binance.vision/stream"
-          MAX_SYMBOLS: "50"
-          DEPTH_LEVELS: "20"
-          DEPTH_MS: "1000"
-          EMA_PERIOD: "20"
-          FUT_ENABLED: "1"
-          FUT_REQUIRE_OI: "1"
-          ALERT_MAX_BYTES: "2800"
-          MF_MAX_COINS: "50"
-          MF_REQUIRE_PERP: "0"
-          MF_COIN_ALERTS: "1"
-          MF_ALERT_MAX_BYTES: "2800"
+
+          HL_REST: "https://api.hyperliquid.xyz/info"
+          HL_WS: "wss://api.hyperliquid.xyz/ws"
+
+          # ===== flow_engine.py config =====
+          FE_MAX_SYMBOLS: "35"
+          FE_DEPTH_LEVELS: "20"
+          FE_DEPTH_MS: "100"
+          FE_EVAL_SEC: "1.0"
+          FE_STALE_SEC: "45"
+          FE_WARMUP_SEC: "5"
+          FE_SPREAD_MAX_BPS: "60"
+          FE_TAPE_MAX: "12000"
+          FE_PROF_BUCKET_SEC: "30"
+          FE_BOOT_MINUTES: "180"
+          FE_ALERT_MAX_BYTES: "2800"
+          FE_MAX_ALERTS_DAY: "200"
+          FE_MAJOR_CAP_DAY: "10"
+          FE_ALT_CAP_DAY: "6"
+          FE_TZ_OFFSET: "5"
+          FE_TZ_LABEL: "PKT"
+          FE_OI_POLL_SEC: "30"
+          FE_FUT_ENABLED: "1"
+          FE_FUT_MULT: "0.45"
+
+          FE_MARKET_MIN_GROSS: "5000000"
+          FE_MARKET_MIN_NET: "250000"
+          FE_MARKET_MIN_BIAS: "2.5"
+          FE_MARKET_MIN_FILL: "0.60"
+          FE_MARKET_MIN_COINS: "6"
+          FE_MARKET_GAP_MIN: "30"
+          FE_MARKET_TOP_N: "6"
+          FE_MARKET_FUT_MULT: "0.35"
+
+          FE_STATE_FILE: "flow_engine_state.json"
+          FE_LOG_FILE: "flow_engine.log"
+
         run: |
           set +e
-          echo "starting both engines for ${RUN_SECONDS}s"
-          python -u smc_flow.py & P1=$!
-          python -u market_flow.py & P2=$!
-          ( sleep "${RUN_SECONDS}"; kill -INT $P1 $P2 2>/dev/null ) & T=$!
+          echo "starting flow_engine for ${RUN_SECONDS}s"
+          python -u flow_engine.py & P1=$!
+          ( sleep "${RUN_SECONDS}"; kill -INT $P1 2>/dev/null ) & T=$!
           wait -n
-          echo "a process exited - shutting down the rest gracefully"
-          kill -INT $P1 $P2 2>/dev/null
+          echo "process exited - shutting down gracefully"
+          kill -INT $P1 2>/dev/null
           sleep 25
-          kill -TERM $P1 $P2 2>/dev/null
+          kill -TERM $P1 2>/dev/null
           sleep 5
-          kill -KILL $P1 $P2 2>/dev/null
+          kill -KILL $P1 2>/dev/null
           kill -KILL $T 2>/dev/null
-          echo "engines stopped"
+          echo "engine stopped"
           exit 0
 
       - name: Save state
@@ -90,8 +112,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "actions@github.com"
           git rm -f --ignore-unmatch windows_state.json futures_state.json \
-            alerts_state.json orderflow.log market_flow.log || true
-          git add smc_state.json market_flow_state.json || true
+            alerts_state.json orderflow.log market_flow.log smc_flow.log \
+            smc_state.json market_flow_state.json || true
+          git add flow_engine_state.json flow_engine.log || true
           git commit -m "state update [skip ci]" || echo "nothing to commit"
           git push || echo "push failed - will retry next run"
 
