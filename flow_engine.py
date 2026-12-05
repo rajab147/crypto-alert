@@ -1119,7 +1119,8 @@ class SwingLayer:
                 self.ext, self.ext_ts = close, ts
             elif close - self.ext >= thr:
                 prev = self.lows[-1]["price"] if self.lows else None
-                sig = True if prev is None else (abs(prev - self.ext) > tol)
+                                sig = True if prev is None else (abs(prev - self.ext) > tol)
+               
                 sw = {"price": self.ext, "ts": self.ext_ts,
                       "significant": sig, "cvd": None, "atr": atr}
                 self.lows.append(sw)
@@ -1613,7 +1614,8 @@ class Engine:
     def _passes_range_break(ev: dict, res: dict) -> bool:
         """Prevent fake CHoCH inside sideways range; require candle close outside box."""
         regime = res.get("regime", "TRENDING")
-        if regime != "RANGE":
+                if regime != "RANGE":
+                   
             return True
         box_h = float(res.get("box_high", 0.0) or 0.0)
         box_l = float(res.get("box_low", 0.0) or 0.0)
