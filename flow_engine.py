@@ -2174,7 +2174,9 @@ class Engine:
         swing4h = r4h.get("swing_trend") if r4h else None
         has_trend = any(x in ("bullish", "bearish")
                         for x in (swing1h, swing4h, ema1h))
-        ok = (swing1h == want or swing4h == want
+        internal1h = r1h.get("internal_trend") if r1h else None
+        ok = (swing1h == want or internal1h == want
+              or (swing4h == want and ema1h == want)
               or (ema1h == want and internal15 == want))
         txt = (f"1h_swing={swing1h} 1h_ema={ema1h} "
                f"15m_internal={internal15} 4h_swing={swing4h}")
