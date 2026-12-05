@@ -1106,7 +1106,8 @@ class SwingLayer:
                 self.ext, self.ext_ts = close, ts
             elif self.ext - close >= thr:
                 prev = self.highs[-1]["price"] if self.highs else None
-                sig = True if prev is None else (abs(self.ext - prev) > tol)
+                                sig = True if prev is None else (abs(self.ext - prev) > tol)
+               
                 sw = {"price": self.ext, "ts": self.ext_ts,
                       "significant": sig, "cvd": None, "atr": atr}
                 self.highs.append(sw)
