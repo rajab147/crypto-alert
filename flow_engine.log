@@ -166,3 +166,59 @@
 2026-12-06 14:34:46,348 INFO [FUT] subscribed 68 feeds
 2026-12-06 14:37:42,532 INFO [ENGINE] stop requested (SIGINT)
 2026-12-06 14:37:47,536 INFO [ENGINE] shutdown complete | alerts_today=101
+2026-12-06 14:38:49,529 INFO [UNIVERSE] 35 symbols (22 majors, 13 alts) from 65 candidates
+2026-12-06 14:38:49,529 INFO [UNIVERSE] majors skipped: ETC,ATOM,OP
+2026-12-06 14:38:49,874 INFO [STATE] restored state (age 1.0min, seen=296)
+2026-12-06 14:38:50,844 INFO [BOOT] spot bootstrap 35/35 symbols | 15m avg fill 99%
+2026-12-06 14:38:50,845 INFO [BOOT] engine start | spot=35 fut=33 | windows=15m,30m,1h,4h | alert_budget=2800B | structure=1h/4h/1d independent
+2026-12-06 14:38:50,845 INFO [SPOT] connecting (35 symbols)
+2026-12-06 14:38:51,350 INFO [SPOT] WebSocket live
+2026-12-06 14:38:51,849 INFO [DIAG] up=0.0h signals=0 alerts_today=101 eval=1 err=0 spot=35 fut=33 oi=179 msgs=110 watches=0 spot_live=True fut_live=False
+2026-12-06 14:38:51,849 INFO [DIAG] gates: FUT:feed_down=46% SPOT:stale=41% SPOT:warmup=8% market_weak_30m=1% market_weak_1h=1% market_single_venue_4h=1%
+2026-12-06 14:38:52,508 INFO [FUT] subscribed 66 feeds
+2026-12-06 14:38:55,732 INFO [SMC] TRUMPUSDT 1h SWING BOS BULLISH level 0.749 disp 0.83x regime RANGE_FORMING | EMA25 bullish
+2026-12-06 14:39:30,962 INFO [STRUCT] TRUMPUSDT 1 HOUR BOS BUY [1h FLOW] | level=0.749
+2026-12-06 14:52:44,091 WARNING [FUT] ws #1: ConnectionClosedError: no close frame received or sent
+2026-12-06 14:52:46,771 INFO [FUT] subscribed 66 feeds
+2026-12-06 15:00:09,049 INFO [SMC] PAXGUSDT 1h INTERNAL BOS BULLISH level 3760.37 disp 1.10x regime TRENDING | EMA25 bullish
+2026-12-06 15:08:52,120 INFO [DIAG] up=0.5h signals=1 alerts_today=102 eval=1778 err=0 spot=35 fut=33 oi=179 msgs=565600 watches=1 spot_live=True fut_live=True
+2026-12-06 15:08:52,120 INFO [DIAG] gates: SPOT:low_volume=25% FUT:underfill=20% SPOT:flow_weak=17% FUT:low_volume=13% SPOT:counter_trend=6% FUT:flow_weak=5% SPOT:score_low=3% FUT:stale=3% FUT:score_low=2% FUT:counter_trend=1% market_single_venue_4h=1% single_venue_skip=1% market_weak_1h=1% SPOT:stale=1% market_weak_30m=1% market_single_venue_30m=0% market_single_venue_1h=0% market_cooldown_30m=0% sym_cap=0% FUT:warmup=0% SPOT:warmup=0% FUT:feed_down=0% market_sent_30m=0%
+2026-12-06 15:38:52,668 INFO [DIAG] up=1.0h signals=1 alerts_today=102 eval=3538 err=0 spot=35 fut=33 oi=179 msgs=1163859 watches=1 spot_live=True fut_live=True
+2026-12-06 15:38:52,668 INFO [DIAG] gates: SPOT:flow_weak=20% FUT:low_volume=18% SPOT:low_volume=17% FUT:flow_weak=15% SPOT:counter_trend=8% FUT:counter_trend=5% FUT:score_low=5% SPOT:score_low=4% FUT:stale=2% single_venue_skip=2% market_cooldown_30m=1% market_single_venue_4h=1% market_weak_1h=1% market_cooldown_1h=0% SPOT:stale=0% market_weak_4h=0% sym_cap=0% market_single_venue_1h=0% market_sent_1h=0% market_sent_30m=0%
+2026-12-06 16:00:08,751 INFO [SMC] DOGEUSDT 1h INTERNAL BOS BULLISH level 0.04889 disp 1.31x regime TRENDING | EMA25 bullish
+2026-12-06 16:00:08,876 INFO [SMC] LINKUSDT 1h INTERNAL CHOCH BULLISH level 7.598 disp 1.40x regime TRENDING | EMA25 bullish
+2026-12-06 16:00:08,946 INFO [STRUCT] DOGEUSDT 1 HOUR BOS BUY [1h FLOW] | level=0.04889
+2026-12-06 16:00:08,948 INFO [STRUCT] LINKUSDT 1 HOUR CHOCH BUY [1h FLOW] | level=7.598
+2026-12-06 16:00:09,402 INFO [SMC] APTUSDT 1h INTERNAL BOS BULLISH level 0.3728 disp 1.54x regime TRENDING | EMA25 bullish
+2026-12-06 16:00:10,373 INFO [SMC] PEPEUSDT 4h INTERNAL CHOCH BULLISH level 3.4e-06 disp 2.61x regime TRENDING | EMA25 bullish
+2026-12-06 16:00:10,713 INFO [SMC] ALGOUSDT 4h INTERNAL BOS BULLISH level 0.131 disp 2.35x regime TRENDING | EMA25 bullish
+2026-12-06 16:00:11,140 INFO [SMC] XLMUSDT 4h INTERNAL CHOCH BULLISH level 0.1192 disp 1.44x regime TRENDING | EMA25 bullish
+2026-12-06 16:06:15,746 INFO [STRUCT] PEPEUSDT 4 HOUR CHOCH BUY [30m+1h FLOW] | level=3.4e-06
+2026-12-06 16:07:37,150 INFO [STRUCT] ALGOUSDT 4 HOUR BOS BUY [30m+1h FLOW] | level=0.131
+2026-12-06 16:08:53,478 INFO [DIAG] up=1.5h signals=5 alerts_today=106 eval=5306 err=0 spot=35 fut=33 oi=179 msgs=1694286 watches=3 spot_live=True fut_live=True
+2026-12-06 16:08:53,478 INFO [DIAG] gates: SPOT:flow_weak=20% FUT:low_volume=19% SPOT:low_volume=19% FUT:flow_weak=15% SPOT:counter_trend=8% FUT:counter_trend=5% FUT:score_low=4% SPOT:score_low=3% FUT:stale=2% single_venue_skip=1% market_weak_4h=1% market_cooldown_30m=1% market_cooldown_1h=1% SPOT:stale=1% sym_cap=0% market_single_venue_1h=0% market_weak_1h=0% market_weak_30m=0% market_single_venue_30m=0% market_sent_1h=0% market_sent_30m=0%
+2026-12-06 16:14:30,438 INFO [STRUCT] PAXGUSDT 1 HOUR BOS BUY [1h FLOW] | level=3760.37
+2026-12-06 16:20:53,131 INFO [STRUCT] APTUSDT 1 HOUR BOS BUY [1h FLOW] | level=0.3728
+2026-12-06 16:28:06,229 INFO [STRUCT] XLMUSDT 4 HOUR CHOCH BUY [30m+1h FLOW] | level=0.1192
+2026-12-06 16:38:53,610 INFO [DIAG] up=2.0h signals=8 alerts_today=109 eval=7064 err=0 spot=35 fut=33 oi=179 msgs=2305072 watches=0 spot_live=True fut_live=True
+2026-12-06 16:38:53,610 INFO [DIAG] gates: SPOT:flow_weak=21% FUT:low_volume=18% SPOT:low_volume=16% FUT:flow_weak=16% SPOT:counter_trend=7% FUT:counter_trend=5% SPOT:score_low=5% FUT:score_low=4% single_venue_skip=2% FUT:stale=2% market_cooldown_30m=1% market_weak_4h=1% market_cooldown_1h=1% sym_cap=0% SPOT:stale=0% market_single_venue_1h=0% market_single_venue_4h=0% market_sent_30m=0%
+2026-12-06 17:08:53,857 INFO [DIAG] up=2.5h signals=8 alerts_today=109 eval=8830 err=0 spot=35 fut=33 oi=179 msgs=2824240 watches=0 spot_live=True fut_live=True
+2026-12-06 17:08:53,857 INFO [DIAG] gates: SPOT:low_volume=22% FUT:low_volume=22% SPOT:flow_weak=17% FUT:flow_weak=14% SPOT:counter_trend=6% FUT:score_low=5% FUT:counter_trend=4% FUT:stale=3% SPOT:score_low=2% single_venue_skip=2% market_single_venue_1h=1% market_cooldown_30m=1% market_weak_4h=1% SPOT:stale=1% sym_cap=0% market_single_venue_4h=0% market_sent_30m=0%
+2026-12-06 17:38:54,227 INFO [DIAG] up=3.0h signals=8 alerts_today=109 eval=10598 err=0 spot=35 fut=33 oi=179 msgs=3305578 watches=0 spot_live=True fut_live=True
+2026-12-06 17:38:54,227 INFO [DIAG] gates: SPOT:low_volume=25% FUT:low_volume=23% SPOT:flow_weak=15% FUT:flow_weak=12% SPOT:counter_trend=7% FUT:score_low=4% FUT:counter_trend=3% FUT:stale=3% single_venue_skip=2% SPOT:score_low=2% market_weak_4h=1% market_cooldown_30m=1% market_cooldown_1h=1% SPOT:stale=1% sym_cap=1% market_weak_1h=0% market_single_venue_1h=0% market_sent_1h=0% market_sent_30m=0%
+2026-12-06 17:53:34,470 WARNING [FUT] ws #1: ConnectionClosedOK: received 1000 (OK) Expired; then sent 1000 (OK) Expired
+2026-12-06 17:53:37,123 INFO [FUT] subscribed 66 feeds
+2026-12-06 18:08:54,797 INFO [DIAG] up=3.5h signals=8 alerts_today=109 eval=12365 err=0 spot=35 fut=33 oi=179 msgs=3771260 watches=0 spot_live=True fut_live=True
+2026-12-06 18:08:54,797 INFO [DIAG] gates: SPOT:low_volume=24% FUT:low_volume=21% SPOT:flow_weak=15% FUT:flow_weak=12% SPOT:counter_trend=8% FUT:counter_trend=4% FUT:stale=4% SPOT:score_low=3% FUT:score_low=3% single_venue_skip=2% market_weak_4h=1% market_cooldown_1h=1% market_cooldown_30m=1% sym_cap=1% SPOT:stale=1% market_weak_30m=0% FUT:feed_down=0% market_single_venue_30m=0% market_sent_1h=0%
+2026-12-06 18:38:55,193 INFO [DIAG] up=4.0h signals=8 alerts_today=109 eval=14131 err=0 spot=35 fut=33 oi=179 msgs=4242530 watches=0 spot_live=True fut_live=True
+2026-12-06 18:38:55,193 INFO [DIAG] gates: FUT:low_volume=23% SPOT:low_volume=21% SPOT:flow_weak=18% FUT:flow_weak=12% SPOT:counter_trend=8% FUT:counter_trend=4% FUT:stale=3% FUT:score_low=3% SPOT:score_low=2% single_venue_skip=2% market_weak_4h=1% market_cooldown_30m=1% SPOT:stale=1% market_single_venue_1h=1% market_cooldown_1h=0% sym_cap=0% market_weak_30m=0% market_single_venue_30m=0% market_sent_30m=0%
+2026-12-06 19:08:55,883 INFO [DIAG] up=4.5h signals=8 alerts_today=109 eval=15903 err=0 spot=35 fut=33 oi=179 msgs=4659827 watches=0 spot_live=True fut_live=True
+2026-12-06 19:08:55,883 INFO [DIAG] gates: SPOT:low_volume=25% FUT:low_volume=24% SPOT:flow_weak=14% FUT:flow_weak=11% SPOT:counter_trend=7% FUT:stale=4% FUT:score_low=4% FUT:counter_trend=3% single_venue_skip=2% SPOT:score_low=1% market_weak_4h=1% market_cooldown_30m=1% market_cooldown_1h=1% SPOT:stale=1% sym_cap=0% market_single_venue_1h=0% market_sent_30m=0% market_sent_1h=0%
+2026-12-06 19:38:56,125 INFO [DIAG] up=5.0h signals=8 alerts_today=109 eval=17673 err=0 spot=35 fut=33 oi=179 msgs=5054772 watches=0 spot_live=True fut_live=True
+2026-12-06 19:38:56,126 INFO [DIAG] gates: SPOT:low_volume=27% FUT:low_volume=26% SPOT:flow_weak=12% FUT:flow_weak=9% SPOT:counter_trend=5% FUT:stale=4% FUT:score_low=3% single_venue_skip=2% FUT:counter_trend=2% SPOT:stale=2% SPOT:score_low=1% market_weak_4h=1% sym_cap=1% market_single_venue_1h=1% market_single_venue_30m=1% market_weak_1h=1% market_cooldown_30m=0% market_weak_30m=0% market_cooldown_1h=0% market_sent_30m=0%
+2026-12-06 20:00:09,764 INFO [SMC] AAVEUSDT 1h INTERNAL BOS BULLISH level 84.21 disp 1.45x regime TRENDING | EMA25 bullish
+2026-12-06 20:00:10,225 INFO [SMC] PAXGUSDT 1h SWING BOS BULLISH level 3774.4 disp 2.65x regime TRENDING | EMA25 bullish
+2026-12-06 20:00:10,782 INFO [STRUCT] AAVEUSDT 1 HOUR BOS BUY [1h FLOW] | level=84.21
+2026-12-06 20:00:10,784 INFO [STRUCT] PAXGUSDT 1 HOUR BOS BUY [1h FLOW] | level=3774.4
+2026-12-06 20:08:47,995 INFO [ENGINE] stop requested (SIGINT)
+2026-12-06 20:08:53,001 INFO [ENGINE] shutdown complete | alerts_today=111
