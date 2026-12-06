@@ -351,3 +351,15 @@
 2026-12-06 03:02:14,444 INFO [SIGNAL] ETHUSDT SPOT BUY [FLOW] | venue=SPOT score=9.00
 2026-12-06 03:03:39,478 INFO [ENGINE] stop requested (SIGINT)
 2026-12-06 03:03:44,480 INFO [ENGINE] shutdown complete | alerts_today=46
+2026-12-06 03:04:48,303 INFO [UNIVERSE] 35 symbols (24 majors, 11 alts) from 74 candidates
+2026-12-06 03:04:48,303 INFO [UNIVERSE] majors skipped: ATOM
+2026-12-06 03:04:48,498 INFO [STATE] restored state (age 1.1min, seen=288)
+2026-12-06 03:04:49,544 INFO [BOOT] spot bootstrap 35/35 symbols | 15m avg fill 99%
+2026-12-06 03:04:49,544 INFO [BOOT] engine start | spot=35 fut=34 | windows=15m,30m,1h,4h | alert_budget=2800B | structure=1h/4h/1d independent
+2026-12-06 03:04:49,544 INFO [SPOT] connecting (35 symbols)
+2026-12-06 03:04:50,046 INFO [SPOT] WebSocket live
+2026-12-06 03:04:50,548 INFO [DIAG] up=0.0h signals=0 alerts_today=46 eval=1 err=0 spot=35 fut=34 oi=179 msgs=143 watches=0 spot_live=True fut_live=False
+2026-12-06 03:04:50,548 INFO [DIAG] gates: FUT:feed_down=47% SPOT:stale=37% SPOT:warmup=11% market_weak_15m=1% market_weak_30m=1% market_weak_1h=1% market_weak_4h=1%
+2026-12-06 03:04:51,185 INFO [FUT] subscribed 68 feeds
+2026-12-06 03:20:31,776 INFO [SIGNAL] ETHUSDT SPOT BUY [FLOW] | venue=SPOT score=12.50
+2026-12-06 03:23:58,848 INFO [SIGNAL] NEARUSDT FUT BUY [FLOW] | venue=FUT score=8.50
