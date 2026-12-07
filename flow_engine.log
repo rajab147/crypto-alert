@@ -571,3 +571,66 @@
 2026-12-07 18:12:30,888 INFO [STRUCT] SPCXBUSDT 1 HOUR CHOCH SELL [1h FLOW] | level=129.35
 2026-12-07 18:13:16,216 INFO [ENGINE] stop requested (SIGINT)
 2026-12-07 18:13:21,220 INFO [ENGINE] shutdown complete | alerts_today=124
+2026-12-07 18:14:29,915 INFO [UNIVERSE] 35 symbols (21 majors, 14 alts) from 64 candidates
+2026-12-07 18:14:29,916 INFO [UNIVERSE] majors skipped: APT,ETC,ATOM,OP
+2026-12-07 18:14:30,242 INFO [STATE] restored state (age 1.2min, seen=352)
+2026-12-07 18:14:31,515 INFO [BOOT] spot bootstrap 35/35 symbols | 15m avg fill 97%
+2026-12-07 18:14:31,515 INFO [BOOT] engine start | spot=35 fut=29 | windows=15m,30m,1h,4h | alert_budget=2800B | structure=1h/4h/1d independent
+2026-12-07 18:14:31,515 INFO [SPOT] connecting (35 symbols)
+2026-12-07 18:14:32,143 INFO [SPOT] WebSocket live
+2026-12-07 18:14:32,518 INFO [DIAG] up=0.0h signals=0 alerts_today=124 eval=1 err=0 spot=35 fut=29 oi=179 msgs=83 watches=0 spot_live=True fut_live=False
+2026-12-07 18:14:32,518 INFO [DIAG] gates: FUT:feed_down=43% SPOT:stale=42% SPOT:warmup=10% market_weak_30m=1% market_weak_1h=1% market_single_venue_4h=1%
+2026-12-07 18:14:32,921 INFO [FUT] subscribed 58 feeds
+2026-12-07 18:14:37,592 INFO [SMC] SNDKBUSDT 4h SWING CHOCH BEARISH level 95.17 disp 2.85x regime RANGE_FORMING | EMA25 bearish
+2026-12-07 18:15:30,664 INFO [STRUCT] SNDKBUSDT 4 HOUR CHOCH SELL [30m+1h FLOW] | level=95.17
+2026-12-07 18:44:33,149 INFO [DIAG] up=0.5h signals=1 alerts_today=125 eval=1785 err=0 spot=35 fut=29 oi=179 msgs=550906 watches=0 spot_live=True fut_live=True
+2026-12-07 18:44:33,150 INFO [DIAG] gates: SPOT:low_volume=24% SPOT:flow_weak=19% FUT:underfill=18% FUT:low_volume=11% SPOT:counter_trend=9% FUT:flow_weak=5% FUT:counter_trend=3% FUT:stale=3% FUT:score_low=2% SPOT:score_low=1% market_weak_1h=1% single_venue_skip=1% market_single_venue_4h=1% market_single_venue_30m=1% market_weak_30m=1% market_weak_4h=0% SPOT:stale=0% FUT:warmup=0% sym_cap=0% SPOT:warmup=0% market_single_venue_1h=0%
+2026-12-07 19:14:34,094 INFO [DIAG] up=1.0h signals=1 alerts_today=125 eval=3561 err=0 spot=35 fut=29 oi=179 msgs=1039803 watches=0 spot_live=True fut_live=True
+2026-12-07 19:14:34,094 INFO [DIAG] gates: SPOT:low_volume=26% FUT:low_volume=19% SPOT:flow_weak=14% FUT:flow_weak=11% FUT:counter_trend=9% SPOT:counter_trend=8% FUT:score_low=5% FUT:stale=3% single_venue_skip=2% market_cooldown_30m=1% market_weak_1h=1% market_single_venue_4h=1% market_weak_4h=0% SPOT:stale=0% market_single_venue_1h=0% sym_cap=0% SPOT:score_low=0% market_single_venue_30m=0% market_weak_30m=0% market_sent_30m=0%
+2026-12-07 19:44:34,566 INFO [DIAG] up=1.5h signals=1 alerts_today=125 eval=5342 err=0 spot=35 fut=29 oi=179 msgs=1482256 watches=0 spot_live=True fut_live=True
+2026-12-07 19:44:34,566 INFO [DIAG] gates: SPOT:low_volume=30% FUT:low_volume=21% SPOT:flow_weak=12% FUT:flow_weak=10% SPOT:counter_trend=7% FUT:counter_trend=7% FUT:stale=4% FUT:score_low=3% market_single_venue_4h=1% single_venue_skip=1% market_cooldown_1h=1% SPOT:stale=1% market_weak_30m=1% SPOT:score_low=1% market_cooldown_30m=0% sym_cap=0% market_single_venue_30m=0% market_weak_1h=0% market_single_venue_1h=0% market_sent_1h=0% market_sent_30m=0%
+2026-12-07 20:00:09,849 INFO [SMC] DOTUSDT 1h INTERNAL CHOCH BULLISH level 0.521 disp 0.85x regime TRENDING | EMA25 bullish
+2026-12-07 20:00:10,014 INFO [STRUCT] DOTUSDT 1 HOUR CHOCH BUY [1h FLOW] | level=0.521
+2026-12-07 20:00:11,217 INFO [SMC] PAXGUSDT 4h SWING BOS BULLISH level 3741.88 disp 1.09x regime TRENDING | EMA25 bullish
+2026-12-07 20:00:11,295 INFO [SMC] ZECUSDT 4h INTERNAL CHOCH BEARISH level 773.72 disp 2.20x regime TRENDING | EMA25 bearish
+2026-12-07 20:00:11,398 INFO [SMC] STRKUSDT 4h INTERNAL CHOCH BEARISH level 0.05447 disp 1.24x regime TRENDING | EMA25 bullish
+2026-12-07 20:00:11,461 INFO [SMC] HYPEUSDT 4h SWING BOS BEARISH level 59.15 disp 1.37x regime TRENDING | EMA25 bearish
+2026-12-07 20:00:11,755 INFO [SMC] SPCXBUSDT 4h SWING BOS BEARISH level 130.24 disp 1.14x regime TRENDING | EMA25 bearish
+2026-12-07 20:00:12,035 INFO [STRUCT] PAXGUSDT 4 HOUR BOS BUY [30m+1h FLOW] | level=3741.88
+2026-12-07 20:04:00,813 INFO [STRUCT] SPCXBUSDT 4 HOUR BOS SELL [30m+1h FLOW] | level=130.24
+2026-12-07 20:05:14,822 INFO [STRUCT] STRKUSDT 4 HOUR CHOCH SELL [30m+1h FLOW] | level=0.05447
+2026-12-07 20:14:35,186 INFO [DIAG] up=2.0h signals=5 alerts_today=129 eval=7121 err=0 spot=35 fut=29 oi=179 msgs=1914168 watches=2 spot_live=True fut_live=True
+2026-12-07 20:14:35,186 INFO [DIAG] gates: SPOT:low_volume=28% FUT:low_volume=20% SPOT:flow_weak=13% FUT:flow_weak=10% SPOT:counter_trend=9% FUT:counter_trend=8% FUT:stale=4% FUT:score_low=3% market_single_venue_4h=1% market_cooldown_30m=1% single_venue_skip=1% SPOT:stale=1% market_single_venue_1h=1% SPOT:score_low=1% market_weak_1h=0% market_cooldown_1h=0% sym_cap=0% market_single_venue_30m=0% market_weak_30m=0%
+2026-12-07 20:17:10,316 INFO [STRUCT] HYPEUSDT 4 HOUR BOS SELL [30m+1h FLOW] | level=59.15
+2026-12-07 20:25:09,989 INFO [SIGNAL] HYPEUSDT SPOT+FUT SELL [FLOW] | venue=SPOT+FUT score=11.25
+2026-12-07 20:44:36,145 INFO [DIAG] up=2.5h signals=7 alerts_today=131 eval=8898 err=0 spot=35 fut=29 oi=179 msgs=2343502 watches=1 spot_live=True fut_live=True
+2026-12-07 20:44:36,145 INFO [DIAG] gates: SPOT:low_volume=27% FUT:low_volume=19% SPOT:flow_weak=13% FUT:flow_weak=10% FUT:counter_trend=8% SPOT:counter_trend=7% FUT:score_low=5% FUT:stale=3% single_venue_skip=2% SPOT:score_low=1% market_cooldown_30m=1% SPOT:stale=1% market_weak_4h=1% market_single_venue_1h=1% market_single_venue_4h=0% market_weak_1h=0% sym_cap=0% market_single_venue_30m=0% market_weak_30m=0% rearm_block=0% market_cooldown_1h=0% market_sent_30m=0% market_sent_1h=0%
+2026-12-07 21:00:08,656 INFO [SMC] NEARUSDT 1h INTERNAL CHOCH BULLISH level 2.872 disp 1.48x regime TRENDING | EMA25 bullish
+2026-12-07 21:00:09,301 INFO [SMC] PAXGUSDT 1h INTERNAL CHOCH BULLISH level 3757.81 disp 1.25x regime TRENDING | EMA25 bullish
+2026-12-07 21:00:09,468 INFO [STRUCT] NEARUSDT 1 HOUR CHOCH BUY [1h FLOW] | level=2.872
+2026-12-07 21:01:01,001 INFO [STRUCT] ZECUSDT 4 HOUR CHOCH SELL [30m+1h FLOW] | level=773.72
+2026-12-07 21:03:21,434 WARNING [FUT] ws #1: ConnectionClosedOK: received 1000 (OK) Expired; then sent 1000 (OK) Expired
+2026-12-07 21:03:23,794 INFO [FUT] subscribed 58 feeds
+2026-12-07 21:14:36,281 INFO [DIAG] up=3.0h signals=9 alerts_today=133 eval=10677 err=0 spot=35 fut=29 oi=179 msgs=2770403 watches=1 spot_live=True fut_live=True
+2026-12-07 21:14:36,281 INFO [DIAG] gates: SPOT:low_volume=28% FUT:low_volume=20% SPOT:flow_weak=13% SPOT:counter_trend=9% FUT:flow_weak=9% FUT:counter_trend=7% FUT:stale=4% single_venue_skip=2% FUT:score_low=2% SPOT:score_low=2% market_weak_4h=1% market_cooldown_1h=1% market_cooldown_30m=1% SPOT:stale=1% sym_cap=0% market_single_venue_30m=0% market_single_venue_1h=0% FUT:feed_down=0% market_sent_30m=0%
+2026-12-07 21:44:37,173 INFO [DIAG] up=3.5h signals=9 alerts_today=133 eval=12457 err=0 spot=35 fut=29 oi=179 msgs=3160950 watches=1 spot_live=True fut_live=True
+2026-12-07 21:44:37,173 INFO [DIAG] gates: SPOT:low_volume=28% FUT:low_volume=19% SPOT:flow_weak=12% FUT:flow_weak=10% FUT:counter_trend=9% SPOT:counter_trend=9% FUT:stale=4% single_venue_skip=2% FUT:score_low=1% market_weak_4h=1% SPOT:score_low=1% market_cooldown_1h=1% market_cooldown_30m=1% SPOT:stale=1% sym_cap=0% market_weak_30m=0% market_single_venue_1h=0% market_single_venue_30m=0% market_sent_1h=0% market_sent_30m=0%
+2026-12-07 22:00:07,094 INFO [SMC] ETHUSDT 1h INTERNAL BOS BEARISH level 1451.84 disp 0.67x regime TRENDING | EMA25 bearish
+2026-12-07 22:00:08,073 INFO [STRUCT] ETHUSDT 1 HOUR BOS SELL [1h FLOW] | level=1451.84
+2026-12-07 22:00:10,126 INFO [SMC] ANTBUSDT 1h SWING CHOCH BEARISH level 114.63 disp 2.35x regime TRENDING | EMA25 bearish
+2026-12-07 22:01:51,343 INFO [STRUCT] PAXGUSDT 1 HOUR CHOCH BUY [1h FLOW] | level=3757.81
+2026-12-07 22:14:37,197 INFO [DIAG] up=4.0h signals=11 alerts_today=135 eval=14235 err=0 spot=35 fut=29 oi=179 msgs=3566170 watches=1 spot_live=True fut_live=True
+2026-12-07 22:14:37,197 INFO [DIAG] gates: SPOT:low_volume=30% FUT:low_volume=21% SPOT:flow_weak=11% SPOT:counter_trend=9% FUT:flow_weak=8% FUT:counter_trend=8% FUT:stale=4% FUT:score_low=2% single_venue_skip=2% SPOT:score_low=1% market_weak_4h=1% market_cooldown_1h=1% market_cooldown_30m=1% SPOT:stale=1% sym_cap=1% market_weak_30m=0% market_single_venue_1h=0% market_sent_1h=0%
+2026-12-07 22:44:37,586 INFO [DIAG] up=4.5h signals=11 alerts_today=135 eval=16020 err=0 spot=35 fut=29 oi=179 msgs=3906809 watches=1 spot_live=True fut_live=True
+2026-12-07 22:44:37,586 INFO [DIAG] gates: SPOT:low_volume=32% FUT:low_volume=22% SPOT:flow_weak=9% FUT:counter_trend=8% FUT:flow_weak=8% SPOT:counter_trend=7% FUT:stale=5% SPOT:stale=2% single_venue_skip=1% FUT:score_low=1% market_weak_30m=1% market_cooldown_4h=1% market_single_venue_1h=0% market_weak_1h=0% sym_cap=0% market_single_venue_4h=0% market_cooldown_1h=0% SPOT:score_low=0% market_single_venue_30m=0% market_weak_4h=0% market_sent_4h=0%
+2026-12-07 23:00:09,014 INFO [SMC] FILUSDT 1h INTERNAL BOS BEARISH level 0.4071 disp 1.55x regime TRENDING | EMA25 bearish
+2026-12-07 23:00:09,022 INFO [SMC] AAVEUSDT 1h INTERNAL BOS BULLISH level 85.46 disp 0.52x regime TRENDING | EMA25 bullish
+2026-12-07 23:00:09,082 INFO [SMC] INJUSDT 1h INTERNAL CHOCH BULLISH level 5.322 disp 0.48x regime TRENDING | EMA25 bullish
+2026-12-07 23:00:09,891 INFO [STRUCT] FILUSDT 1 HOUR BOS SELL [1h FLOW] | level=0.4071
+2026-12-07 23:00:09,891 INFO [STRUCT] AAVEUSDT 1 HOUR BOS BUY [1h FLOW] | level=85.46
+2026-12-07 23:00:09,892 INFO [STRUCT] INJUSDT 1 HOUR CHOCH BUY [1h FLOW] | level=5.322
+2026-12-07 23:02:00,699 INFO [STRUCT] ANTBUSDT 1 HOUR CHOCH SELL [1h FLOW] | level=114.63
+2026-12-07 23:14:37,724 INFO [DIAG] up=5.0h signals=15 alerts_today=139 eval=17804 err=0 spot=35 fut=29 oi=179 msgs=4301844 watches=0 spot_live=True fut_live=True
+2026-12-07 23:14:37,724 INFO [DIAG] gates: SPOT:low_volume=31% FUT:low_volume=22% SPOT:flow_weak=10% FUT:flow_weak=8% SPOT:counter_trend=8% FUT:counter_trend=7% FUT:stale=4% FUT:score_low=2% single_venue_skip=2% market_single_venue_30m=1% SPOT:stale=1% market_single_venue_1h=1% market_cooldown_4h=1% market_weak_1h=1% market_weak_4h=1% SPOT:score_low=0% sym_cap=0% market_weak_30m=0% market_single_venue_4h=0%
+2026-12-07 23:44:28,343 INFO [ENGINE] stop requested (SIGINT)
+2026-12-07 23:44:33,346 INFO [ENGINE] shutdown complete | alerts_today=139
