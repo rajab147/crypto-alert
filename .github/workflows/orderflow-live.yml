@@ -47,7 +47,9 @@ jobs:
           NTFY_URL: ${{ secrets.NTFY_URL }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
           PYTHONUNBUFFERED: "1"
+          
           RUN_SECONDS: "19800"
 
           BINANCE_REST_BASE: "https://data-api.binance.vision"
