@@ -46,6 +46,7 @@ jobs:
         env:
           NTFY_URL: ${{ secrets.NTFY_URL }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PYTHONUNBUFFERED: "1"
           RUN_SECONDS: "19800"
 
@@ -70,20 +71,20 @@ jobs:
           FE_BOOT_MINUTES: "180"
           FE_ALERT_MAX_BYTES: "2800"
           FE_MAX_ALERTS_DAY: "200"
-          FE_MAJOR_CAP_DAY: "10"
-          FE_ALT_CAP_DAY: "6"
+          FE_MAJOR_CAP_DAY: "3"
+          FE_ALT_CAP_DAY: "2"
           FE_TZ_OFFSET: "5"
           FE_TZ_LABEL: "PKT"
           FE_OI_POLL_SEC: "30"
           FE_FUT_ENABLED: "1"
-          FE_FUT_MULT: "0.45"
+          FE_FUT_MULT: "0.65"
 
           FE_MARKET_MIN_GROSS: "5000000"
           FE_MARKET_MIN_NET: "250000"
           FE_MARKET_MIN_BIAS: "2.5"
           FE_MARKET_MIN_FILL: "0.60"
           FE_MARKET_MIN_COINS: "6"
-          FE_MARKET_GAP_MIN: "30"
+          FE_MARKET_GAP_MIN: "15"
           FE_MARKET_TOP_N: "6"
           FE_MARKET_FUT_MULT: "0.35"
 
@@ -139,3 +140,4 @@ jobs:
           else
             echo "skip chain - another run already active or queued"
           fi
+          
