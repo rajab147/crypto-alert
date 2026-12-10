@@ -1185,3 +1185,62 @@
 2026-12-10 07:00:07,479 INFO [SMC] XRPUSDT 1h INTERNAL CHOCH BULLISH level 0.8153 disp 0.99x regime RANGE_FORMING | EMA25 bullish
 2026-12-10 07:17:57,327 INFO [ENGINE] stop requested (SIGINT)
 2026-12-10 07:18:02,336 INFO [ENGINE] shutdown complete | alerts_today=26
+2026-12-10 07:19:06,014 INFO [UNIVERSE] 35 symbols (21 majors, 14 alts) from 72 candidates
+2026-12-10 07:19:06,014 INFO [UNIVERSE] majors skipped: APT,ETC,ATOM,OP
+2026-12-10 07:19:06,241 INFO [STATE] restored state (age 1.1min, seen=319)
+2026-12-10 07:19:07,536 INFO [BOOT] spot bootstrap 35/35 symbols | 15m avg fill 94%
+2026-12-10 07:19:07,536 INFO [BOOT] engine start | spot=35 fut=29 | windows=15m,30m,1h,4h | alert_budget=2800B | structure=1h/4h/1d independent
+2026-12-10 07:19:07,536 INFO [SPOT] connecting (35 symbols)
+2026-12-10 07:19:08,225 INFO [SPOT] WebSocket live
+2026-12-10 07:19:08,539 INFO [DIAG] up=0.0h signals=0 alerts_today=26 eval=1 err=0 spot=35 fut=29 oi=179 msgs=74 watches=0 spot_live=True fut_live=False
+2026-12-10 07:19:08,539 INFO [DIAG] gates: SPOT:stale=48% FUT:feed_down=43% SPOT:warmup=4% market_weak_30m=1% market_weak_1h=1% market_weak_4h=1%
+2026-12-10 07:19:08,908 INFO [FUT] subscribed 58 feeds
+2026-12-10 07:49:08,917 INFO [DIAG] up=0.5h signals=0 alerts_today=26 eval=1789 err=0 spot=35 fut=29 oi=179 msgs=369755 watches=0 spot_live=True fut_live=True
+2026-12-10 07:49:08,917 INFO [DIAG] gates: SPOT:low_volume=34% FUT:underfill=13% FUT:low_volume=12% FUT:stale=11% SPOT:flow_weak=11% SPOT:counter_trend=6% FUT:flow_weak=4% FUT:counter_trend=2% SPOT:stale=2% market_weak_4h=1% market_weak_1h=1% FUT:score_low=1% market_cooldown_30m=1% single_venue_skip=1% SPOT:score_low=1% market_weak_30m=0% market_single_venue_30m=0% market_single_venue_1h=0% FUT:warmup=0% SPOT:warmup=0% sym_cap=0% market_sent_30m=0%
+2026-12-10 08:00:09,525 INFO [SMC] DOTUSDT 4h INTERNAL CHOCH BULLISH level 0.54 disp 1.52x regime TRENDING | EMA25 bullish
+2026-12-10 08:17:16,040 INFO [STRUCT] DOTUSDT 4 HOUR CHOCH BUY [30m+1h FLOW] | level=0.54
+2026-12-10 08:19:09,761 INFO [DIAG] up=1.0h signals=1 alerts_today=27 eval=3569 err=0 spot=35 fut=29 oi=179 msgs=782372 watches=0 spot_live=True fut_live=True
+2026-12-10 08:19:09,761 INFO [DIAG] gates: SPOT:low_volume=29% FUT:low_volume=20% SPOT:flow_weak=12% FUT:flow_weak=9% SPOT:counter_trend=8% FUT:stale=6% FUT:counter_trend=5% FUT:score_low=2% SPOT:stale=1% market_weak_4h=1% SPOT:score_low=1% single_venue_skip=1% market_cooldown_30m=1% sym_cap=1% market_cooldown_1h=1% market_weak_30m=0% market_weak_1h=0% market_single_venue_1h=0% market_single_venue_30m=0% market_sent_1h=0% market_sent_30m=0%
+2026-12-10 08:49:10,425 INFO [DIAG] up=1.5h signals=1 alerts_today=27 eval=5350 err=0 spot=35 fut=29 oi=179 msgs=1232720 watches=0 spot_live=True fut_live=True
+2026-12-10 08:49:10,425 INFO [DIAG] gates: SPOT:low_volume=28% FUT:low_volume=21% SPOT:flow_weak=14% FUT:flow_weak=10% SPOT:counter_trend=8% FUT:counter_trend=5% FUT:stale=4% FUT:score_low=2% market_weak_4h=1% SPOT:score_low=1% market_cooldown_30m=1% single_venue_skip=1% market_cooldown_1h=1% SPOT:stale=1% market_weak_1h=0% sym_cap=0% market_single_venue_1h=0% market_single_venue_30m=0% market_sent_30m=0% market_sent_1h=0%
+2026-12-10 09:00:06,952 INFO [SMC] BNBUSDT 1h INTERNAL CHOCH BEARISH level 447.43 disp 2.14x regime TRENDING | EMA25 bearish
+2026-12-10 09:00:06,980 INFO [SMC] XRPUSDT 1h INTERNAL CHOCH BEARISH level 0.8015 disp 2.44x regime RANGE_FORMING | EMA25 bearish
+2026-12-10 09:00:07,346 INFO [STRUCT] BNBUSDT 1 HOUR CHOCH SELL [1h FLOW] | level=447.43
+2026-12-10 09:00:07,347 INFO [STRUCT] XRPUSDT 1 HOUR CHOCH SELL [1h FLOW] | level=0.8015
+2026-12-10 09:00:07,519 INFO [SMC] DOGEUSDT 1h INTERNAL CHOCH BEARISH level 0.04821 disp 2.42x regime RANGE_FORMING | EMA25 bearish
+2026-12-10 09:00:08,357 INFO [STRUCT] DOGEUSDT 1 HOUR CHOCH SELL [1h FLOW] | level=0.04821
+2026-12-10 09:19:11,227 INFO [DIAG] up=2.0h signals=4 alerts_today=30 eval=7124 err=0 spot=35 fut=29 oi=179 msgs=1722880 watches=0 spot_live=True fut_live=True
+2026-12-10 09:19:11,227 INFO [DIAG] gates: SPOT:low_volume=23% FUT:low_volume=19% SPOT:flow_weak=19% FUT:flow_weak=12% SPOT:counter_trend=9% FUT:counter_trend=5% FUT:stale=4% FUT:score_low=2% SPOT:score_low=2% market_cooldown_30m=1% market_cooldown_1h=1% market_single_venue_4h=1% single_venue_skip=1% SPOT:stale=1% sym_cap=0% market_weak_4h=0% market_sent_30m=0% market_sent_1h=0%
+2026-12-10 09:49:11,865 INFO [DIAG] up=2.5h signals=4 alerts_today=30 eval=8903 err=0 spot=35 fut=29 oi=179 msgs=2107640 watches=0 spot_live=True fut_live=True
+2026-12-10 09:49:11,866 INFO [DIAG] gates: SPOT:low_volume=27% FUT:low_volume=18% SPOT:flow_weak=16% FUT:flow_weak=10% FUT:stale=8% SPOT:counter_trend=7% FUT:counter_trend=4% FUT:score_low=2% SPOT:score_low=2% market_cooldown_1h=1% single_venue_skip=1% market_cooldown_4h=1% market_cooldown_30m=1% SPOT:stale=1% market_single_venue_4h=0% market_single_venue_1h=0% market_weak_30m=0% market_single_venue_30m=0% sym_cap=0% market_sent_4h=0%
+2026-12-10 09:57:14,897 WARNING [FUT] ws #1: ConnectionClosedError: no close frame received or sent
+2026-12-10 09:57:17,248 INFO [FUT] subscribed 58 feeds
+2026-12-10 10:00:09,312 INFO [SMC] HYPEUSDT 1h INTERNAL CHOCH BEARISH level 62.39 disp 1.05x regime TRENDING | EMA25 bearish
+2026-12-10 10:00:09,746 INFO [STRUCT] HYPEUSDT 1 HOUR CHOCH SELL [1h FLOW] | level=62.39
+2026-12-10 10:00:32,989 INFO [SIGNAL] HYPEUSDT SPOT+FUT SELL [FLOW] | venue=SPOT+FUT score=10.25
+2026-12-10 10:19:12,654 INFO [DIAG] up=3.0h signals=6 alerts_today=32 eval=10682 err=0 spot=35 fut=29 oi=179 msgs=2474545 watches=0 spot_live=True fut_live=True
+2026-12-10 10:19:12,654 INFO [DIAG] gates: SPOT:low_volume=28% FUT:low_volume=21% SPOT:flow_weak=15% FUT:flow_weak=8% FUT:stale=8% SPOT:counter_trend=6% FUT:counter_trend=3% SPOT:score_low=2% FUT:score_low=2% single_venue_skip=2% market_cooldown_4h=1% market_single_venue_30m=1% market_single_venue_1h=1% SPOT:stale=1% market_weak_1h=0% sym_cap=0% market_weak_30m=0% FUT:feed_down=0% market_sent_4h=0%
+2026-12-10 10:44:30,099 WARNING [FUT] ws #1: ConnectionClosedError: no close frame received or sent
+2026-12-10 10:44:32,455 INFO [FUT] subscribed 58 feeds
+2026-12-10 10:49:13,163 INFO [DIAG] up=3.5h signals=6 alerts_today=32 eval=12463 err=0 spot=35 fut=29 oi=179 msgs=2793225 watches=0 spot_live=True fut_live=True
+2026-12-10 10:49:13,163 INFO [DIAG] gates: SPOT:low_volume=32% FUT:low_volume=20% SPOT:flow_weak=12% FUT:stale=11% FUT:flow_weak=7% SPOT:counter_trend=5% FUT:counter_trend=3% single_venue_skip=2% FUT:score_low=2% market_single_venue_1h=1% market_cooldown_4h=1% SPOT:score_low=1% market_single_venue_30m=1% SPOT:stale=1% market_weak_30m=0% FUT:feed_down=0% sym_cap=0% market_sent_4h=0%
+2026-12-10 10:56:14,284 WARNING [FUT] ws #1: ConnectionClosedError: no close frame received or sent
+2026-12-10 10:56:16,688 INFO [FUT] subscribed 58 feeds
+2026-12-10 11:00:08,885 INFO [SMC] INJUSDT 1h INTERNAL CHOCH BEARISH level 5.216 disp 0.61x regime TRENDING | EMA25 bearish
+2026-12-10 11:00:09,757 INFO [STRUCT] INJUSDT 1 HOUR CHOCH SELL [1h FLOW] | level=5.216
+2026-12-10 11:01:01,394 WARNING [FUT] ws #1: ConnectionClosedOK: received 1000 (OK) Expired; then sent 1000 (OK) Expired
+2026-12-10 11:01:03,810 INFO [FUT] subscribed 58 feeds
+2026-12-10 11:02:12,601 WARNING [FUT] ws #1: ConnectionClosedOK: received 1000 (OK) Expired; then sent 1000 (OK) Expired
+2026-12-10 11:02:14,985 INFO [FUT] subscribed 58 feeds
+2026-12-10 11:19:14,110 INFO [DIAG] up=4.0h signals=7 alerts_today=33 eval=14239 err=0 spot=35 fut=29 oi=179 msgs=3189487 watches=0 spot_live=True fut_live=True
+2026-12-10 11:19:14,110 INFO [DIAG] gates: SPOT:low_volume=31% FUT:low_volume=22% SPOT:flow_weak=13% FUT:stale=7% FUT:flow_weak=7% SPOT:counter_trend=5% FUT:score_low=3% FUT:counter_trend=3% single_venue_skip=2% SPOT:score_low=2% market_single_venue_4h=1% SPOT:stale=1% market_single_venue_30m=1% market_cooldown_4h=1% market_cooldown_30m=0% market_weak_1h=0% market_cooldown_1h=0% market_single_venue_1h=0% sym_cap=0% market_weak_30m=0% FUT:feed_down=0% market_sent_30m=0% market_sent_1h=0%
+2026-12-10 11:30:52,190 WARNING [FUT] ws #1: ConnectionClosedError: no close frame received or sent
+2026-12-10 11:30:54,542 INFO [FUT] subscribed 58 feeds
+2026-12-10 11:49:14,703 INFO [DIAG] up=4.5h signals=7 alerts_today=33 eval=16017 err=0 spot=35 fut=29 oi=179 msgs=3560807 watches=0 spot_live=True fut_live=True
+2026-12-10 11:49:14,703 INFO [DIAG] gates: SPOT:low_volume=28% FUT:low_volume=21% SPOT:flow_weak=15% FUT:flow_weak=8% FUT:stale=7% SPOT:counter_trend=6% FUT:counter_trend=3% SPOT:score_low=3% FUT:score_low=3% market_single_venue_4h=1% market_cooldown_30m=1% market_cooldown_1h=1% single_venue_skip=1% SPOT:stale=1% sym_cap=0% FUT:feed_down=0% market_sent_30m=0% market_sent_1h=0%
+2026-12-10 12:00:11,273 INFO [SMC] FFUSDT 1h INTERNAL CHOCH BEARISH level 0.0473 disp 1.47x regime TRENDING | EMA25 bearish
+2026-12-10 12:19:15,063 INFO [DIAG] up=5.0h signals=7 alerts_today=33 eval=17798 err=0 spot=35 fut=29 oi=179 msgs=3916448 watches=1 spot_live=True fut_live=True
+2026-12-10 12:19:15,063 INFO [DIAG] gates: SPOT:low_volume=30% FUT:low_volume=20% SPOT:flow_weak=14% FUT:stale=9% FUT:flow_weak=8% SPOT:counter_trend=5% FUT:counter_trend=3% FUT:score_low=2% SPOT:score_low=2% market_single_venue_4h=1% single_venue_skip=1% SPOT:stale=1% market_cooldown_1h=1% market_cooldown_30m=1% market_weak_1h=0% market_weak_30m=0% market_single_venue_30m=0% sym_cap=0% market_single_venue_1h=0%
+2026-12-10 12:41:49,028 INFO [SIGNAL] HYPEUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=9.75
+2026-12-10 12:49:04,196 INFO [ENGINE] stop requested (SIGINT)
+2026-12-10 12:49:09,198 INFO [ENGINE] shutdown complete | alerts_today=34
