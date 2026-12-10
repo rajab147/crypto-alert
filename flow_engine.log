@@ -1254,3 +1254,38 @@
 2026-12-10 16:14:52,546 INFO [DIAG] up=0.0h signals=0 alerts_today=34 eval=1 err=0 spot=35 fut=29 oi=179 msgs=61 watches=0 spot_live=True fut_live=False
 2026-12-10 16:14:52,547 INFO [DIAG] gates: SPOT:stale=49% FUT:feed_down=43% SPOT:warmup=3% market_single_venue_30m=1% market_single_venue_1h=1% market_single_venue_4h=1%
 2026-12-10 16:14:52,917 INFO [FUT] subscribed 58 feeds
+2026-12-10 16:15:47,327 INFO [UNIVERSE] 35 symbols (21 majors, 14 alts) from 81 candidates
+2026-12-10 16:15:47,328 INFO [UNIVERSE] majors skipped: APT,ETC,ATOM,OP
+2026-12-10 16:15:47,488 INFO [STATE] restored state (age 206.6min, seen=319)
+2026-12-10 16:15:48,560 INFO [BOOT] spot bootstrap 35/35 symbols | 15m avg fill 99%
+2026-12-10 16:15:48,561 INFO [BOOT] engine start | spot=35 fut=29 | windows=15m,30m,1h,4h | alert_budget=2800B | structure=1h/4h/1d independent
+2026-12-10 16:15:48,561 INFO [SPOT] connecting (35 symbols)
+2026-12-10 16:15:49,032 INFO [SPOT] WebSocket live
+2026-12-10 16:15:49,566 INFO [DIAG] up=0.0h signals=0 alerts_today=34 eval=1 err=0 spot=35 fut=29 oi=179 msgs=122 watches=0 spot_live=True fut_live=False
+2026-12-10 16:15:49,566 INFO [DIAG] gates: FUT:feed_down=43% SPOT:stale=42% SPOT:warmup=10% market_single_venue_30m=1% market_single_venue_1h=1% market_single_venue_4h=1%
+2026-12-10 16:15:49,855 INFO [FUT] subscribed 58 feeds
+2026-12-10 16:45:49,856 INFO [DIAG] up=0.5h signals=0 alerts_today=34 eval=1781 err=0 spot=35 fut=29 oi=179 msgs=508119 watches=0 spot_live=True fut_live=True
+2026-12-10 16:45:49,856 INFO [DIAG] gates: SPOT:low_volume=25% SPOT:flow_weak=19% FUT:underfill=15% FUT:low_volume=12% SPOT:counter_trend=8% FUT:stale=6% FUT:flow_weak=5% FUT:score_low=2% FUT:counter_trend=1% SPOT:score_low=1% market_single_venue_4h=1% market_weak_30m=1% single_venue_skip=1% market_weak_1h=1% market_single_venue_1h=1% SPOT:stale=0% market_single_venue_30m=0% FUT:warmup=0% SPOT:warmup=0% sym_cap=0% market_cooldown_1h=0% market_sent_1h=0%
+2026-12-10 17:15:50,738 INFO [DIAG] up=1.0h signals=0 alerts_today=34 eval=3554 err=0 spot=35 fut=29 oi=179 msgs=978159 watches=0 spot_live=True fut_live=True
+2026-12-10 17:15:50,738 INFO [DIAG] gates: SPOT:low_volume=29% FUT:low_volume=21% SPOT:flow_weak=14% FUT:flow_weak=10% SPOT:counter_trend=6% FUT:stale=6% FUT:counter_trend=3% FUT:score_low=2% single_venue_skip=2% market_cooldown_1h=1% SPOT:score_low=1% market_weak_4h=1% sym_cap=1% market_weak_30m=1% market_cooldown_30m=0% SPOT:stale=0% market_single_venue_4h=0% market_single_venue_30m=0% market_single_venue_1h=0% market_sent_30m=0%
+2026-12-10 17:45:51,299 INFO [DIAG] up=1.5h signals=0 alerts_today=34 eval=5328 err=0 spot=35 fut=29 oi=179 msgs=1419710 watches=0 spot_live=True fut_live=True
+2026-12-10 17:45:51,300 INFO [DIAG] gates: SPOT:low_volume=30% FUT:low_volume=21% SPOT:flow_weak=15% FUT:flow_weak=9% FUT:stale=8% SPOT:counter_trend=4% SPOT:score_low=3% FUT:score_low=2% FUT:counter_trend=2% single_venue_skip=1% market_cooldown_30m=1% market_single_venue_4h=1% market_weak_1h=1% SPOT:stale=1% market_single_venue_1h=1% sym_cap=0% market_weak_4h=0% market_single_venue_30m=0% market_weak_30m=0% market_sent_30m=0%
+2026-12-10 18:15:51,593 INFO [DIAG] up=2.0h signals=0 alerts_today=34 eval=7102 err=0 spot=35 fut=29 oi=179 msgs=1848917 watches=0 spot_live=True fut_live=True
+2026-12-10 18:15:51,593 INFO [DIAG] gates: SPOT:low_volume=31% FUT:low_volume=21% SPOT:flow_weak=13% FUT:flow_weak=8% FUT:stale=8% SPOT:counter_trend=5% FUT:score_low=3% FUT:counter_trend=3% SPOT:score_low=2% market_single_venue_4h=1% market_cooldown_30m=1% single_venue_skip=1% SPOT:stale=1% market_cooldown_1h=1% market_weak_1h=1% sym_cap=0% market_single_venue_30m=0% market_single_venue_1h=0% market_weak_30m=0% market_sent_1h=0%
+2026-12-10 18:45:52,132 INFO [DIAG] up=2.5h signals=0 alerts_today=34 eval=8879 err=0 spot=35 fut=29 oi=179 msgs=2262990 watches=0 spot_live=True fut_live=True
+2026-12-10 18:45:52,132 INFO [DIAG] gates: SPOT:low_volume=32% FUT:low_volume=20% SPOT:flow_weak=12% FUT:stale=9% FUT:flow_weak=6% SPOT:counter_trend=6% FUT:score_low=3% FUT:counter_trend=3% single_venue_skip=2% SPOT:score_low=2% market_single_venue_30m=1% SPOT:stale=1% market_cooldown_1h=1% market_single_venue_1h=1% market_cooldown_4h=1% market_weak_4h=0% market_single_venue_4h=0% sym_cap=0% market_weak_30m=0% market_sent_4h=0%
+2026-12-10 18:47:10,363 WARNING [AI] skipped ()
+2026-12-10 19:15:28,149 WARNING [FUT] ws #1: ConnectionClosedOK: received 1000 (OK) Expired; then sent 1000 (OK) Expired
+2026-12-10 19:15:30,436 INFO [FUT] subscribed 58 feeds
+2026-12-10 19:15:52,242 INFO [DIAG] up=3.0h signals=0 alerts_today=34 eval=10646 err=0 spot=35 fut=29 oi=179 msgs=2656371 watches=0 spot_live=True fut_live=True
+2026-12-10 19:15:52,242 INFO [DIAG] gates: SPOT:low_volume=32% FUT:low_volume=21% SPOT:flow_weak=12% FUT:stale=8% FUT:flow_weak=7% SPOT:counter_trend=6% FUT:score_low=3% FUT:counter_trend=3% single_venue_skip=1% SPOT:score_low=1% market_cooldown_30m=1% market_single_venue_1h=1% SPOT:stale=1% market_cooldown_4h=1% market_single_venue_4h=1% sym_cap=0% market_weak_1h=0% market_single_venue_30m=0% FUT:feed_down=0% market_sent_30m=0%
+2026-12-10 19:45:53,177 INFO [DIAG] up=3.5h signals=0 alerts_today=34 eval=12422 err=0 spot=35 fut=29 oi=179 msgs=3063634 watches=0 spot_live=True fut_live=True
+2026-12-10 19:45:53,177 INFO [DIAG] gates: SPOT:low_volume=36% FUT:low_volume=21% SPOT:flow_weak=9% FUT:stale=8% FUT:flow_weak=8% SPOT:counter_trend=4% FUT:counter_trend=4% FUT:score_low=2% single_venue_skip=2% SPOT:score_low=2% market_single_venue_4h=1% market_cooldown_30m=1% SPOT:stale=1% market_single_venue_1h=1% sym_cap=1% market_weak_1h=1% market_single_venue_30m=0% market_weak_30m=0% market_sent_30m=0%
+2026-12-10 20:15:53,787 INFO [DIAG] up=4.0h signals=0 alerts_today=34 eval=14195 err=0 spot=35 fut=29 oi=179 msgs=3467341 watches=0 spot_live=True fut_live=True
+2026-12-10 20:15:53,787 INFO [DIAG] gates: SPOT:low_volume=35% FUT:low_volume=25% SPOT:flow_weak=10% FUT:stale=7% FUT:flow_weak=6% SPOT:counter_trend=5% FUT:counter_trend=3% market_single_venue_4h=1% market_cooldown_1h=1% SPOT:stale=1% single_venue_skip=1% FUT:score_low=1% sym_cap=1% SPOT:score_low=1% market_weak_30m=1% market_cooldown_30m=1% market_single_venue_30m=0% market_single_venue_1h=0% market_sent_1h=0%
+2026-12-10 20:45:53,831 INFO [DIAG] up=4.5h signals=0 alerts_today=34 eval=15966 err=0 spot=35 fut=29 oi=179 msgs=3857943 watches=0 spot_live=True fut_live=True
+2026-12-10 20:45:53,831 INFO [DIAG] gates: SPOT:low_volume=30% FUT:low_volume=20% SPOT:flow_weak=13% FUT:flow_weak=8% FUT:stale=8% SPOT:counter_trend=5% FUT:counter_trend=5% FUT:score_low=3% SPOT:stale=1% single_venue_skip=1% market_cooldown_1h=1% market_single_venue_4h=1% market_single_venue_30m=1% SPOT:score_low=1% sym_cap=0% market_weak_30m=0% market_weak_4h=0% market_weak_1h=0% market_single_venue_1h=0% market_sent_1h=0%
+2026-12-10 21:15:54,669 INFO [DIAG] up=5.0h signals=0 alerts_today=34 eval=17734 err=0 spot=35 fut=29 oi=179 msgs=4291317 watches=0 spot_live=True fut_live=True
+2026-12-10 21:15:54,669 INFO [DIAG] gates: SPOT:low_volume=26% FUT:low_volume=19% SPOT:flow_weak=16% FUT:flow_weak=10% SPOT:counter_trend=7% FUT:stale=6% FUT:counter_trend=5% FUT:score_low=2% single_venue_skip=2% SPOT:score_low=1% market_single_venue_4h=1% market_cooldown_30m=1% market_single_venue_1h=1% SPOT:stale=1% sym_cap=0% market_cooldown_1h=0% market_single_venue_30m=0% market_sent_30m=0%
+2026-12-10 21:45:45,695 INFO [ENGINE] stop requested (SIGINT)
+2026-12-10 21:45:50,698 INFO [ENGINE] shutdown complete | alerts_today=34
