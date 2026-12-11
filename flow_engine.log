@@ -1407,3 +1407,13 @@
 2026-12-11 14:00:59,174 INFO [FUT] subscribed 58 feeds
 2026-12-11 14:19:10,290 INFO [ENGINE] stop requested (SIGINT)
 2026-12-11 14:19:15,295 INFO [ENGINE] shutdown complete | alerts_today=11
+2026-12-11 14:51:48,952 INFO [UNIVERSE] 35 symbols (20 majors, 15 alts) from 66 candidates
+2026-12-11 14:51:48,952 INFO [UNIVERSE] majors skipped: DOT,ETC,ATOM,ARB,OP
+2026-12-11 14:51:49,171 INFO [STATE] restored state (age 32.6min, seen=375)
+2026-12-11 14:51:50,689 INFO [BOOT] spot bootstrap 35/35 symbols | 15m avg fill 99%
+2026-12-11 14:51:50,689 INFO [BOOT] engine start | spot=35 fut=28 | windows=15m,30m,1h,4h | alert_budget=2800B | structure=1h/4h/1d independent
+2026-12-11 14:51:50,689 INFO [SPOT] connecting (35 symbols)
+2026-12-11 14:51:51,595 INFO [SPOT] WebSocket live
+2026-12-11 14:51:51,694 INFO [DIAG] up=0.0h signals=0 alerts_today=11 eval=1 err=0 spot=35 fut=28 oi=179 msgs=10 watches=0 spot_live=True fut_live=False
+2026-12-11 14:51:51,694 INFO [DIAG] gates: SPOT:stale=50% FUT:feed_down=42% SPOT:no_book=3% market_single_venue_30m=2% market_single_venue_1h=2% market_single_venue_4h=2%
+2026-12-11 14:51:52,069 INFO [FUT] subscribed 56 feeds
