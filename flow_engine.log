@@ -1491,3 +1491,50 @@
 2026-12-12 05:54:09,506 INFO [DIAG] gates: SPOT:low_volume=31% FUT:low_volume=20% SPOT:flow_weak=12% FUT:flow_weak=10% FUT:stale=7% FUT:score_low=5% FUT:counter_trend=3% SPOT:stale=3% SPOT:score_low=2% SPOT:counter_trend=2% single_venue_skip=1% market_weak_30m=1% market_weak_4h=1% market_single_venue_1h=1% market_weak_1h=0% sym_cap=0% market_single_venue_4h=0% market_single_venue_30m=0%
 2026-12-12 06:23:58,028 INFO [ENGINE] stop requested (SIGINT)
 2026-12-12 06:24:03,031 INFO [ENGINE] shutdown complete | alerts_today=6
+2026-12-12 06:25:08,683 INFO [UNIVERSE] 35 symbols (20 majors, 15 alts) from 64 candidates
+2026-12-12 06:25:08,684 INFO [UNIVERSE] majors skipped: APT,ETC,FIL,ATOM,OP
+2026-12-12 06:25:08,901 INFO [STATE] restored state (age 1.1min, seen=276)
+2026-12-12 06:25:10,467 INFO [BOOT] spot bootstrap 35/35 symbols | 15m avg fill 94%
+2026-12-12 06:25:10,468 INFO [BOOT] engine start | spot=35 fut=30 | windows=15m,30m,1h,4h | alert_budget=2800B | structure=1h/4h/1d independent
+2026-12-12 06:25:10,468 INFO [SPOT] connecting (35 symbols)
+2026-12-12 06:25:11,386 INFO [SPOT] WebSocket live
+2026-12-12 06:25:11,473 INFO [DIAG] up=0.0h signals=0 alerts_today=6 eval=1 err=0 spot=35 fut=30 oi=179 msgs=9 watches=0 spot_live=True fut_live=False
+2026-12-12 06:25:11,474 INFO [DIAG] gates: SPOT:stale=51% FUT:feed_down=44% market_single_venue_30m=1% market_single_venue_1h=1% market_weak_4h=1%
+2026-12-12 06:25:11,835 INFO [FUT] subscribed 60 feeds
+2026-12-12 06:55:12,076 INFO [DIAG] up=0.5h signals=0 alerts_today=6 eval=1789 err=0 spot=35 fut=30 oi=179 msgs=306062 watches=0 spot_live=True fut_live=True
+2026-12-12 06:55:12,077 INFO [DIAG] gates: SPOT:low_volume=32% FUT:low_volume=15% SPOT:flow_weak=12% FUT:underfill=12% FUT:stale=11% SPOT:stale=4% FUT:flow_weak=3% SPOT:score_low=2% SPOT:counter_trend=2% market_weak_4h=1% market_single_venue_1h=1% FUT:score_low=1% market_weak_30m=1% single_venue_skip=1% FUT:counter_trend=1% market_cooldown_30m=1% sym_cap=0% SPOT:warmup=0% FUT:warmup=0% market_single_venue_30m=0% market_weak_1h=0% market_sent_30m=0%
+2026-12-12 07:25:12,808 INFO [DIAG] up=1.0h signals=0 alerts_today=6 eval=3571 err=0 spot=35 fut=30 oi=179 msgs=618644 watches=0 spot_live=True fut_live=True
+2026-12-12 07:25:12,808 INFO [DIAG] gates: SPOT:low_volume=32% FUT:low_volume=23% SPOT:flow_weak=10% FUT:stale=10% FUT:flow_weak=7% SPOT:stale=4% FUT:score_low=3% FUT:counter_trend=2% SPOT:counter_trend=2% SPOT:score_low=2% market_weak_4h=1% market_single_venue_1h=1% single_venue_skip=1% market_cooldown_30m=1% market_single_venue_30m=1% market_weak_1h=0% sym_cap=0%
+2026-12-12 07:32:47,141 INFO [SIGNAL] ETHUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=10.75
+2026-12-12 07:55:13,086 INFO [DIAG] up=1.5h signals=1 alerts_today=7 eval=5351 err=0 spot=35 fut=30 oi=179 msgs=931386 watches=0 spot_live=True fut_live=True
+2026-12-12 07:55:13,086 INFO [DIAG] gates: SPOT:low_volume=30% FUT:low_volume=22% SPOT:flow_weak=12% FUT:stale=10% FUT:flow_weak=6% SPOT:stale=3% FUT:score_low=3% SPOT:score_low=3% SPOT:counter_trend=3% FUT:counter_trend=2% single_venue_skip=1% market_weak_4h=1% market_single_venue_1h=1% market_single_venue_30m=1% market_weak_30m=1% market_weak_1h=0% sym_cap=0% market_single_venue_4h=0% rearm_block=0%
+2026-12-12 08:03:32,004 WARNING [FUT] ws #1: ConnectionClosedError: no close frame received or sent
+2026-12-12 08:03:33,194 WARNING [FUT] ws #2: InvalidStatus: server rejected WebSocket connection: HTTP 502
+2026-12-12 08:03:35,358 WARNING [FUT] ws #3: InvalidStatus: server rejected WebSocket connection: HTTP 502
+2026-12-12 08:03:39,523 WARNING [FUT] ws #4: InvalidStatus: server rejected WebSocket connection: HTTP 502
+2026-12-12 08:03:47,710 WARNING [FUT] ws #5: InvalidStatus: server rejected WebSocket connection: HTTP 502
+2026-12-12 08:03:53,528 WARNING [HL] metaAndAssetCtxs failed: POST failed https://api.hyperliquid.xyz/info: 502, message='Bad Gateway', url='https://api.hyperliquid.xyz/info'
+2026-12-12 08:04:03,878 WARNING [FUT] ws #6: InvalidStatus: server rejected WebSocket connection: HTTP 502
+2026-12-12 08:04:30,051 WARNING [HL] metaAndAssetCtxs failed: POST failed https://api.hyperliquid.xyz/info: 502, message='Bad Gateway', url='https://api.hyperliquid.xyz/info'
+2026-12-12 08:04:36,132 WARNING [FUT] ws #7: InvalidStatus: server rejected WebSocket connection: HTTP 502
+2026-12-12 08:05:37,537 INFO [FUT] subscribed 60 feeds
+2026-12-12 08:25:13,831 INFO [DIAG] up=2.0h signals=1 alerts_today=7 eval=7130 err=0 spot=35 fut=30 oi=179 msgs=1271915 watches=0 spot_live=True fut_live=True
+2026-12-12 08:25:13,832 INFO [DIAG] gates: SPOT:low_volume=28% FUT:low_volume=22% SPOT:flow_weak=14% FUT:flow_weak=7% FUT:stale=7% SPOT:counter_trend=5% FUT:score_low=3% FUT:feed_down=3% SPOT:stale=3% SPOT:score_low=2% FUT:counter_trend=2% market_weak_4h=1% market_cooldown_30m=1% single_venue_skip=1% market_single_venue_1h=1% sym_cap=0% market_weak_1h=0% market_cooldown_1h=0% market_single_venue_30m=0% market_single_venue_4h=0% FUT:spread=0% SPOT:spread=0% market_weak_30m=0% market_sent_30m=0% market_sent_1h=0%
+2026-12-12 08:55:13,936 INFO [DIAG] up=2.5h signals=1 alerts_today=7 eval=8912 err=0 spot=35 fut=30 oi=179 msgs=1584445 watches=0 spot_live=True fut_live=True
+2026-12-12 08:55:13,936 INFO [DIAG] gates: SPOT:low_volume=31% FUT:low_volume=23% SPOT:flow_weak=12% FUT:stale=10% FUT:flow_weak=6% SPOT:counter_trend=4% SPOT:stale=3% FUT:score_low=2% single_venue_skip=2% SPOT:score_low=1% market_cooldown_1h=1% FUT:counter_trend=1% market_cooldown_30m=1% market_weak_4h=1% market_single_venue_4h=0% market_cooldown_4h=0% market_weak_30m=0% sym_cap=0% market_single_venue_30m=0% SPOT:spread=0% market_sent_30m=0% market_sent_1h=0% market_sent_4h=0%
+2026-12-12 09:10:35,258 INFO [SIGNAL] ETHUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=12.00
+2026-12-12 09:25:14,862 INFO [DIAG] up=3.0h signals=2 alerts_today=8 eval=10688 err=0 spot=35 fut=30 oi=179 msgs=1947062 watches=0 spot_live=True fut_live=True
+2026-12-12 09:25:14,863 INFO [DIAG] gates: SPOT:low_volume=29% FUT:low_volume=25% SPOT:flow_weak=13% FUT:stale=8% FUT:flow_weak=6% SPOT:counter_trend=5% SPOT:stale=3% FUT:score_low=2% SPOT:score_low=2% FUT:counter_trend=2% market_cooldown_4h=1% market_cooldown_1h=1% market_cooldown_30m=1% single_venue_skip=1% sym_cap=1% market_weak_30m=0% market_weak_4h=0% market_single_venue_30m=0% market_single_venue_1h=0% market_weak_1h=0% rearm_block=0% SPOT:spread=0% market_sent_30m=0%
+2026-12-12 09:32:02,909 INFO [SIGNAL] SOLUSDT SPOT+FUT SELL [FLOW] | venue=SPOT+FUT score=11.75
+2026-12-12 09:55:15,010 INFO [DIAG] up=3.5h signals=3 alerts_today=9 eval=12469 err=0 spot=35 fut=30 oi=179 msgs=2254949 watches=0 spot_live=True fut_live=True
+2026-12-12 09:55:15,010 INFO [DIAG] gates: SPOT:low_volume=30% FUT:low_volume=22% SPOT:flow_weak=12% FUT:stale=11% FUT:flow_weak=7% SPOT:counter_trend=6% SPOT:stale=3% FUT:counter_trend=2% FUT:score_low=2% SPOT:score_low=1% market_weak_4h=1% market_weak_1h=1% market_cooldown_30m=1% single_venue_skip=1% rearm_block=0% sym_cap=0% market_weak_30m=0% market_single_venue_1h=0% market_single_venue_30m=0% market_sent_30m=0%
+2026-12-12 10:25:15,561 INFO [DIAG] up=4.0h signals=3 alerts_today=9 eval=14251 err=0 spot=35 fut=30 oi=179 msgs=2555925 watches=0 spot_live=True fut_live=True
+2026-12-12 10:25:15,562 INFO [DIAG] gates: SPOT:low_volume=32% FUT:low_volume=21% SPOT:flow_weak=10% FUT:stale=10% FUT:flow_weak=7% SPOT:counter_trend=5% SPOT:stale=3% FUT:counter_trend=3% FUT:score_low=3% market_weak_4h=1% SPOT:score_low=1% single_venue_skip=1% market_cooldown_1h=1% market_cooldown_30m=1% market_weak_1h=0% market_single_venue_30m=0% market_weak_30m=0% market_single_venue_1h=0% sym_cap=0% market_sent_1h=0%
+2026-12-12 10:55:15,941 INFO [DIAG] up=4.5h signals=3 alerts_today=9 eval=16033 err=0 spot=35 fut=30 oi=179 msgs=2855414 watches=0 spot_live=True fut_live=True
+2026-12-12 10:55:15,941 INFO [DIAG] gates: SPOT:low_volume=32% FUT:low_volume=19% FUT:stale=11% SPOT:flow_weak=10% FUT:flow_weak=8% SPOT:counter_trend=4% FUT:score_low=4% SPOT:stale=4% FUT:counter_trend=3% market_weak_4h=1% market_weak_30m=1% SPOT:score_low=1% market_cooldown_1h=1% single_venue_skip=0% market_weak_1h=0% market_single_venue_30m=0% market_single_venue_1h=0%
+2026-12-12 11:02:30,313 WARNING [FUT] ws #1: ConnectionClosedOK: received 1000 (OK) Expired; then sent 1000 (OK) Expired
+2026-12-12 11:02:32,684 INFO [FUT] subscribed 60 feeds
+2026-12-12 11:25:16,285 INFO [DIAG] up=5.0h signals=3 alerts_today=9 eval=17813 err=0 spot=35 fut=30 oi=179 msgs=3169194 watches=0 spot_live=True fut_live=True
+2026-12-12 11:25:16,285 INFO [DIAG] gates: SPOT:low_volume=30% FUT:low_volume=20% SPOT:flow_weak=12% FUT:stale=9% FUT:flow_weak=8% SPOT:counter_trend=6% SPOT:stale=3% FUT:counter_trend=3% FUT:score_low=2% SPOT:score_low=2% market_weak_4h=1% single_venue_skip=1% market_single_venue_30m=1% market_weak_1h=1% market_single_venue_1h=1% market_weak_30m=1% market_single_venue_4h=0% FUT:feed_down=0%
+2026-12-12 11:55:06,599 INFO [ENGINE] stop requested (SIGINT)
+2026-12-12 11:55:11,602 INFO [ENGINE] shutdown complete | alerts_today=9
