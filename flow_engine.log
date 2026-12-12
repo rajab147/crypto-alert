@@ -1538,3 +1538,13 @@
 2026-12-12 11:25:16,285 INFO [DIAG] gates: SPOT:low_volume=30% FUT:low_volume=20% SPOT:flow_weak=12% FUT:stale=9% FUT:flow_weak=8% SPOT:counter_trend=6% SPOT:stale=3% FUT:counter_trend=3% FUT:score_low=2% SPOT:score_low=2% market_weak_4h=1% single_venue_skip=1% market_single_venue_30m=1% market_weak_1h=1% market_single_venue_1h=1% market_weak_30m=1% market_single_venue_4h=0% FUT:feed_down=0%
 2026-12-12 11:55:06,599 INFO [ENGINE] stop requested (SIGINT)
 2026-12-12 11:55:11,602 INFO [ENGINE] shutdown complete | alerts_today=9
+2026-12-12 15:56:24,911 INFO [UNIVERSE] 35 symbols (17 majors, 18 alts) from 52 candidates
+2026-12-12 15:56:24,912 INFO [UNIVERSE] majors skipped: DOT,APT,ETC,FIL,ATOM,OP,INJ,PAXG
+2026-12-12 15:56:25,115 INFO [STATE] too old (4.0h); fresh
+2026-12-12 15:56:26,173 INFO [BOOT] spot bootstrap 35/35 symbols | 15m avg fill 96%
+2026-12-12 15:56:26,173 INFO [BOOT] engine start | spot=35 fut=26 | windows=15m,30m,1h,4h | alert_budget=2800B | structure=1h/4h/1d independent
+2026-12-12 15:56:26,173 INFO [SPOT] connecting (35 symbols)
+2026-12-12 15:56:26,730 INFO [SPOT] WebSocket live
+2026-12-12 15:56:27,177 INFO [DIAG] up=0.0h signals=0 alerts_today=0 eval=1 err=0 spot=35 fut=26 oi=179 msgs=71 watches=0 spot_live=True fut_live=False
+2026-12-12 15:56:27,177 INFO [DIAG] gates: SPOT:stale=47% FUT:feed_down=41% SPOT:warmup=8% market_weak_30m=2% market_weak_1h=2% market_weak_4h=2%
+2026-12-12 15:56:27,466 INFO [FUT] subscribed 52 feeds
