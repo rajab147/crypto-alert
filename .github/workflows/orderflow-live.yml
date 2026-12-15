@@ -71,7 +71,7 @@ jobs:
           FE_TAPE_MAX: "12000"
           FE_PROF_BUCKET_SEC: "30"
           FE_BOOT_MINUTES: "180"
-          FE_ALERT_MAX_BYTES: "2800"
+          FE_ALERT_MAX_BYTES: "2000"
           FE_MAX_ALERTS_DAY: "200"
           FE_MAJOR_CAP_DAY: "3"
           FE_ALT_CAP_DAY: "2"
