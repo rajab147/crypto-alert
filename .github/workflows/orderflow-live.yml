@@ -86,7 +86,7 @@ jobs:
           FE_MARKET_MIN_BIAS: "8.0"
           FE_MARKET_MIN_FILL: "0.60"
           FE_MARKET_MIN_COINS: "6"
-          FE_MARKET_GAP_MIN: "45"
+          FE_MARKET_GAP_MIN: "30"
           FE_MARKET_TOP_N: "6"
           FE_MARKET_FUT_MULT: "0.35"
 
