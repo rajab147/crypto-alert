@@ -73,7 +73,7 @@ jobs:
           FE_BOOT_MINUTES: "240"
           FE_ALERT_MAX_BYTES: "1500"
           FE_MAX_ALERTS_DAY: "200"
-          FE_MAJOR_CAP_DAY: "3"
+          FE_MAJOR_CAP_DAY: "5"
           FE_ALT_CAP_DAY: "2"
           FE_TZ_OFFSET: "5"
           FE_TZ_LABEL: "PKT"
