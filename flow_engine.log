@@ -2607,3 +2607,58 @@
 2026-12-19 00:33:39,905 INFO [SIGNAL] BTCUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=13.00
 2026-12-19 00:33:54,816 INFO [ENGINE] stop requested (SIGINT)
 2026-12-19 00:33:59,820 INFO [ENGINE] shutdown complete | alerts_today=9
+2026-12-19 00:35:07,316 INFO [UNIVERSE] 35 symbols (20 majors, 15 alts) from 60 candidates
+2026-12-19 00:35:07,317 INFO [UNIVERSE] majors skipped: DOT,APT,ETC,ATOM,OP
+2026-12-19 00:35:07,565 INFO [STATE] restored state (age 1.1min, seen=287)
+2026-12-19 00:35:09,984 INFO [BOOT] spot bootstrap 35/35 symbols | 15m avg fill 94%
+2026-12-19 00:35:09,984 INFO [BOOT] engine start | spot=35 fut=29 | windows=15m,30m,1h,4h | alert_budget=1500B | structure=1h/4h/1d independent
+2026-12-19 00:35:09,984 INFO [SPOT] connecting (35 symbols)
+2026-12-19 00:35:10,610 INFO [SPOT] WebSocket live
+2026-12-19 00:35:10,988 INFO [DIAG] up=0.0h signals=0 alerts_today=9 eval=1 err=0 spot=35 fut=29 oi=178 msgs=230 watches=0 spot_live=True fut_live=False
+2026-12-19 00:35:10,988 INFO [DIAG] gates: FUT:feed_down=45% SPOT:stale=31% SPOT:warmup=23% market_global_cooldown=2%
+2026-12-19 00:35:11,375 INFO [FUT] subscribed 58 feeds
+2026-12-19 01:01:03,958 INFO [SIGNAL] ETHUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=13.00
+2026-12-19 01:05:11,049 INFO [DIAG] up=0.5h signals=1 alerts_today=10 eval=1784 err=0 spot=35 fut=29 oi=178 msgs=522071 watches=0 spot_live=True fut_live=True
+2026-12-19 01:05:11,050 INFO [DIAG] gates: SPOT:flow_weak=20% SPOT:low_volume=20% FUT:underfill=18% SPOT:counter_trend=16% FUT:low_volume=8% FUT:flow_weak=5% FUT:counter_trend=4% FUT:stale=3% SPOT:score_low=2% FUT:score_low=1% market_global_cooldown=1% single_venue_skip=1% SPOT:stale=1% SPOT:warmup=0% FUT:warmup=0% rearm_block=0% cooldown=0% struct_1h_internal_skip=0% market_spot_fallback_15m=0% market_15m_no_htf=0% market_spot_fallback_30m=0% market_sent_30m=0%
+2026-12-19 01:29:29,010 INFO [SIGNAL] ZECUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=11.00
+2026-12-19 01:33:41,800 INFO [SIGNAL] BTCUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=11.50
+2026-12-19 01:35:11,574 INFO [DIAG] up=1.0h signals=3 alerts_today=12 eval=3559 err=0 spot=35 fut=29 oi=178 msgs=1045303 watches=0 spot_live=True fut_live=True
+2026-12-19 01:35:11,574 INFO [DIAG] gates: SPOT:low_volume=21% FUT:low_volume=17% SPOT:flow_weak=15% SPOT:counter_trend=14% FUT:flow_weak=11% FUT:counter_trend=10% FUT:score_low=3% FUT:stale=3% single_venue_skip=1% SPOT:stale=1% market_single_venue_1h=1% market_single_venue_4h=1% SPOT:score_low=1% market_weak_15m=1% market_single_venue_30m=0% market_weak_30m=0% market_global_cooldown=0% cooldown=0% market_single_venue_15m=0% rearm_block=0% market_sent_30m=0%
+2026-12-19 01:41:33,214 INFO [SIGNAL] HYPEUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=10.25
+2026-12-19 01:48:16,031 INFO [SIGNAL] SOLUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=12.00
+2026-12-19 02:05:12,125 INFO [DIAG] up=1.5h signals=5 alerts_today=14 eval=5330 err=0 spot=35 fut=29 oi=178 msgs=1624220 watches=0 spot_live=True fut_live=True
+2026-12-19 02:05:12,125 INFO [DIAG] gates: SPOT:flow_weak=18% SPOT:low_volume=17% SPOT:counter_trend=17% FUT:low_volume=13% FUT:flow_weak=13% FUT:counter_trend=12% FUT:score_low=3% FUT:stale=3% market_global_cooldown=1% SPOT:score_low=1% single_venue_skip=1% SPOT:stale=0% rearm_block=0% cooldown=0% market_weak_15m=0% market_sent_30m=0%
+2026-12-19 02:25:44,731 INFO [SIGNAL] ETHUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=12.00
+2026-12-19 02:35:12,795 INFO [DIAG] up=2.0h signals=6 alerts_today=15 eval=7110 err=0 spot=35 fut=29 oi=178 msgs=2066069 watches=0 spot_live=True fut_live=True
+2026-12-19 02:35:12,795 INFO [DIAG] gates: SPOT:low_volume=20% SPOT:flow_weak=16% SPOT:counter_trend=15% FUT:low_volume=14% FUT:counter_trend=12% FUT:flow_weak=12% FUT:stale=4% FUT:score_low=2% market_global_cooldown=1% SPOT:score_low=1% single_venue_skip=1% SPOT:stale=0% market_weak_30m=0% market_weak_1h=0% market_single_venue_4h=0% market_single_venue_15m=0% market_weak_15m=0% rearm_block=0% cooldown=0%
+2026-12-19 03:05:12,932 INFO [DIAG] up=2.5h signals=6 alerts_today=15 eval=8892 err=0 spot=35 fut=29 oi=178 msgs=2492699 watches=0 spot_live=True fut_live=True
+2026-12-19 03:05:12,932 INFO [DIAG] gates: SPOT:low_volume=22% SPOT:flow_weak=15% FUT:low_volume=15% SPOT:counter_trend=14% FUT:counter_trend=12% FUT:flow_weak=12% FUT:stale=5% FUT:score_low=1% market_global_cooldown=1% SPOT:stale=1% SPOT:score_low=1% single_venue_skip=0% market_weak_1h=0% market_single_venue_4h=0% market_weak_30m=0% market_weak_15m=0% market_single_venue_15m=0% market_single_venue_30m=0% cooldown=0% market_sent_30m=0%
+2026-12-19 03:32:06,072 INFO [SIGNAL] BTCUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=11.25
+2026-12-19 03:35:13,194 INFO [DIAG] up=3.0h signals=7 alerts_today=16 eval=10672 err=0 spot=35 fut=29 oi=178 msgs=2877910 watches=0 spot_live=True fut_live=True
+2026-12-19 03:35:13,194 INFO [DIAG] gates: SPOT:low_volume=22% FUT:low_volume=17% SPOT:flow_weak=16% SPOT:counter_trend=15% FUT:counter_trend=10% FUT:flow_weak=10% FUT:stale=4% FUT:score_low=1% SPOT:stale=1% market_global_cooldown=1% SPOT:score_low=0% single_venue_skip=0% rearm_block=0% market_single_venue_15m=0% market_single_venue_30m=0% market_sent_1h=0%
+2026-12-19 03:36:43,028 WARNING [FUT] ws #1: ConnectionClosedOK: received 1000 (OK) Expired; then sent 1000 (OK) Expired
+2026-12-19 03:36:45,458 INFO [FUT] subscribed 58 feeds
+2026-12-19 04:00:08,088 INFO [SMC] SOLUSDT 4h INTERNAL CHOCH BULLISH level 57.72 disp 2.64x regime RANGE_FORMING | EMA25 bullish
+2026-12-19 04:00:08,254 INFO [STRUCT] SOLUSDT 4 HOUR CHOCH BUY [30m+1h FLOW] | level=57.72
+2026-12-19 04:00:09,332 INFO [SMC] ADAUSDT 4h SWING CHOCH BULLISH level 0.1321 disp 2.05x regime RANGE_FORMING | EMA25 bullish
+2026-12-19 04:00:09,375 INFO [SMC] DOGEUSDT 4h SWING CHOCH BULLISH level 0.04908 disp 2.32x regime TRENDING | EMA25 bullish
+2026-12-19 04:00:09,982 INFO [SMC] LTCUSDT 4h INTERNAL CHOCH BULLISH level 41.75 disp 2.11x regime TRENDING | EMA25 bullish
+2026-12-19 04:00:10,128 INFO [SMC] BCHUSDT 1h SWING CHOCH BULLISH level 185.9 disp 0.96x regime TRENDING | EMA25 bullish
+2026-12-19 04:00:10,270 INFO [STRUCT] LTCUSDT 4 HOUR CHOCH BUY [30m+1h FLOW] | level=41.75
+2026-12-19 04:00:10,318 INFO [SMC] BCHUSDT 4h SWING CHOCH BULLISH level 184.9 disp 3.24x regime RANGE_FORMING | EMA25 bullish
+2026-12-19 04:05:13,327 INFO [DIAG] up=3.5h signals=9 alerts_today=18 eval=12451 err=0 spot=35 fut=29 oi=178 msgs=3238957 watches=4 spot_live=True fut_live=True
+2026-12-19 04:05:13,327 INFO [DIAG] gates: SPOT:low_volume=22% FUT:low_volume=17% SPOT:flow_weak=15% SPOT:counter_trend=14% FUT:counter_trend=10% FUT:flow_weak=10% FUT:stale=5% FUT:score_low=3% market_global_cooldown=1% SPOT:stale=1% SPOT:score_low=1% single_venue_skip=1% FUT:feed_down=0% market_weak_15m=0% market_single_venue_30m=0% market_single_venue_1h=0% market_single_venue_4h=0% rearm_block=0% spot_fallback_fut_down=0% market_sent_1h=0%
+2026-12-19 04:35:13,580 INFO [DIAG] up=4.0h signals=9 alerts_today=18 eval=14228 err=0 spot=35 fut=29 oi=178 msgs=3598609 watches=4 spot_live=True fut_live=True
+2026-12-19 04:35:13,580 INFO [DIAG] gates: SPOT:low_volume=22% FUT:low_volume=16% SPOT:flow_weak=15% SPOT:counter_trend=13% FUT:counter_trend=10% FUT:flow_weak=10% FUT:stale=6% FUT:score_low=2% SPOT:stale=1% single_venue_skip=1% market_global_cooldown=1% SPOT:score_low=1% market_single_venue_30m=0% market_single_venue_4h=0% market_weak_1h=0% market_weak_15m=0% cooldown=0% market_single_venue_15m=0% market_single_venue_1h=0% market_sent_30m=0%
+2026-12-19 04:47:30,434 INFO [STRUCT] ADAUSDT 4 HOUR CHOCH BUY [30m+1h FLOW] | level=0.1321
+2026-12-19 05:00:04,243 INFO [SIGNAL] TAOUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=10.50
+2026-12-19 05:05:14,193 INFO [DIAG] up=4.5h signals=11 alerts_today=20 eval=16011 err=0 spot=35 fut=29 oi=178 msgs=3949783 watches=3 spot_live=True fut_live=True
+2026-12-19 05:05:14,193 INFO [DIAG] gates: SPOT:low_volume=22% SPOT:flow_weak=15% FUT:low_volume=15% SPOT:counter_trend=13% FUT:counter_trend=11% FUT:flow_weak=11% FUT:stale=6% SPOT:stale=1% SPOT:score_low=1% market_weak_1h=1% market_weak_4h=1% market_weak_15m=1% market_weak_30m=1% FUT:score_low=1% single_venue_skip=1% market_global_cooldown=0% market_single_venue_30m=0% rearm_block=0% market_single_venue_15m=0%
+2026-12-19 05:18:42,950 INFO [SIGNAL] BTCUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=10.00
+2026-12-19 05:35:14,646 INFO [DIAG] up=5.0h signals=12 alerts_today=21 eval=17789 err=0 spot=35 fut=29 oi=178 msgs=4332431 watches=3 spot_live=True fut_live=True
+2026-12-19 05:35:14,646 INFO [DIAG] gates: SPOT:low_volume=21% FUT:low_volume=16% SPOT:flow_weak=15% SPOT:counter_trend=14% FUT:counter_trend=9% FUT:flow_weak=9% FUT:stale=6% FUT:score_low=2% SPOT:score_low=2% SPOT:stale=2% single_venue_skip=1% market_weak_1h=1% market_weak_4h=1% market_weak_30m=1% market_global_cooldown=1% rearm_block=0% market_single_venue_15m=0% market_weak_15m=0% market_15m_no_htf=0% market_single_venue_30m=0% market_sent_30m=0%
+2026-12-19 05:36:13,463 INFO [SIGNAL] SOLUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=12.00
+2026-12-19 05:45:28,518 INFO [STRUCT] DOGEUSDT 4 HOUR CHOCH BUY [30m+1h FLOW] | level=0.04908
+2026-12-19 05:55:07,162 INFO [SIGNAL] ZECUSDT SPOT+FUT BUY [FLOW] | venue=SPOT+FUT score=11.00
+2026-12-19 06:05:05,720 INFO [ENGINE] stop requested (SIGINT)
+2026-12-19 06:05:10,727 INFO [ENGINE] shutdown complete | alerts_today=24
