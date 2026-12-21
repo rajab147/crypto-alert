@@ -63,7 +63,10 @@ jobs:
           FE_MAX_ALERTS_DAY: "30"
           FE_MAJOR_CAP_DAY: "2"
           FE_ALT_CAP_DAY: "1"
-          FE_STRUCT_GAP_MIN: "30"
+          FE_WMR_ENABLED: "1"
+          FE_WMR_3TF_GAP_MIN: "90"
+          FE_WMR_4H_GAP_MIN: "180"
+          FE_WMR_GLOBAL_GAP_MIN: "15"
           FE_TZ_OFFSET: "5"
           FE_TZ_LABEL: PKT
           FE_OI_POLL_SEC: "30"
