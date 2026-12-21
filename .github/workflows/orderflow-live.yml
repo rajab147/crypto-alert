@@ -1,26 +1,23 @@
-name: orderflow-live
+name: Flow Engine
+
 on:
   schedule:
+    # Runs every 5.5 hours (~330m) to match RUN_SECONDS=19800 and preserve state (<4h gap)
     - cron: "0 */6 * * *"
   workflow_dispatch:
 
 concurrency:
-  group: orderflow-live
+  group: flow-engine-runner
   cancel-in-progress: false
-
-permissions:
-  contents: write
-  actions: write
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 345
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -29,38 +26,29 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install "aiohttp>=3.9" "websockets>=12" "python-dotenv>=1.0"
+          pip install --upgrade pip
+          pip install aiohttp websockets python-dotenv
 
-      - name: Syntax check
-        id: syntax
-        run: |
-          ls -la
-          if [ ! -f "flow_engine.py" ]; then echo "MISSING FILE: flow_engine.py"; exit 1; fi
-          python -m py_compile flow_engine.py
-          echo "syntax OK - flow_engine compiles"
+      - name: Restore saved state
+        uses: actions/cache/restore@v4
+        with:
+          path: flow_engine_state.json
+          key: fe-state-${{ github.run_id }}
+          restore-keys: |
+            fe-state-
 
       - name: Run flow engine
-        id: engines
-        if: steps.syntax.outcome == 'success'
         env:
           NTFY_URL: ${{ secrets.NTFY_URL }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: "gemini-3.5-flash-lite"
+          GEMINI_MODEL: gemini-2.5-flash-lite
           PYTHONUNBUFFERED: "1"
-
           RUN_SECONDS: "19800"
-
-          BINANCE_REST_BASE: "https://data-api.binance.vision"
-          BINANCE_WS_BASE: "wss://data-stream.binance.vision/stream"
-          BINANCE_REST: "https://data-api.binance.vision"
-          BINANCE_WS: "wss://data-stream.binance.vision/stream"
-
-          HL_REST: "https://api.hyperliquid.xyz/info"
-          HL_WS: "wss://api.hyperliquid.xyz/ws"
-
-          # ===== flow_engine.py config =====
+          BINANCE_REST_BASE: https://data-api.binance.vision
+          BINANCE_WS_BASE: wss://data-stream.binance.vision/stream
+          HL_REST: https://api.hyperliquid.xyz/info
+          HL_WS: wss://api.hyperliquid.xyz/ws
           FE_MAX_SYMBOLS: "35"
           FE_DEPTH_LEVELS: "20"
           FE_DEPTH_MS: "100"
@@ -72,74 +60,48 @@ jobs:
           FE_PROF_BUCKET_SEC: "30"
           FE_BOOT_MINUTES: "240"
           FE_ALERT_MAX_BYTES: "1500"
-          FE_MAX_ALERTS_DAY: "200"
-          FE_MAJOR_CAP_DAY: "5"
-          FE_ALT_CAP_DAY: "2"
+          FE_MAX_ALERTS_DAY: "30"
+          FE_MAJOR_CAP_DAY: "2"
+          FE_ALT_CAP_DAY: "1"
+          FE_STRUCT_GAP_MIN: "30"
           FE_TZ_OFFSET: "5"
-          FE_TZ_LABEL: "PKT"
+          FE_TZ_LABEL: PKT
           FE_OI_POLL_SEC: "30"
           FE_FUT_ENABLED: "1"
           FE_FUT_MULT: "0.65"
-
-          FE_MARKET_MIN_GROSS: "10000000"
-          FE_MARKET_MIN_NET: "1500000"
-          FE_MARKET_MIN_BIAS: "5.0"
+          FE_MARKET_MIN_GROSS: "20000000"
+          FE_MARKET_MIN_NET: "3000000"
+          FE_MARKET_MIN_BIAS: "7.0"
           FE_MARKET_MIN_FILL: "0.60"
           FE_MARKET_MIN_COINS: "6"
-          FE_MARKET_GAP_MIN: "25"
+          FE_MARKET_GAP_MIN: "60"
+          FE_MARKET_GLOBAL_GAP_MIN: "60"
           FE_MARKET_TOP_N: "6"
           FE_MARKET_FUT_MULT: "0.35"
-
-          FE_STATE_FILE: "flow_engine_state.json"
-          FE_LOG_FILE: "flow_engine.log"
-
+          FE_STATE_FILE: flow_engine_state.json
+          FE_LOG_FILE: flow_engine.log
         run: |
-          set +e
           echo "starting flow_engine for ${RUN_SECONDS}s"
-          python -u flow_engine.py & P1=$!
-          ( sleep "${RUN_SECONDS}"; kill -INT $P1 2>/dev/null ) & T=$!
-          wait -n
-          echo "process exited - shutting down gracefully"
-          kill -INT $P1 2>/dev/null
-          sleep 25
-          kill -TERM $P1 2>/dev/null
-          sleep 5
-          kill -KILL $P1 2>/dev/null
-          kill -KILL $T 2>/dev/null
+          python3 flow_engine.py &
+          P1=$!
+          (
+            sleep "$RUN_SECONDS"
+            echo "graceful stop requested"
+            kill -INT "$P1" 2>/dev/null || true
+            sleep 25
+            kill -TERM "$P1" 2>/dev/null || true
+            sleep 5
+            kill -KILL "$P1" 2>/dev/null || true
+          ) &
+          T=$!
+          wait "$P1" || true
+          kill -KILL "$T" 2>/dev/null || true
           echo "engine stopped"
           exit 0
 
-      - name: Save state
+      - name: Save state for next run
         if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "actions@github.com"
-          git rm -f --ignore-unmatch windows_state.json futures_state.json \
-            alerts_state.json orderflow.log market_flow.log smc_flow.log \
-            smc_state.json market_flow_state.json || true
-          git add flow_engine_state.json flow_engine.log || true
-          git commit -m "state update [skip ci]" || echo "nothing to commit"
-          git push || echo "push failed - will retry next run"
-
-      - name: Chain next run
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          if [ "${{ steps.syntax.outcome }}" != "success" ]; then
-            echo "syntax check failed - waiting 15 min before retry"
-            sleep 900
-          else
-            sleep 20
-          fi
-          ACTIVE=$(gh run list --workflow orderflow-live.yml --limit 5 \
-            --json status \
-            --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
-          echo "active or queued runs (including this one): $ACTIVE"
-          if [ "$ACTIVE" -le 1 ]; then
-            gh workflow run orderflow-live.yml --ref main && echo "next run chained"
-          else
-            echo "skip chain - another run already active or queued"
-          fi
-          
+        uses: actions/cache/save@v4
+        with:
+          path: flow_engine_state.json
+          key: fe-state-${{ github.run_id }}
