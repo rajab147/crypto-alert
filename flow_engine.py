@@ -10,7 +10,7 @@ flow_engine.py (v7.0)
    - Combined 15m + 30m + 1h alert (all three aligned + divergence/absorption)
    - Separate 4h alert (longer cooldown, zero minor buy/sell noise)
    - Clear Urdu local analysis explaining Whale, Mid (TWAP), and Retail behavior
-2. MARKET FLOW + HTF SPOT (1h / 4h / 1d / 3d) preserved completely untouched.
+2. MARKET FLOW (old logic: BUY / SELL / کوئی ٹریڈ نہیں + 15m+30m+1h alignment + lean); HTF SPOT removed.
 """
 from __future__ import annotations
 
@@ -1160,9 +1160,6 @@ class Engine:
         self._market_score = 0.0
         self._last_long_trap_ts = 0.0
         self._last_4h_snap: dict[str, tuple[float, float, float]] = {}
-        self.htf_spot: dict[str, dict[str, tuple[float, float, float]]] = {}
-        self.htf_market: dict[str, tuple[float, float, float]] = {}
-        self._htf_ts: float = 0.0
         self._last_diag = 0.0
         self._last_wmr: dict[str, float] = {}
         self._last_wmr_global: float = 0.0
@@ -1479,96 +1476,6 @@ class Engine:
         while not self.stop.is_set():
             await self.hl_meta()
             if await self.sleep_or_stop(OI_POLL_SEC):
-                return
-
-    # -------- Higher-Timeframe SPOT Order Flow (1h / 4h / 1d / 3d from REST klines) --------
-    async def fetch_htf_spot(self) -> None:
-        if not self.spot:
-            return
-        now_ms = int(time.time() * 1000)
-        sem = asyncio.Semaphore(5)
-        per_sym: dict[str, dict[str, tuple[float, float, float]]] = {}
-        agg: dict[str, list[float]] = {
-            "1h": [0.0, 0.0], "4h": [0.0, 0.0], "1d": [0.0, 0.0], "3d": [0.0, 0.0]
-        }
-
-        async def one(sym: str) -> None:
-            async with sem:
-                out_sym: dict[str, tuple[float, float, float]] = {}
-                try:
-                    # 1h & 4h from last 5 closed/live 1h candles
-                    r1h = await get_json(
-                        self.sess(),
-                        f"{REST}/api/v3/klines?symbol={sym}&interval=1h&limit=5", 2)
-                    if isinstance(r1h, list) and r1h:
-                        # Use completed candles + live current candle for up-to-date flow
-                        for tag, count in (("1h", 1), ("4h", 4)):
-                            chunk = r1h[-count:]
-                            vol = sum(float(x[7]) for x in chunk)
-                            tb = sum(float(x[10]) for x in chunk)
-                            net = (2.0 * tb) - vol
-                            cvd = (net / vol * 100.0) if vol > 0 else 0.0
-                            out_sym[tag] = (net, vol, cvd)
-                    # 1d & 3d from last 4 daily candles
-                    r1d = await get_json(
-                        self.sess(),
-                        f"{REST}/api/v3/klines?symbol={sym}&interval=1d&limit=4", 2)
-                    if isinstance(r1d, list) and r1d:
-                        for tag, count in (("1d", 1), ("3d", 3)):
-                            chunk = r1d[-count:]
-                            vol = sum(float(x[7]) for x in chunk)
-                            tb = sum(float(x[10]) for x in chunk)
-                            net = (2.0 * tb) - vol
-                            cvd = (net / vol * 100.0) if vol > 0 else 0.0
-                            out_sym[tag] = (net, vol, cvd)
-                except asyncio.CancelledError:
-                    raise
-                except Exception as exc:
-                    log.debug("[HTF-SPOT] %s: %s", sym, exc)
-                    return
-                if out_sym:
-                    per_sym[sym] = out_sym
-
-        await asyncio.gather(*(one(sym) for sym in list(self.spot.keys())))
-        for sym, dmap in per_sym.items():
-            self.htf_spot[sym] = dmap
-            for tag, (net, vol, _cvd) in dmap.items():
-                if tag in agg:
-                    agg[tag][0] += net
-                    agg[tag][1] += vol
-        if per_sym:
-            for tag, (net, vol) in agg.items():
-                cvd = (net / vol * 100.0) if vol > 0 else 0.0
-                self.htf_market[tag] = (net, vol, cvd)
-            self._htf_ts = time.time()
-            log.info(
-                "[HTF-SPOT] updated %d syms | 1h %s (%.1f%%) | 4h %s (%.1f%%) | "
-                "1d %s (%.1f%%) | 3d %s (%.1f%%)",
-                len(per_sym),
-                money(self.htf_market["1h"][0]), self.htf_market["1h"][2],
-                money(self.htf_market["4h"][0]), self.htf_market["4h"][2],
-                money(self.htf_market["1d"][0]), self.htf_market["1d"][2],
-                money(self.htf_market["3d"][0]), self.htf_market["3d"][2],
-            )
-
-    def htf_summary_line(self) -> str:
-        if not self.htf_market:
-            return "HTF SPOT: loading..."
-        parts = []
-        for tag in ("1h", "4h", "1d", "3d"):
-            net, _vol, cvd = self.htf_market.get(tag, (0.0, 0.0, 0.0))
-            parts.append(f"{tag} {money(net)} ({cvd:+.1f}%)")
-        return "HTF SPOT: " + " | ".join(parts)
-
-    async def htf_spot_loop(self) -> None:
-        while not self.stop.is_set():
-            try:
-                await self.fetch_htf_spot()
-            except asyncio.CancelledError:
-                raise
-            except Exception as exc:
-                log.debug("[HTF-SPOT] loop error: %s", exc)
-            if await self.sleep_or_stop(300.0):
                 return
 
     # -------- bootstrap / backfill --------
@@ -2345,20 +2252,21 @@ class Engine:
         w_txt = f"Whale {_act(w_net)}"
         m_txt = f"Mid/TWAP {_act(m_net)}"
         r_txt = f"Retail {_act(r_net)}"
+        mid_opposes = (m_net < 0) if side == "BUY" else (m_net > 0)
         if side == "SELL":
-            if div_ok and abs_ok:
-                verdict = "فیصلہ: SELL دباؤ (Whale بمقابلہ Retail + Absorption)"
-            elif div_ok:
-                verdict = "فیصلہ: SELL دباؤ (Whale بیچ رہے ہیں، Retail خرید رہا ہے)"
+            if div_ok and not mid_opposes:
+                verdict = "لوکل فیصلہ: SELL کرنا چاہیے (Whale بیچ رہے ہیں، Retail خرید رہا ہے)"
+            elif div_ok and abs_ok:
+                verdict = "لوکل فیصلہ: SELL کرنا چاہیے (Absorption + Whale بمقابلہ Retail)"
             else:
-                verdict = "فیصلہ: SELL Absorption (بڑی فروخت قیمت روکے ہوئے ہے)"
+                verdict = "لوکل فیصلہ: کوئی ٹریڈ نہیں (انتظار کریں — Mid/TWAP یا تصدیق کمزور)"
         else:
-            if div_ok and abs_ok:
-                verdict = "فیصلہ: BUY دباؤ (Whale بمقابلہ Retail + Absorption)"
-            elif div_ok:
-                verdict = "فیصلہ: BUY دباؤ (Whale خرید رہے ہیں، Retail بیچ رہا ہے)"
+            if div_ok and not mid_opposes:
+                verdict = "لوکل فیصلہ: BUY کرنا چاہیے (Whale خرید رہے ہیں، Retail بیچ رہا ہے)"
+            elif div_ok and abs_ok:
+                verdict = "لوکل فیصلہ: BUY کرنا چاہیے (Absorption + Whale بمقابلہ Retail)"
             else:
-                verdict = "فیصلہ: BUY Absorption (بڑی خریداری سپورٹ سنبھالے ہوئے ہے)"
+                verdict = "لوکل فیصلہ: کوئی ٹریڈ نہیں (انتظار کریں — Mid/TWAP یا تصدیق کمزور)"
         analysis = f"لوکل تجزیہ: {w_txt} | {m_txt} | {r_txt}"
         return verdict, analysis
 
@@ -2448,7 +2356,6 @@ class Engine:
                             f"15m: W {money(e15['w'])} | M {money(e15['m'])} | R {money(e15['r'])} | {e15['mv']:+.2f}%",
                             f"30m: W {money(e30['w'])} | M {money(e30['m'])} | R {money(e30['r'])} | {e30['mv']:+.2f}%",
                             f"1h:  W {money(e1h['w'])} | M {money(e1h['m'])} | R {money(e1h['r'])} | {e1h['mv']:+.2f}%",
-                            self.htf_summary_line(),
                             f"Tiers: {cuts_txt} | {TZ_LBL} {pkt_hm} | Today {self.alerts_today + 1}",
                         ]
                         self._last_wmr[k3] = now
@@ -2475,7 +2382,6 @@ class Engine:
                         verdict,
                         analysis,
                         f"4h: W {money(e4['w'])} | M {money(e4['m'])} | R {money(e4['r'])} | {e4['mv']:+.2f}%",
-                        self.htf_summary_line(),
                         f"Tiers: {cuts_txt} | {TZ_LBL} {pkt_hm} | Today {self.alerts_today + 1}",
                     ]
                     self._last_wmr[k4] = now
@@ -3333,27 +3239,32 @@ class Engine:
             local_txt = self.local_analyze_market(side, win, score, all_stats, s, p, now)
             local_lines = [ln.strip() for ln in local_txt.splitlines() if ln.strip()]
             head_line = local_lines[0] if local_lines else f"فیصلہ: {side}"
-            # Suppress noisy WAIT alerts from phone notifications (log only)
-            if head_line.startswith("فیصلہ: WAIT"):
-                self.count(f"market_muted_wait_{win}")
-                wk = f"{win}|{side}"
-                if now - self._last_muted_wait_log.get(wk, 0.0) >= 60.0:
-                    self._last_muted_wait_log[wk] = now
-                    log.info("[MARKET-MUTED-WAIT] %s %s score=%.1f | %s", win, side, score, head_line)
-                continue
-
             lean_line = local_lines[1] if len(local_lines) > 1 else ""
             focus_line = next((ln for ln in local_lines if ln.startswith("Focus Coins")), "")
             s15m, f15m = all_stats["15m"]
+            s30m, f30m = all_stats["30m"]
             s1hm, f1hm = all_stats["1h"]
             s4hm, f4hm = all_stats["4h"]
             pkt_hm = datetime.fromtimestamp(now + TZ_OFF * 3600.0, timezone.utc).strftime("%H:%M")
 
+            # Clear 15m + 30m + 1h alignment tag for local analysis
+            a15 = 1 if (s15m["net"] > 0 and f15m["net"] > 0) else (-1 if (s15m["net"] < 0 and f15m["net"] < 0) else 0)
+            a30 = 1 if (s30m["net"] > 0 and f30m["net"] > 0) else (-1 if (s30m["net"] < 0 and f30m["net"] < 0) else 0)
+            a1h = 1 if (s1hm["net"] > 0 and f1hm["net"] > 0) else (-1 if (s1hm["net"] < 0 and f1hm["net"] < 0) else 0)
+            if a15 == a30 == a1h == 1:
+                align3_txt = "15m+30m+1h: سب BUY ایک طرف"
+            elif a15 == a30 == a1h == -1:
+                align3_txt = "15m+30m+1h: سب SELL ایک طرف"
+            else:
+                align3_txt = "15m+30m+1h: ملا جلا"
+
+            if head_line.startswith("فیصلہ: WAIT"):
+                head_line = head_line.replace("فیصلہ: WAIT", "فیصلہ: کوئی ٹریڈ نہیں (WAIT)", 1)
+
             lines = [
                 f"{venue} {side} {win} | Score {score:.1f} | Bias {bias:.1f}% | {TZ_LBL} {pkt_hm}",
                 f"{head_line} | {lean_line}",
-                self.htf_summary_line(),
-                f"Live SPOT/FUT: 15m {money(s15m['net'])}/{money(f15m['net'])} | 1h {money(s1hm['net'])}/{money(f1hm['net'])} | 4h {money(s4hm['net'])}/{money(f4hm['net'])}",
+                f"{align3_txt} | Live S/F: 15m {money(s15m['net'])}/{money(f15m['net'])} | 30m {money(s30m['net'])}/{money(f30m['net'])} | 1h {money(s1hm['net'])}/{money(f1hm['net'])} | 4h {money(s4hm['net'])}/{money(f4hm['net'])}",
                 f"{win} Whales: SPOT {money(s['whale'])} | FUT {money(p['whale'])} | {focus_line}",
             ]
             for psym in ("BTCUSDT", "ETHUSDT"):
@@ -3381,7 +3292,7 @@ class Engine:
                         oi_part = f"Normal ({oi_15:+.2f}%)"
                 lines.append(f"{w_part} | {oi_part}")
 
-            is_real_flip = bool(is_flip and not head_line.startswith("فیصلہ: WAIT"))
+            is_real_flip = bool(is_flip and not head_line.startswith("فیصلہ: کوئی ٹریڈ نہیں"))
             title = f"MARKET FLOW FLIP {side} {win}" if is_real_flip else f"MARKET FLOW {side} {win}"
             tags = "green_circle" if side == "BUY" else "red_circle"
             ok = await self.ntfy.send_full(title, lines, "high", tags)
@@ -3496,13 +3407,12 @@ class Engine:
                 self.fut[sym] = VenueState(sym, base, "FUT", tick)
         await asyncio.to_thread(self.load_state)
         await self.bootstrap_spot()
-        await self.fetch_htf_spot()
-        log.info("[BOOT] engine start v7.0 | spot=%d fut=%d | windows=15m,30m,1h,4h | "
-                 "CHoCH/EMA25=REMOVED | WMR=SPOT-only (15m+30m+1h + 4h)",
+        log.info("[BOOT] engine start v7.1 | spot=%d fut=%d | windows=15m,30m,1h,4h | "
+                 "CHoCH/EMA25=REMOVED | HTF-SPOT=REMOVED | WMR=SPOT-only (15m+30m+1h + 4h)",
                  len(self.spot), len(self.fut))
         tasks = [asyncio.create_task(c) for c in (
             self.spot_ws(symbols), self.fut_ws(), self.oi_loop(),
-            self.eval_loop(), self.daily_loop(), self.save_loop(), self.htf_spot_loop())]
+            self.eval_loop(), self.daily_loop(), self.save_loop())]
         await self.stop.wait()
         for t in tasks:
             t.cancel()
