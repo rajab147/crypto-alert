@@ -1893,7 +1893,7 @@ class Engine:
         else:
             share = w.buy / w.vol if w.vol > 0 else 0.0
             ok = (share >= float(th["absorb_share"])
-                  and move <= float(th["absorb_move_max"])
+                  and move >= -float(th["absorb_move_max"])
                   and obi >= float(th["absorb_obi"]))
             info = {"type": "bearish absorption", "buy_share": share * 100.0,
                     "move_pct": move, "obi": obi}
