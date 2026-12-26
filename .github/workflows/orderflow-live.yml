@@ -60,7 +60,7 @@ jobs:
           FE_PROF_BUCKET_SEC: "30"
           FE_BOOT_MINUTES: "240"
           FE_ALERT_MAX_BYTES: "1500"
-          FE_MAX_ALERTS_DAY: "30"
+          FE_MAX_ALERTS_DAY: "100"
           FE_MAJOR_CAP_DAY: "2"
           FE_ALT_CAP_DAY: "1"
           FE_WMR_ENABLED: "1"
