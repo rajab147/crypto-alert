@@ -77,6 +77,7 @@ jobs:
           FE_MARKET_MIN_BIAS: "5.5"
           FE_MARKET_MIN_FILL: "0.60"
           FE_MARKET_MIN_COINS: "6"
+          FE_MARKET_MIN_BREADTH: "0.52"
           FE_MARKET_GAP_MIN: "45"
           FE_MARKET_GLOBAL_GAP_MIN: "30"
           FE_MARKET_TOP_N: "6"
