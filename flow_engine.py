@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-flow_engine.py (v8.0)
+flow_engine.py (v8.2)
 1. Binance Spot-Only Whale / Mid / Retail + Absorption Engine (CHoCH & EMA25 removed):
    - Fixed per-tier USD trade-size cutoffs on Binance Spot only:
        * BTC / ETH: Retail < $10K | Mid $10K-$100K | Whale >= $100K
@@ -86,14 +86,19 @@ WMR_MEGA_MAJORS = {"BTC", "ETH"}
 WMR_LARGE_MAJORS = {"SOL", "BNB", "XRP", "DOGE"}
 
 
-def spot_wmr_cuts(base: str) -> tuple[float, float]:
-    """Fixed USD trade-size cutoffs (mid_cut, whale_cut) for Binance Spot."""
+def spot_wmr_cuts(base: str, avg_trade: float = 0.0) -> tuple[float, float]:
+    """USD trade-size cutoffs (mid_cut, whale_cut) for Binance Spot, with optional dynamic floor."""
     b = str(base or "").upper()
     if b in WMR_MEGA_MAJORS:
-        return 10_000.0, 100_000.0
-    if b in WMR_LARGE_MAJORS:
-        return 5_000.0, 50_000.0
-    return 2_000.0, 25_000.0
+        mc, wc = 10_000.0, 100_000.0
+    elif b in WMR_LARGE_MAJORS:
+        mc, wc = 5_000.0, 50_000.0
+    else:
+        mc, wc = 2_000.0, 25_000.0
+    if avg_trade > 0.0:
+        wc = max(wc, avg_trade * 8.0)
+        mc = max(mc, avg_trade * 2.5)
+    return mc, wc
 
 
 def spot_wmr_mins(base: str) -> dict[str, float]:
@@ -238,7 +243,7 @@ LOCAL_CFG = {
     "trap_fut_ratio": fenv("FE_LA_TRAP_FUT_RATIO", 3.0),
 }
 
-ROW_FIELDS = 13
+ROW_FIELDS = 17
 GEMINI_API_KEY = senv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = senv("GEMINI_MODEL", "gemini-2.5-flash-lite").strip()
 
@@ -499,7 +504,9 @@ class Ntfy:
 # ========================= ROLLING TRADE WINDOW =========================
 class Window:
     __slots__ = ("sec", "bucket", "mid_cut", "whale_cut", "b", "buy", "sell", "count",
-                 "start", "last", "wb", "ws", "mb", "ms", "rb", "rs", "pq", "q", "_rec")
+                 "start", "last", "wb", "ws", "mb", "ms", "rb", "rs", "pq", "q", "_rec",
+                 "live_start_ts", "live_vol", "live_count",
+                 "whale_count", "retail_count")
 
     def __init__(self, sec: float, bucket: float,
                  mid_cut: float = 0.0, whale_cut: float = 0.0) -> None:
@@ -517,29 +524,66 @@ class Window:
         self.wb = self.ws = self.mb = self.ms = self.rb = self.rs = 0.0
         self.pq = self.q = 0.0
         self._rec = 0.0
+        self.live_start_ts = 0.0
+        self.live_vol = 0.0
+        self.live_count = 0
+        self.whale_count = self.retail_count = 0
 
     def _cur(self, ts: float) -> list[float]:
         bid = int(ts // self.bucket)
         if not self.b or self.b[-1][0] != bid:
             self.b.append([float(bid), 0.0, 0.0, 0.0, 0.0,
-                           0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+                           0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                           0.0, 0.0, 0.0, 0.0])
         return self.b[-1]
 
     def add(self, buy: float, sell: float, ts: float, px: float,
-            force_mid: bool = False) -> None:
+            force_mid: bool = False, is_live: bool = True) -> None:
         quote = buy + sell
         if px <= 0 or quote <= 0:
             return
         if self.start == 0.0:
             self.start = ts
         c = self._cur(ts)
+        # Bootstrap/non-live path: keep total/CVD/VWAP in bucket, NEVER pollute W/M/R or live counters
+        if not is_live:
+            if buy > 0:
+                c[1] += buy
+                self.buy += buy
+            if sell > 0:
+                c[2] += sell
+                self.sell += sell
+            c[3] += 1.0
+            self.count += 1
+            if c[4] == 0.0 and px > 0:
+                c[4] = px
+            c[11] += px * quote
+            c[12] += quote
+            self.pq += px * quote
+            self.q += quote
+            if ts > self.last:
+                self.last = ts
+            self.evict(ts)
+            return
+
+        # Live path: track true live coverage & sample counts
+        if self.live_start_ts == 0.0:
+            self.live_start_ts = ts
+        self.live_vol += quote
+        self.live_count += 1
+        c[15] += 1.0
+        c[16] += quote
+
         tot = self.buy + self.sell
         if force_mid:
             cat = 1
         elif self.whale_cut > 0.0 and self.mid_cut > 0.0:
-            if quote >= self.whale_cut:
+            live_avg = (self.live_vol / self.live_count) if self.live_count >= 20 else 0.0
+            wc = max(self.whale_cut, live_avg * 8.0) if live_avg > 0.0 else self.whale_cut
+            mc = max(self.mid_cut, live_avg * 2.5) if live_avg > 0.0 else self.mid_cut
+            if quote >= wc:
                 cat = 0
-            elif quote >= self.mid_cut:
+            elif quote >= mc:
                 cat = 1
             else:
                 cat = 2
@@ -553,6 +597,12 @@ class Window:
                 cat = 1
         else:
             cat = 1
+        if cat == 0:
+            self.whale_count += 1
+            c[13] += 1.0
+        elif cat == 2:
+            self.retail_count += 1
+            c[14] += 1.0
         if buy > 0:
             c[1] += buy
             self.buy += buy
@@ -591,7 +641,8 @@ class Window:
 
     def reconcile(self) -> None:
         buy = sell = wb = ws = mb = ms = rb = rs = pq = q = 0.0
-        count = 0
+        count = whale_c = retail_c = live_c = 0
+        live_v = 0.0
         for c in self.b:
             buy += c[1]
             sell += c[2]
@@ -604,11 +655,22 @@ class Window:
             rs += c[10]
             pq += c[11]
             q += c[12]
+            if len(c) > 13:
+                whale_c += int(c[13])
+            if len(c) > 14:
+                retail_c += int(c[14])
+            if len(c) > 15:
+                live_c += int(c[15])
+            if len(c) > 16:
+                live_v += c[16]
         self.buy, self.sell, self.count = buy, sell, count
         self.wb, self.ws = wb, ws
         self.mb, self.ms = mb, ms
         self.rb, self.rs = rb, rs
         self.pq, self.q = pq, q
+        self.whale_count, self.retail_count = whale_c, retail_c
+        self.live_count = live_c
+        self.live_vol = live_v
         if self.b and self.start <= 0:
             self.start = self.b[0][0] * self.bucket
         if not self.b:
@@ -631,6 +693,10 @@ class Window:
             self.rs -= c[10]
             self.pq -= c[11]
             self.q -= c[12]
+            self.whale_count = max(0, self.whale_count - int(c[13]))
+            self.retail_count = max(0, self.retail_count - int(c[14]))
+            self.live_count = max(0, self.live_count - int(c[15]))
+            self.live_vol = max(0.0, self.live_vol - c[16])
         if self.count <= 0:
             self.count = 0
             self.buy = self.sell = 0.0
@@ -640,9 +706,22 @@ class Window:
             self.q = self.pq = 0.0
         if not self.b:
             self.start = 0.0
+            self.live_start_ts = 0.0
+            self.live_vol = 0.0
+            self.live_count = 0
+            self.whale_count = self.retail_count = 0
+        else:
+            if self.live_vol > (self.buy + self.sell):
+                self.live_vol = self.buy + self.sell
+            if self.live_start_ts > 0.0 and self.live_start_ts < lim:
+                self.live_start_ts = lim
         if now - self._rec >= WIN_REC_SEC:
             self._rec = now
             self.reconcile()
+
+    @property
+    def live_dur(self) -> float:
+        return max(0.0, self.last - self.live_start_ts) if self.live_start_ts > 0.0 else 0.0
 
     def fill(self, now: float) -> float:
         if self.start <= 0:
@@ -1247,6 +1326,11 @@ class Engine:
                         wn: {
                             "start": float(w.start),
                             "last": float(w.last),
+                            "live_start_ts": float(w.live_start_ts),
+                            "live_vol": float(w.live_vol),
+                            "live_count": int(w.live_count),
+                            "whale_count": int(w.whale_count),
+                            "retail_count": int(w.retail_count),
                             "b": [[round(float(x), 4) if i != 0 else float(x)
                                    for i, x in enumerate(c)] for c in list(w.b)],
                         }
@@ -1260,6 +1344,11 @@ class Engine:
                         wn: {
                             "start": float(w.start),
                             "last": float(w.last),
+                            "live_start_ts": float(w.live_start_ts),
+                            "live_vol": float(w.live_vol),
+                            "live_count": int(w.live_count),
+                            "whale_count": int(w.whale_count),
+                            "retail_count": int(w.retail_count),
                             "b": [[round(float(x), 4) if i != 0 else float(x)
                                    for i, x in enumerate(c)] for c in list(w.b)],
                         }
@@ -1350,10 +1439,18 @@ class Engine:
                         continue
                     w.reset()
                     for c in rows:
-                        if isinstance(c, list) and len(c) >= ROW_FIELDS:
-                            w.b.append([float(x) for x in c[:ROW_FIELDS]])
+                        if isinstance(c, list) and len(c) >= 13:
+                            row = [float(x) for x in c[:ROW_FIELDS]]
+                            if len(row) < ROW_FIELDS:
+                                row.extend([0.0] * (ROW_FIELDS - len(row)))
+                            w.b.append(row)
                     w.start = float(wd.get("start", 0.0))
                     w.last = float(wd.get("last", 0.0))
+                    w.live_start_ts = float(wd.get("live_start_ts", 0.0))
+                    w.live_vol = float(wd.get("live_vol", 0.0))
+                    w.live_count = int(wd.get("live_count", 0))
+                    w.whale_count = int(wd.get("whale_count", 0))
+                    w.retail_count = int(wd.get("retail_count", 0))
                     w.reconcile()
                     w.evict(now_ts)
                 restored_spot += 1
@@ -1373,10 +1470,18 @@ class Engine:
                         continue
                     w.reset()
                     for c in rows:
-                        if isinstance(c, list) and len(c) >= ROW_FIELDS:
-                            w.b.append([float(x) for x in c[:ROW_FIELDS]])
+                        if isinstance(c, list) and len(c) >= 13:
+                            row = [float(x) for x in c[:ROW_FIELDS]]
+                            if len(row) < ROW_FIELDS:
+                                row.extend([0.0] * (ROW_FIELDS - len(row)))
+                            w.b.append(row)
                     w.start = float(wd.get("start", 0.0))
                     w.last = float(wd.get("last", 0.0))
+                    w.live_start_ts = float(wd.get("live_start_ts", 0.0))
+                    w.live_vol = float(wd.get("live_vol", 0.0))
+                    w.live_count = int(wd.get("live_count", 0))
+                    w.whale_count = int(wd.get("whale_count", 0))
+                    w.retail_count = int(wd.get("retail_count", 0))
                     w.reconcile()
                     w.evict(now_ts)
                 restored_fut += 1
@@ -1558,7 +1663,7 @@ class Engine:
                             if wn in ("15m", "30m", "1h", "4h") and (w.wb + w.ws + w.rb + w.rs) > 0:
                                 continue
                             if ts >= now - w.sec:
-                                w.add(tb, max(q - tb, 0.0), ts, px, True)
+                                w.add(tb, max(q - tb, 0.0), ts, px, force_mid=False, is_live=False)
                     except (ValueError, IndexError, TypeError):
                         continue
                 if "8h" in v.win:
@@ -1575,7 +1680,7 @@ class Engine:
                             q8 = float(r8[7])
                             tb8 = float(r8[10])
                             px8 = float(r8[4])
-                            w8.add(tb8, max(q8 - tb8, 0.0), ts8, px8, True)
+                            w8.add(tb8, max(q8 - tb8, 0.0), ts8, px8, force_mid=False, is_live=False)
                     except Exception as exc:
                         log.debug("[BOOT-8h] %s: %s", v.sym, exc)
                 try:
@@ -1617,7 +1722,7 @@ class Engine:
                         px = float(r[4])
                         for w in v.win.values():
                             if ts >= now - w.sec:
-                                w.add(tb, max(q - tb, 0.0), ts, px, True)
+                                w.add(tb, max(q - tb, 0.0), ts, px, force_mid=False, is_live=False)
                     except (ValueError, IndexError, TypeError):
                         continue
 
@@ -2331,6 +2436,14 @@ class Engine:
         min_fill = 0.75 if wn == "4h" else (0.60 if wn == "1h" else 0.65)
         if w.fill(now) < min_fill or w.vol <= 0:
             return None
+        if w.live_dur < w.sec * 0.35:
+            return None
+        if wn in ("1h", "4h") and w.live_vol < w.vol * 0.25:
+            return None
+        if w.live_count < 40:
+            return None
+        if w.whale_count < 3:
+            return None
         w_live = (w.wb + w.ws) + (w.rb + w.rs)
         if w_live <= 0:
             return None
@@ -2353,6 +2466,38 @@ class Engine:
             "mv": mv, "cvd": w.cvd, "vol": w.vol,
             "fill": w.fill(now), "div": div_ok, "abs": abs_ok,
         }
+
+    def recent_whale_net(self, w: Window, now: float, seconds: float = 300.0) -> float:
+        cut = now - seconds
+        return sum((c[5] - c[6]) for c in list(w.b) if (c[0] + 1.0) * w.bucket >= cut)
+
+    def wmr_cross_venue(self, sym: str, side: str, now: float) -> dict:
+        sp = self.spot.get(sym)
+        fu = self.fut.get(sym)
+        if sp is None or fu is None:
+            return {"level": "n/a", "spot": 0.0, "fut": 0.0}
+        w_s = sp.win.get("15m")
+        w_f = fu.win.get("15m")
+        if w_s is None or w_f is None or w_s.vol <= 0 or w_f.vol <= 0:
+            return {"level": "n/a", "spot": 0.0, "fut": 0.0}
+        sgn = 1.0 if side == "BUY" else -1.0
+        raw_s, raw_f = w_s.whale_net, w_f.whale_net
+        a, b = raw_s * sgn, raw_f * sgn
+        if a > 0 and b > 0:
+            return {"level": "STRONG", "spot": raw_s, "fut": raw_f}
+        if (a > 0) != (b > 0):
+            return {"level": "DIVERGENT", "spot": raw_s, "fut": raw_f}
+        return {"level": "WEAK", "spot": raw_s, "fut": raw_f}
+
+    def _wmr_conf_line(self, w: Window) -> str:
+        cov = min(1.0, w.live_dur / max(w.sec, 1.0))
+        smp = min(1.0, w.live_count / 150.0)
+        wh_share = min(1.0, abs(w.whale_net) / max(abs(w.net), 1.0))
+        conf = cov * 40.0 + smp * 30.0 + wh_share * 30.0
+        return (
+            f"Confidence: {conf:.0f}/100 "
+            f"(live {cov*100:.0f}% | trades {w.live_count} | whale share {wh_share*100:.0f}%)"
+        )
 
     async def wmr_spot_check(self, now: float) -> None:
         if not WMR_ENABLED or not self.connected:
@@ -2403,10 +2548,19 @@ class Engine:
                             e15["r"] + e30["r"] + e1h["r"],
                             div_any, abs_any,
                         )
+                        rw5 = self.recent_whale_net(v.win["1h"], now, 300.0)
+                        ex_tag = " (EXHAUSTING)" if (rw5 != 0.0 and e1h["w"] != 0.0 and rw5 * e1h["w"] < 0.0) else ""
+                        xv = self.wmr_cross_venue(sym, side, now)
+                        xv_txt = (
+                            f"Confluence: {xv['level']} (SPOT {money(xv['spot'])} | FUT {money(xv['fut'])})"
+                            if xv["level"] != "n/a" else "Confluence: n/a"
+                        )
                         lines = [
-                            f"{sym} | SPOT WMR 15m+30m+1h {side} | Px {px:.8g}",
+                            f"{sym} | [LARGE-PRINT PROXY] SPOT WMR 15m+30m+1h {side} | Px {px:.8g}",
                             verdict,
                             analysis,
+                            self._wmr_conf_line(v.win["1h"]),
+                            f"last 5m whale: {money(rw5)}{ex_tag} | {xv_txt}",
                             f"15m: W {money(e15['w'])} | M {money(e15['m'])} | R {money(e15['r'])} | {e15['mv']:+.2f}%",
                             f"30m: W {money(e30['w'])} | M {money(e30['m'])} | R {money(e30['r'])} | {e30['mv']:+.2f}%",
                             f"1h:  W {money(e1h['w'])} | M {money(e1h['m'])} | R {money(e1h['r'])} | {e1h['mv']:+.2f}%",
@@ -2416,7 +2570,7 @@ class Engine:
                         self._last_wmr_global = now
                         self.alerts_today += 1
                         self.today_counts["WMR_3TF"] = self.today_counts.get("WMR_3TF", 0) + 1
-                        title = f"{sym} SPOT WMR 15m+30m+1h {side}"
+                        title = f"[LARGE-PRINT PROXY] {sym} SPOT WMR 15m+30m+1h {side}"
                         tags = "green_circle" if side == "BUY" else "red_circle"
                         log.info("[WMR-3TF] %s | div=%s abs=%s", title, div_any, abs_any)
                         await self.ntfy.send_full(title, lines, "high", tags)
@@ -2431,10 +2585,19 @@ class Engine:
                     verdict, analysis = self._wmr_urdu_desc(
                         side, e4["w"], e4["m"], e4["r"], e4["div"], e4["abs"],
                     )
+                    rw5 = self.recent_whale_net(v.win["4h"], now, 300.0)
+                    ex_tag = " (EXHAUSTING)" if (rw5 != 0.0 and e4["w"] != 0.0 and rw5 * e4["w"] < 0.0) else ""
+                    xv = self.wmr_cross_venue(sym, side, now)
+                    xv_txt = (
+                        f"Confluence: {xv['level']} (SPOT {money(xv['spot'])} | FUT {money(xv['fut'])})"
+                        if xv["level"] != "n/a" else "Confluence: n/a"
+                    )
                     lines = [
-                        f"{sym} | SPOT WMR 4h {side} | Px {px:.8g}",
+                        f"{sym} | [LARGE-PRINT PROXY] SPOT WMR 4h {side} | Px {px:.8g}",
                         verdict,
                         analysis,
+                        self._wmr_conf_line(v.win["4h"]),
+                        f"last 5m whale: {money(rw5)}{ex_tag} | {xv_txt}",
                         f"4h: W {money(e4['w'])} | M {money(e4['m'])} | R {money(e4['r'])} | {e4['mv']:+.2f}%",
                         f"Tiers: {cuts_txt} | {TZ_LBL} {pkt_hm} | Today {self.alerts_today + 1}",
                     ]
@@ -2442,7 +2605,7 @@ class Engine:
                     self._last_wmr_global = now
                     self.alerts_today += 1
                     self.today_counts["WMR_4H"] = self.today_counts.get("WMR_4H", 0) + 1
-                    title = f"{sym} SPOT WMR 4h {side}"
+                    title = f"[LARGE-PRINT PROXY] {sym} SPOT WMR 4h {side}"
                     tags = "green_circle" if side == "BUY" else "red_circle"
                     log.info("[WMR-4H] %s | div=%s abs=%s", title, e4["div"], e4["abs"])
                     await self.ntfy.send_full(title, lines, "high", tags)
