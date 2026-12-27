@@ -1685,7 +1685,7 @@ class Engine:
                 restored_last = {
                     wn: w.last
                     for wn, w in v.win.items()
-                    if wn in ("15m", "30m", "1h", "4h") and (w.wb + w.ws + w.rb + w.rs) > 0 and w.last > 0.0
+                    if w.b and w.last > 0.0
                 }
                 for r in rows_sorted:
                     try:
@@ -1698,7 +1698,7 @@ class Engine:
                         px = float(r[4])
                         added_any = False
                         for wn, w in v.win.items():
-                            if ts < now - w.sec:
+                            if wn == "8h" or ts < now - w.sec:
                                 continue
                             # For restored live windows, fill ONLY the downtime gap after saved w.last
                             if wn in restored_last:
@@ -1722,7 +1722,7 @@ class Engine:
                         w8 = v.win["8h"]
                         for r8 in rows8 or []:
                             ts8 = (int(r8[0]) + 300000) / 1000.0
-                            if ts8 > now or ts8 < now - w8.sec:
+                            if ts8 > now or ts8 < now - w8.sec or ts8 - 300.0 < restored_last.get("8h", 0.0):
                                 continue
                             q8 = float(r8[7])
                             tb8 = float(r8[10])
